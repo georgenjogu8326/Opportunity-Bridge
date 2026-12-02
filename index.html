@@ -1427,16 +1427,16 @@
   const deadlineForm = document.getElementById("deadlineAlertForm");
   const alertStatus = document.getElementById("alertStatus");
 
-  if (deadlineForm) {
+ if (deadlineForm) {
     deadlineForm.addEventListener("submit", async function (e) {
       e.preventDefault();
 
       const email = clean(document.getElementById("alertEmail").value);
-      const whatsapp = clean(document.getElementById("alertWhatsapp").value);
+      const rawWhatsapp = clean(document.getElementById("alertWhatsapp").value);
+      const whatsapp = rawWhatsapp.replace(/[\s()-]/g, "");
       let channel = document.getElementById("alertChannel").value;
       const category = document.getElementById("alertCategory").value;
       const country = document.getElementById("alertCountry").value;
-
       if (!email && !whatsapp) {
         alertStatus.textContent = "⚠️ Please enter either an Email Address or a WhatsApp Number.";
         return;
