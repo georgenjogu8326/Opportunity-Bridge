@@ -6,6 +6,8 @@
   <title>Global Jobs and Internships | Opportunity Bridge</title>
   <meta name="description" content="Discover approved global jobs and internship opportunities on Opportunity Bridge.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861"
+       crossorigin="anonymous"></script>
 
   <style>
     * { box-sizing: border-box; }
@@ -96,13 +98,13 @@
   <nav>
     <a href="/">Home</a>
     <a href="/scholarships.html">Scholarships</a>
-    <a href="/jobs.html">Jobs & Internships</a>
-    <a href="https://forms.gle/WHiHb7F9pwdY1zmi7">Submit Opportunity</a>
+    <a href="/jobs.html">Jobs &amp; Internships</a>
+    <a href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer">Submit Opportunity</a>
   </nav>
 
   <section class="hero">
     <div class="gold">🌍 OPPORTUNITY BRIDGE</div>
-    <h1>Global Jobs & <span class="gold">Internships</span></h1>
+    <h1>Global Jobs &amp; <span class="gold">Internships</span></h1>
     <p>Discover opportunities to work, learn and grow.</p>
   </section>
 </header>
@@ -123,11 +125,16 @@
 
 <footer>
   <p>© 2026 Opportunity Bridge. Helping people discover opportunities worldwide.</p>
-  <p><a href="/">Back to Home</a></p>
+  <p>
+    <a href="/">Back to Home</a> ·
+    <a href="/scholarships.html">Scholarships</a> ·
+    <a href="/privacy.html">Privacy Policy</a>
+  </p>
 </footer>
 
 <script>
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6X1KjNwmGhNFVpkAEeQIf3jxOpDeXML4e1tftya-0AGtkgcwIQtVy0WElZTSwIH3qIapUVoFBKmAv/pub?gid=1040139166&single=true&output=csv";
+const TELEMETRY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWQ7IfsOV4X4qA0yLUNhj15uWO9orjgi6NytL4Las5eo8Ladyztt3sm0tgOh52c_IVfQ/exec";
 
 const listings = document.getElementById("listings");
 const message = document.getElementById("message");
@@ -177,27 +184,43 @@ function safeLink(value) {
   }
 }
 
-// Automatically check if a job/internship deadline string has passed
 function isExpired(deadlineStr) {
-  if (!deadlineStr || deadlineStr.toLowerCase().includes("varies") || deadlineStr.toLowerCase().includes("ongoing") || deadlineStr.toLowerCase().includes("rolling")) {
-    return false; // Keep open-ended or rolling deadlines
+  if (!deadlineStr || /varies|ongoing|rolling/i.test(deadlineStr)) {
+    return false;
   }
-  
-  const parsedDate = new Date(deadlineStr);
-  if (isNaN(parsedDate)) return false; // If date string is unrecognized, keep it safe
 
-  // Expire at the end of the deadline day (23:59:59)
+  const parsedDate = new Date(deadlineStr);
+  if (isNaN(parsedDate)) return false;
+
   parsedDate.setHours(23, 59, 59, 999);
-  
-  const now = new Date();
-  return now > parsedDate;
+  return new Date() > parsedDate;
+}
+
+function logClickTelemetry(item) {
+  try {
+    fetch(TELEMETRY_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        type: "click_telemetry",
+        timestamp: new Date().toISOString(),
+        title: item.title,
+        category: item.category,
+        country: item.country,
+        sponsored: "NO",
+        sponsorName: "",
+        link: item.link
+      })
+    });
+  } catch (e) {}
 }
 
 function render() {
   const term = search.value.toLowerCase().trim();
   const selected = category.value;
 
-  // Filter out expired items dynamically on render
   const activeOpportunities = opportunities.filter(item => !isExpired(item.deadline));
 
   const filtered = activeOpportunities.filter(item => {
@@ -218,7 +241,7 @@ function render() {
     return;
   }
 
-  message.textContent = `Found ${filtered.length} active opportunity${filtered.length === 1 ? "" : "ies"}.`;
+  message.textContent = `Found ${filtered.length} active ${filtered.length === 1 ? "opportunity" : "opportunities"}.`;
 
   filtered.forEach(item => {
     const card = document.createElement("article");
@@ -241,6 +264,7 @@ function render() {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "View Opportunity";
+    link.addEventListener("click", () => logClickTelemetry(item));
 
     card.append(title, meta, description, link);
     listings.appendChild(card);
@@ -286,7 +310,7 @@ async function loadOpportunities() {
       item.status === "approved" &&
       (item.category.toLowerCase().includes("job") ||
        item.category.toLowerCase().includes("internship")) &&
-      !isExpired(item.deadline) // Automatically strip expired items on load
+      !isExpired(item.deadline)
     );
 
     render();
