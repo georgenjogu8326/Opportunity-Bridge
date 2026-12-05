@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Remote Jobs, Work From Home &amp; Internships | Opportunity Bridge</title>
-  <meta name="description" content="Explore verified global remote jobs, work from home opportunities, and paid internships for international students updated daily on Opportunity Bridge.">
+  <title>Global Remote Jobs, Amazon Jobs, NHS Jobs &amp; Internships | Opportunity Bridge</title>
+  <meta name="description" content="Explore verified global remote jobs, Amazon jobs, NHS UK healthcare vacancies, work from home roles, and paid internships updated daily on Opportunity Bridge.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861"
        crossorigin="anonymous"></script>
@@ -38,7 +38,7 @@
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 12px;
-      margin-bottom: 25px;
+      margin-bottom: 14px;
     }
     input, select {
       width: 100%;
@@ -47,6 +47,28 @@
       border-radius: 8px;
       font-size: 15px;
       background: white;
+    }
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tag-btn {
+      background: #ffffff;
+      color: #102747;
+      border: 1px solid #d5dce6;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tag-btn:hover, .tag-btn.active {
+      background: #102747;
+      color: #f4c75e;
+      border-color: #102747;
     }
     .grid {
       display: grid;
@@ -129,14 +151,14 @@
 
   <section class="hero">
     <div class="gold">🌍 OPPORTUNITY BRIDGE</div>
-    <h1>Global Remote Jobs &amp; <span class="gold">Internships</span></h1>
-    <p>Discover verified remote jobs, work from home roles, and international internships worldwide.</p>
+    <h1>Global Remote Jobs, Amazon, NHS &amp; <span class="gold">Internships</span></h1>
+    <p>Discover verified remote jobs, Amazon careers, NHS UK healthcare roles, and international internships.</p>
   </section>
 </header>
 
 <main>
   <div class="filters">
-    <input id="search" type="search" placeholder="Search jobs or internships...">
+    <input id="search" type="search" placeholder="Search remote jobs, Amazon jobs, NHS jobs, or internships...">
     <select id="category">
       <option value="all">All opportunities</option>
       <option value="job">Jobs</option>
@@ -144,11 +166,33 @@
     </select>
   </div>
 
+  <div class="quick-tags" id="quickTags">
+    <button type="button" class="tag-btn active" data-query="">All Listings</button>
+    <button type="button" class="tag-btn" data-query="remote">Remote Jobs</button>
+    <button type="button" class="tag-btn" data-query="amazon">Amazon Jobs</button>
+    <button type="button" class="tag-btn" data-query="nhs">NHS Jobs</button>
+    <button type="button" class="tag-btn" data-query="internship">Internships</button>
+  </div>
+
   <div id="message">Loading opportunities...</div>
   <section class="grid" id="listings"></section>
 
   <section class="faq">
-    <h2>Frequently Asked Questions: Internships for International Students</h2>
+    <h2>Frequently Asked Questions: Global Jobs, Amazon, NHS &amp; Internships</h2>
+
+    <div class="faq-item">
+      <h3>How do I apply for Amazon remote jobs and student internships?</h3>
+      <p>
+        Amazon lists global corporate, AWS cloud, customer support, and work-from-home positions alongside paid student internships on its official careers portal. Filter by location or "Virtual Location" on Amazon Jobs to find roles open in your country.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can international applicants apply for NHS jobs in the UK?</h3>
+      <p>
+        Yes. Many NHS Trusts across the United Kingdom recruit international nurses, doctors, and allied health professionals under the UK Health and Care Worker visa route. Always check individual NHS Jobs listings for sponsorship availability and NMC or GMC registration requirements.
+      </p>
+    </div>
 
     <div class="faq-item">
       <h3>Can international students get or apply for global internships?</h3>
@@ -190,6 +234,7 @@ const listings = document.getElementById("listings");
 const message = document.getElementById("message");
 const search = document.getElementById("search");
 const category = document.getElementById("category");
+const tagButtons = document.querySelectorAll(".tag-btn");
 
 let opportunities = [];
 
@@ -370,7 +415,20 @@ async function loadOpportunities() {
   }
 }
 
-search.addEventListener("input", render);
+tagButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    tagButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    search.value = btn.dataset.query;
+    category.value = "all";
+    render();
+  });
+});
+
+search.addEventListener("input", () => {
+  tagButtons.forEach(b => b.classList.remove("active"));
+  render();
+});
 category.addEventListener("change", render);
 loadOpportunities();
 </script>
