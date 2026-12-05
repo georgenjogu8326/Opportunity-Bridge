@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Global Jobs and Internships | Opportunity Bridge</title>
-  <meta name="description" content="Discover approved global jobs and internship opportunities on Opportunity Bridge.">
+  <title>Global Remote Jobs, Work From Home &amp; Internships | Opportunity Bridge</title>
+  <meta name="description" content="Explore verified global remote jobs, work from home opportunities, and paid internships for international students updated daily on Opportunity Bridge.">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861"
        crossorigin="anonymous"></script>
@@ -78,6 +78,31 @@
       padding: 35px 10px;
       color: #53647a;
     }
+    .faq {
+      margin-top: 42px;
+      background: #ffffff;
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid #e6ebf2;
+      box-shadow: 0 3px 14px #10274712;
+    }
+    .faq h2 {
+      color: #102747;
+      margin-top: 0;
+      font-size: 22px;
+    }
+    .faq-item { margin-bottom: 18px; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq h3 {
+      color: #123b67;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .faq p {
+      color: #42566f;
+      line-height: 1.65;
+      margin: 0;
+    }
     footer {
       text-align: center;
       padding: 25px;
@@ -104,8 +129,8 @@
 
   <section class="hero">
     <div class="gold">🌍 OPPORTUNITY BRIDGE</div>
-    <h1>Global Jobs &amp; <span class="gold">Internships</span></h1>
-    <p>Discover opportunities to work, learn and grow.</p>
+    <h1>Global Remote Jobs &amp; <span class="gold">Internships</span></h1>
+    <p>Discover verified remote jobs, work from home roles, and international internships worldwide.</p>
   </section>
 </header>
 
@@ -121,6 +146,31 @@
 
   <div id="message">Loading opportunities...</div>
   <section class="grid" id="listings"></section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions: Internships for International Students</h2>
+
+    <div class="faq-item">
+      <h3>Can international students get or apply for global internships?</h3>
+      <p>
+        Yes. Many international organizations, tech companies, UN agencies, and remote-first startups offer internships open to international students worldwide. Always check each listing's eligibility criteria for location, enrollment status, and work authorization requirements.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Are international internships paid?</h3>
+      <p>
+        Many global and remote internships provide a monthly stipend, hourly pay, or travel and living allowances—especially in software engineering, finance, research, and international development—while some academic or NGO placements are unpaid or offer university credit.
+      </p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can international students do internships in the USA or remotely from abroad?</h3>
+      <p>
+        International students studying in the USA can often participate in internships through CPT or OPT authorization, while students outside the US can apply for remote international internships or J-1 sponsored exchange programs depending on the host organization.
+      </p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -324,5 +374,31 @@ search.addEventListener("input", render);
 category.addEventListener("change", render);
 loadOpportunities();
 </script>
+
+<!-- Cookie Notice Banner -->
+<div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102747;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,39,71,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+  <span>
+    We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our
+    <a href="/privacy.html" style="color:#f4c75e;text-decoration:underline;">Privacy Policy</a>.
+  </span>
+  <button id="acceptCookiesBtn" style="background:#e9b943;color:#102747;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
+    Got it
+  </button>
+</div>
+
+<script>
+  (function () {
+    const banner = document.getElementById("cookieBanner");
+    const btn = document.getElementById("acceptCookiesBtn");
+    if (!localStorage.getItem("ob_cookie_notice_accepted")) {
+      banner.style.display = "flex";
+    }
+    btn.addEventListener("click", function () {
+      localStorage.setItem("ob_cookie_notice_accepted", "true");
+      banner.style.display = "none";
+    });
+  })();
+</script>
+
 </body>
 </html>
