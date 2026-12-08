@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://opportunity-bridge.pages.dev/sitemap.xml
+Sitemap: https://opportunity-bridge.pages.dev/sitemap-2.xml
