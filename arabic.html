@@ -1477,6 +1477,16 @@
     });
   })();
 </script>
-
+<script>
+  (function () {
+    const path = window.location.pathname.toLowerCase();
+    let lang = "en";
+    if (path.includes("swahili")) lang = "sw";
+    else if (path.includes("french")) lang = "fr";
+    else if (path.includes("arabic")) lang = "ar";
+    else if (path.includes("spanish")) lang = "es";
+    localStorage.setItem("ob_preferred_lang", lang);
+  })();
+</script>
 </body>
 </html>
