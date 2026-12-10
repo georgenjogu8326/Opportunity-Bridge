@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,9 @@
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861"
        crossorigin="anonymous"></script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d8ed4490cbda4b3c850ea7be3de24903"}'></script>
 
   <!-- Structured Data: CollectionPage + FAQPage for Google Rich Results -->
   <script type="application/ld+json">
@@ -90,25 +93,56 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: Arial, Tahoma, sans-serif;
       background: #f4f7fb;
       color: #17243b;
     }
+    html[dir="rtl"] body { text-align: right; }
     header {
       background: #102747;
       color: white;
-      padding: 25px 6%;
+      padding: 20px 6% 30px;
     }
-    nav {
+    .topbar {
+      max-width: 1100px;
+      margin: 0 auto 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
-      margin-bottom: 35px;
+      gap: 18px;
+      align-items: center;
     }
-    nav a { color: white; text-decoration: none; }
-    .hero { text-align: center; padding: 25px 10px 35px; }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .nav-links a:hover { color: #f4c75e; }
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-select {
+      width: auto !important;
+      background: #163661 !important;
+      color: #ffffff !important;
+      border: 1.5px solid #f4c75e !important;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .hero { text-align: center; padding: 15px 10px 25px; }
     .hero h1 { font-size: 36px; margin-bottom: 12px; }
-    .hero p { color: #dce6f3; }
+    .hero p { color: #dce6f3; max-width: 720px; margin: 0 auto; }
     .gold { color: #f4c75e; }
     main { max-width: 1100px; margin: auto; padding: 30px 18px; }
     .filters {
@@ -117,7 +151,7 @@
       gap: 12px;
       margin-bottom: 14px;
     }
-    input, select {
+    .filters input, .filters select {
       width: 100%;
       padding: 14px;
       border: 1px solid #d5dce6;
@@ -177,7 +211,7 @@
     }
     #message {
       text-align: center;
-      padding: 20px 10px 28px;
+      padding: 25px 10px;
       color: #53647a;
     }
     .faq {
@@ -222,17 +256,29 @@
 
 <body>
 <header>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/scholarships.html">Scholarships</a>
-    <a href="/jobs.html">Jobs &amp; Internships</a>
-    <a href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer">Submit Opportunity</a>
-  </nav>
+  <div class="topbar">
+    <nav class="nav-links">
+      <a id="navHome" href="/">Home</a>
+      <a id="navScholarships" href="/scholarships.html">Scholarships</a>
+      <a id="navJobs" href="/jobs.html">Jobs &amp; Internships</a>
+      <a id="navSubmit" href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer">Submit Opportunity</a>
+    </nav>
+
+    <div class="lang-box">
+      <select id="langSelect" class="lang-select" aria-label="Select Language">
+        <option value="en">🌐 EN (English)</option>
+        <option value="sw">🇰🇪 SW (Kiswahili)</option>
+        <option value="fr">🇫🇷 FR (Français)</option>
+        <option value="ar">🇸🇦 AR (العربية)</option>
+        <option value="es">🇪🇸 ES (Español)</option>
+      </select>
+    </div>
+  </div>
 
   <section class="hero">
     <div class="gold">🌍 OPPORTUNITY BRIDGE</div>
-    <h1>Global Remote Jobs, Amazon, NHS &amp; <span class="gold">Internships</span></h1>
-    <p>Discover verified remote jobs, Amazon careers, NHS UK healthcare roles, and international internships.</p>
+    <h1 id="heroTitle">Global Remote Jobs, Amazon, NHS &amp; <span class="gold">Internships</span></h1>
+    <p id="heroSubtitle">Discover verified remote jobs, Amazon careers, NHS UK healthcare roles, and international internships.</p>
   </section>
 </header>
 
@@ -240,57 +286,57 @@
   <div class="filters">
     <input id="search" type="search" placeholder="Search remote jobs, Amazon jobs, NHS jobs, or internships...">
     <select id="category">
-      <option value="all">All opportunities</option>
-      <option value="job">Jobs</option>
-      <option value="internship">Internships</option>
+      <option value="all" id="optAll">All opportunities</option>
+      <option value="job" id="optJobs">Jobs</option>
+      <option value="internship" id="optInternships">Internships</option>
     </select>
   </div>
 
   <div class="quick-tags" id="quickTags">
-    <button type="button" class="tag-btn active" data-query="">All Listings</button>
-    <button type="button" class="tag-btn" data-query="remote">Remote Jobs</button>
-    <button type="button" class="tag-btn" data-query="amazon">Amazon Jobs</button>
-    <button type="button" class="tag-btn" data-query="nhs">NHS Jobs</button>
-    <button type="button" class="tag-btn" data-query="internship">Internships</button>
+    <button type="button" class="tag-btn active" data-query="" id="tagAll">All Listings</button>
+    <button type="button" class="tag-btn" data-query="remote" id="tagRemote">Remote Jobs</button>
+    <button type="button" class="tag-btn" data-query="amazon" id="tagAmazon">Amazon Jobs</button>
+    <button type="button" class="tag-btn" data-query="nhs" id="tagNhs">NHS Jobs</button>
+    <button type="button" class="tag-btn" data-query="internship" id="tagInternship">Internships</button>
   </div>
 
   <div id="message">Loading opportunities...</div>
   <section class="grid" id="listings"></section>
 
   <section class="faq">
-    <h2>Frequently Asked Questions: Global Jobs, Amazon, NHS &amp; Internships</h2>
+    <h2 id="faqHeading">Frequently Asked Questions: Global Jobs, Amazon, NHS &amp; Internships</h2>
 
     <div class="faq-item">
-      <h3>How do I apply for Amazon remote jobs and student internships?</h3>
-      <p>
+      <h3 id="faqQ1">How do I apply for Amazon remote jobs and student internships?</h3>
+      <p id="faqA1">
         Amazon lists global corporate, AWS cloud, customer support, and work-from-home positions alongside paid student internships on its official careers portal. Filter by location or "Virtual Location" on Amazon Jobs to find roles open in your country.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Can international applicants apply for NHS jobs in the UK?</h3>
-      <p>
+      <h3 id="faqQ2">Can international applicants apply for NHS jobs in the UK?</h3>
+      <p id="faqA2">
         Yes. Many NHS Trusts across the United Kingdom recruit international nurses, doctors, and allied health professionals under the UK Health and Care Worker visa route. Always check individual NHS Jobs listings for sponsorship availability and NMC or GMC registration requirements.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Can international students get or apply for global internships?</h3>
-      <p>
+      <h3 id="faqQ3">Can international students get or apply for global internships?</h3>
+      <p id="faqA3">
         Yes. Many international organizations, tech companies, UN agencies, and remote-first startups offer internships open to international students worldwide. Always check each listing's eligibility criteria for location, enrollment status, and work authorization requirements.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Are international internships paid?</h3>
-      <p>
+      <h3 id="faqQ4">Are international internships paid?</h3>
+      <p id="faqA4">
         Many global and remote internships provide a monthly stipend, hourly pay, or travel and living allowances—especially in software engineering, finance, research, and international development—while some academic or NGO placements are unpaid or offer university credit.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Can international students do internships in the USA or remotely from abroad?</h3>
-      <p>
+      <h3 id="faqQ5">Can international students do internships in the USA or remotely from abroad?</h3>
+      <p id="faqA5">
         International students studying in the USA can often participate in internships through CPT or OPT authorization, while students outside the US can apply for remote international internships or J-1 sponsored exchange programs depending on the host organization.
       </p>
     </div>
@@ -298,11 +344,11 @@
 </main>
 
 <footer>
-  <p>© 2026 Opportunity Bridge. Helping people discover opportunities worldwide.</p>
+  <p id="footerTagline">© 2026 Opportunity Bridge. Helping people discover opportunities worldwide.</p>
   <p>
-    <a href="/">Back to Home</a> ·
-    <a href="/scholarships.html">Scholarships</a> ·
-    <a href="/privacy.html">Privacy Policy</a>
+    <a id="footerHome" href="/">Back to Home</a> ·
+    <a id="footerScholarships" href="/scholarships.html">Scholarships</a> ·
+    <a id="footerPrivacy" href="/privacy.html">Privacy Policy</a>
   </p>
 </footer>
 
@@ -310,275 +356,102 @@
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6X1KjNwmGhNFVpkAEeQIf3jxOpDeXML4e1tftya-0AGtkgcwIQtVy0WElZTSwIH3qIapUVoFBKmAv/pub?gid=1040139166&single=true&output=csv";
 const TELEMETRY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWQ7IfsOV4X4qA0yLUNhj15uWO9orjgi6NytL4Las5eo8Ladyztt3sm0tgOh52c_IVfQ/exec";
 
-const fallbackOpportunities = [
-  {
-    title: "RemoteOK Global Remote Jobs",
-    category: "Job",
-    country: "Global",
-    description: "Browse remote tech, engineering, product, and digital roles open to distributed workers worldwide.",
-    link: "https://www.remoteok.com/",
-    deadline: "Rolling",
-    status: "approved"
+const I18N = {
+  en: {
+    dir: "ltr",
+    homeHref: "/",
+    navHome: "Home",
+    navScholarships: "Scholarships",
+    navJobs: "Jobs & Internships",
+    navSubmit: "Submit Opportunity",
+    heroTitle: 'Global Remote Jobs, Amazon, NHS &amp; <span class="gold">Internships</span>',
+    heroSubtitle: "Discover verified remote jobs, Amazon careers, NHS UK healthcare roles, and international internships.",
+    searchPlaceholder: "Search remote jobs, Amazon jobs, NHS jobs, or internships...",
+    optAll: "All opportunities",
+    optJobs: "Jobs",
+    optInternships: "Internships",
+    tagAll: "All Listings",
+    tagRemote: "Remote Jobs",
+    tagAmazon: "Amazon Jobs",
+    tagNhs: "NHS Jobs",
+    tagInternship: "Internships",
+    loading: "Loading opportunities...",
+    noResults: "No approved active jobs or internships found matching your search.",
+    foundCount: (n) => `Found ${n} active ${n === 1 ? "opportunity" : "opportunities"}.`,
+    deadlineLabel: "Deadline",
+    checkSite: "Check official site",
+    viewBtn: "View Opportunity",
+    faqHeading: "Frequently Asked Questions: Global Jobs, Amazon, NHS & Internships",
+    faqQ1: "How do I apply for Amazon remote jobs and student internships?",
+    faqA1: 'Amazon lists global corporate, AWS cloud, customer support, and work-from-home positions alongside paid student internships on its official careers portal. Filter by location or "Virtual Location" on Amazon Jobs to find roles open in your country.',
+    faqQ2: "Can international applicants apply for NHS jobs in the UK?",
+    faqA2: "Yes. Many NHS Trusts across the United Kingdom recruit international nurses, doctors, and allied health professionals under the UK Health and Care Worker visa route. Always check individual NHS Jobs listings for sponsorship availability and NMC or GMC registration requirements.",
+    faqQ3: "Can international students get or apply for global internships?",
+    faqA3: "Yes. Many international organizations, tech companies, UN agencies, and remote-first startups offer internships open to international students worldwide. Always check each listing's eligibility criteria for location, enrollment status, and work authorization requirements.",
+    faqQ4: "Are international internships paid?",
+    faqA4: "Many global and remote internships provide a monthly stipend, hourly pay, or travel and living allowances—especially in software engineering, finance, research, and international development—while some academic or NGO placements are unpaid or offer university credit.",
+    faqQ5: "Can international students do internships in the USA or remotely from abroad?",
+    faqA5: "International students studying in the USA can often participate in internships through CPT or OPT authorization, while students outside the US can apply for remote international internships or J-1 sponsored exchange programs depending on the host organization.",
+    footerTagline: "© 2026 Opportunity Bridge. Helping people discover opportunities worldwide.",
+    footerHome: "Back to Home",
+    footerScholarships: "Scholarships",
+    footerPrivacy: "Privacy Policy",
+    cookieText: "We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our",
+    cookieLink: "Privacy Policy",
+    cookieBtn: "Got it"
   },
-  {
-    title: "Amazon Careers & Student Internships",
-    category: "Job",
-    country: "Global",
-    description: "Search global Amazon corporate, AWS, operations, virtual roles, and paid student internship openings.",
-    link: "https://www.amazon.jobs/",
-    deadline: "Rolling",
-    status: "approved"
+  sw: {
+    dir: "ltr",
+    homeHref: "/swahili.html",
+    navHome: "Mwanzo",
+    navScholarships: "Ufadhili (Scholarships)",
+    navJobs: "Kazi & Internships",
+    navSubmit: "Wasilisha Fursa",
+    heroTitle: 'Kazi za Mbali, Amazon, NHS &amp; <span class="gold">Internships</span>',
+    heroSubtitle: "Gundua kazi za mbali zilizothibitishwa, nafasi za Amazon, ajira za afya NHS Uingereza, na internships za kimataifa.",
+    searchPlaceholder: "Tafuta kazi za mbali, kazi Amazon, NHS, au internships...",
+    optAll: "Fursa zote",
+    optJobs: "Kazi (Jobs)",
+    optInternships: "Internships",
+    tagAll: "Orodha Zote",
+    tagRemote: "Kazi za Mbali",
+    tagAmazon: "Kazi Amazon",
+    tagNhs: "Kazi NHS",
+    tagInternship: "Internships",
+    loading: "Inapakia fursa...",
+    noResults: "Hakuna kazi au internships zilizothibitishwa zinazolingana na utafutaji wako.",
+    foundCount: (n) => `Zimepatikana fursa ${n} hai.`,
+    deadlineLabel: "Mwisho",
+    checkSite: "Tazama tovuti rasmi",
+    viewBtn: "Tazama Fursa",
+    faqHeading: "Maswali Yanayoulizwa Mara kwa Mara: Kazi za Kimataifa, Amazon, NHS & Internships",
+    faqQ1: "Ninaombaje kazi za mbali za Amazon na internships za wanafunzi?",
+    faqA1: 'Amazon huchapisha nafasi za kazi za ofisini, AWS cloud, huduma kwa wateja, na kazi za nyumbani pamoja na internships zinazolipwa kwenye tovuti yake rasmi ya ajira. Chuja kwa eneo au "Virtual Location" kwenye Amazon Jobs kupata nafasi zilizo wazi nchini kwako.',
+    faqQ2: "Je, waombaji wa kimataifa wanaweza kuomba kazi za NHS nchini Uingereza?",
+    faqA2: "Ndiyo. Mashirika mengi ya NHS nchini Uingereza huajiri wauguzi, madaktari, na wataalamu wa afya wa kimataifa kupitia viza ya UK Health and Care Worker. Hakikisha unakagua kila tangazo la NHS Jobs kwa masharti ya udhamini na usajili wa NMC au GMC.",
+    faqQ3: "Je, wanafunzi wa kimataifa wanaweza kupata internships za kimataifa?",
+    faqA3: "Ndiyo. Mashirika mengi ya kimataifa, kampuni za teknolojia, mashirika ya Umoja wa Mataifa (UN), na kampuni zinazofanya kazi mtandaoni hutoa internships kwa wanafunzi duniani kote.",
+    faqQ4: "Je, internships za kimataifa zinalipwa?",
+    faqA4: "Internships nyingi za kimataifa na za mtandaoni hutoa posho ya kila mwezi, malipo ya saa, au gharama za usafiri na kujikimu—hasa katika teknolojia, fedha, utafiti, na maendeleo ya kimataifa.",
+    faqQ5: "Je, wanafunzi wa kimataifa wanaweza kufanya internships Marekani au mtandaoni wakiwa nje ya nchi?",
+    faqA5: "Wanafunzi wa kimataifa wanaosoma Marekani mara nyingi wanaweza kushiriki kupitia kibali cha CPT au OPT, huku wanafunzi walio nje ya Marekani wakiweza kuomba internships za mtandaoni au programu za J-1.",
+    footerTagline: "© 2026 Opportunity Bridge. Tunasaidia watu kugundua fursa duniani kote.",
+    footerHome: "Rudi Mwanzo",
+    footerScholarships: "Ufadhili (Scholarships)",
+    footerPrivacy: "Sera ya Faragha",
+    cookieText: "Tunatumia vidakuzi (cookies) kwa uchambuzi, mapendeleo ya arifa, na matangazo ya Google AdSense. Soma zaidi katika",
+    cookieLink: "Sera ya Faragha",
+    cookieBtn: "Sawa"
   },
-  {
-    title: "NHS Jobs UK Healthcare Careers",
-    category: "Job",
-    country: "United Kingdom",
-    description: "Explore clinical, nursing, medical, and support positions across National Health Service trusts in the UK.",
-    link: "https://www.jobs.nhs.uk/",
-    deadline: "Rolling",
-    status: "approved"
-  },
-  {
-    title: "UN Careers & Global Internships",
-    category: "Internship",
-    country: "Global",
-    description: "Discover international career openings and internship programs across United Nations agencies.",
-    link: "https://careers.un.org/",
-    deadline: "Rolling",
-    status: "approved"
-  }
-];
-
-const listings = document.getElementById("listings");
-const message = document.getElementById("message");
-const search = document.getElementById("search");
-const category = document.getElementById("category");
-const tagButtons = document.querySelectorAll(".tag-btn");
-
-let opportunities = [];
-
-function parseCSV(text) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let quoted = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-    if (char === '"' && quoted && text[i + 1] === '"') {
-      cell += '"';
-      i++;
-    } else if (char === '"') {
-      quoted = !quoted;
-    } else if (char === "," && !quoted) {
-      row.push(cell);
-      cell = "";
-    } else if ((char === "\n" || char === "\r") && !quoted) {
-      if (char === "\r" && text[i + 1] === "\n") i++;
-      row.push(cell);
-      if (row.some(value => value.trim())) rows.push(row);
-      row = [];
-      cell = "";
-    } else {
-      cell += char;
-    }
-  }
-
-  row.push(cell);
-  if (row.some(value => value.trim())) rows.push(row);
-  return rows;
-}
-
-function safeLink(value) {
-  try {
-    const url = new URL(value);
-    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-  } catch {
-    return "";
-  }
-}
-
-function isExpired(deadlineStr) {
-  if (!deadlineStr || /varies|ongoing|rolling/i.test(deadlineStr)) {
-    return false;
-  }
-
-  const parsedDate = new Date(deadlineStr);
-  if (isNaN(parsedDate)) return false;
-
-  parsedDate.setHours(23, 59, 59, 999);
-  return new Date() > parsedDate;
-}
-
-function logClickTelemetry(item) {
-  try {
-    fetch(TELEMETRY_WEBHOOK_URL, {
-      method: "POST",
-      mode: "no-cors",
-      keepalive: true,
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        type: "click_telemetry",
-        timestamp: new Date().toISOString(),
-        title: item.title,
-        category: item.category,
-        country: item.country,
-        sponsored: "NO",
-        sponsorName: "",
-        link: item.link
-      })
-    });
-  } catch (e) {}
-}
-
-function render() {
-  const term = search.value.toLowerCase().trim();
-  const selected = category.value;
-
-  const activeOpportunities = opportunities.filter(item => !isExpired(item.deadline));
-
-  const filtered = activeOpportunities.filter(item => {
-    const matchesSearch =
-      `${item.title} ${item.country} ${item.description} ${item.category}`
-        .toLowerCase().includes(term);
-
-    const matchesCategory =
-      selected === "all" || item.category.toLowerCase().includes(selected);
-
-    return matchesSearch && matchesCategory;
-  });
-
-  listings.innerHTML = "";
-
-  if (!filtered.length) {
-    message.textContent = "No approved active jobs or internships found matching your search.";
-    return;
-  }
-
-  message.textContent = `Found ${filtered.length} active ${filtered.length === 1 ? "opportunity" : "opportunities"}.`;
-
-  filtered.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const title = document.createElement("h2");
-    title.textContent = item.title;
-
-    const meta = document.createElement("p");
-    meta.className = "meta";
-    meta.textContent = `${item.category} · ${item.country} · Deadline: ${item.deadline || "Check official site"}`;
-
-    const description = document.createElement("p");
-    description.className = "description";
-    description.textContent = item.description;
-
-    const link = document.createElement("a");
-    link.className = "apply";
-    link.href = item.link;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "View Opportunity";
-    link.addEventListener("click", () => logClickTelemetry(item));
-
-    card.append(title, meta, description, link);
-    listings.appendChild(card);
-  });
-}
-
-async function loadOpportunities() {
-  try {
-    const response = await fetch(CSV_URL);
-    if (!response.ok) throw new Error("Unable to load spreadsheet");
-
-    const rows = parseCSV(await response.text());
-    if (!rows.length) throw new Error("Empty spreadsheet");
-
-    const headers = rows[0].map(value =>
-      value.replace(/^\uFEFF/, "").trim().toLowerCase()
-    );
-
-    const titleIndex = headers.indexOf("title");
-    const categoryIndex = headers.indexOf("category");
-    const countryIndex = headers.indexOf("country");
-    const descriptionIndex = headers.indexOf("description");
-    const linkIndex = headers.indexOf("official link");
-    const deadlineIndex = headers.indexOf("deadline");
-    const statusIndex = headers.indexOf("review status");
-
-    if ([titleIndex, categoryIndex, countryIndex, descriptionIndex,
-         linkIndex, deadlineIndex, statusIndex].some(index => index < 0)) {
-      throw new Error("Required spreadsheet columns are missing");
-    }
-
-    const parsed = rows.slice(1).map(row => ({
-      title: (row[titleIndex] || "").trim(),
-      category: (row[categoryIndex] || "").trim(),
-      country: (row[countryIndex] || "").trim(),
-      description: (row[descriptionIndex] || "").trim(),
-      link: safeLink((row[linkIndex] || "").trim()),
-      deadline: (row[deadlineIndex] || "").trim(),
-      status: (row[statusIndex] || "").trim().toLowerCase()
-    })).filter(item =>
-      item.title &&
-      item.link &&
-      item.status === "approved" &&
-      (item.category.toLowerCase().includes("job") ||
-       item.category.toLowerCase().includes("internship")) &&
-      !isExpired(item.deadline)
-    );
-
-    opportunities = parsed.length ? parsed : fallbackOpportunities;
-    render();
-  } catch (error) {
-    console.error(error);
-    opportunities = fallbackOpportunities;
-    render();
-    message.textContent = "Showing featured job & internship portals while live listings refresh.";
-  }
-}
-
-tagButtons.forEach(btn => {
-  btn.addEventListener("click", () => {
-    tagButtons.forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    search.value = btn.dataset.query;
-    category.value = "all";
-    render();
-  });
-});
-
-search.addEventListener("input", () => {
-  tagButtons.forEach(b => b.classList.remove("active"));
-  render();
-});
-category.addEventListener("change", render);
-loadOpportunities();
-</script>
-
-<!-- Cookie Notice Banner -->
-<div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102747;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,39,71,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-  <span>
-    We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our
-    <a href="/privacy.html" style="color:#f4c75e;text-decoration:underline;">Privacy Policy</a>.
-  </span>
-  <button id="acceptCookiesBtn" style="background:#e9b943;color:#102747;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
-    Got it
-  </button>
-</div>
-
-<script>
-  (function () {
-    const banner = document.getElementById("cookieBanner");
-    const btn = document.getElementById("acceptCookiesBtn");
-    if (!localStorage.getItem("ob_cookie_notice_accepted")) {
-      banner.style.display = "flex";
-    }
-    btn.addEventListener("click", function () {
-      localStorage.setItem("ob_cookie_notice_accepted", "true");
-      banner.style.display = "none";
-    });
-  })();
-</script>
-
-</body>
-</html>
+  fr: {
+    dir: "ltr",
+    homeHref: "/french.html",
+    navHome: "Accueil",
+    navScholarships: "Bourses",
+    navJobs: "Emplois & Stages",
+    navSubmit: "Soumettre une offre",
+    heroTitle: 'Emplois à Distance, Amazon, NHS &amp; <span class="gold">Stages</span>',
+    heroSubtitle: "Découvrez des emplois à distance vérifiés, des carrières chez Amazon, des postes santé NHS au Royaume-Uni et des stages internationaux.",
+    searchPlaceholder: "Rechercher télétravail, emplois Amazon, NHS ou stages...",
+    optAll: "Toutes les opportunités",
+    optJobs: "Emplois",
