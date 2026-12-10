@@ -369,4 +369,1112 @@
       font-weight: bold;
     }
 
-    .card p { color: #53647a; line-height: 1.
+    .card p { color: #53647a; line-height: 1.5; }
+    .deadline { font-size: 13px; color: #42566f; }
+
+    .card a {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+      padding: 11px 15px;
+      border-radius: 7px;
+      margin-top: auto;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .card a:hover { background: #0e4d82; }
+
+    .empty {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .scholarship-section { margin-top: 65px; }
+
+    .scholarship-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+      gap: 20px;
+    }
+
+    .scholarship-card {
+      background: white;
+      padding: 23px;
+      border-radius: 12px;
+      border: 1px solid #e3eaf2;
+      box-shadow: 0 3px 13px rgba(20,50,80,.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scholarship-card h3 { color: #123b67; margin-top: 10px; }
+    .scholarship-card p { color: #53647a; font-size: 14px; }
+
+    .scholarship-card a {
+      display: inline-block;
+      background: #1769aa;
+      color: white;
+      padding: 11px 14px;
+      text-align: center;
+      border-radius: 7px;
+      text-decoration: none;
+      margin-top: auto;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .scholarship-card a:hover { background: #0e4d82; }
+
+    .status-label {
+      display: inline-block;
+      color: #17613c;
+      background: #e5f5eb;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      align-self: flex-start;
+      font-weight: bold;
+    }
+
+    .alert-panel {
+      background: linear-gradient(135deg, #102e55 0%, #164e82 100%);
+      color: white;
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(16, 46, 85, 0.16);
+    }
+
+    .alert-panel h2 { color: white; margin-top: 0; margin-bottom: 8px; }
+    .alert-panel h2 span { color: #ffd16b; }
+    .alert-panel > p { color: #e2edfa; margin-top: 0; max-width: 760px; }
+
+    .alert-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .alert-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffd16b;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .alert-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .alert-field { display: flex; flex-direction: column; gap: 6px; }
+    .alert-field label { font-size: 13px; font-weight: bold; color: #f4f7fb; }
+
+    .alert-field input,
+    .alert-field select {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #d5dfeb;
+      background: white;
+      color: #172b4d;
+      font-size: 14px;
+    }
+
+    .alert-windows {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .alert-windows label,
+    .alert-consent label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #f4f7fb;
+      font-size: 13px;
+    }
+
+    .alert-consent { grid-column: 1 / -1; }
+    .alert-consent a { color: #ffd16b; }
+
+    .alert-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .alert-status { font-size: 14px; color: #ffd16b; font-weight: bold; }
+
+    .content-section { margin-top: 55px; }
+
+    .content-panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 13px rgba(20,50,80,.06);
+    }
+
+    .content-panel h2 { color: #123b67; margin-top: 0; }
+    .content-panel p { color: #53647a; }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .resource-card {
+      background: #f8fafd;
+      border: 1px solid #e5ebf3;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resource-card h3 { color: #123b67; margin-top: 0; }
+    .resource-card p { font-size: 14px; color: #53647a; }
+
+    .resource-card a {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #1769aa;
+      color: white;
+      padding: 11px 15px;
+      border-radius: 7px;
+      margin-top: auto;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .resource-card a:hover { background: #0e4d82; }
+
+    .disclosure { font-size: 12px; color: #65748a; }
+
+    .notice {
+      background: #fff8e7;
+      border-left: 4px solid #e5ad32;
+      padding: 16px;
+      margin-top: 35px;
+      border-radius: 6px;
+      color: #59471e;
+      line-height: 1.6;
+    }
+
+    .submit-section {
+      background: white;
+      padding: 35px 22px;
+      text-align: center;
+      border-radius: 12px;
+      margin-top: 45px;
+      box-shadow: 0 3px 13px rgba(20,50,80,.06);
+    }
+
+    .submit-section h2 { color: #123b67; margin-top: 0; }
+    .submit-section p { color: #53647a; line-height: 1.6; }
+
+    footer {
+      text-align: center;
+      padding: 35px 20px;
+      background: #102e55;
+      color: white;
+      margin-top: 65px;
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: #f4bd4f;
+      text-decoration: none;
+      margin: 0 7px;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media(max-width:750px) {
+      .hero { padding: 60px 7%; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-text { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 260px; }
+      .globe { width: 190px; height: 190px; font-size: 85px; }
+      .floating-one { left: 5%; }
+      .floating-two { right: 2%; }
+      .floating-three { left: 5%; }
+      nav { align-items: flex-start; }
+      .nav-links { gap: 12px; }
+    }
+
+    @media(max-width:500px) {
+      .hero h1 { font-size: 32px; }
+      .search-box { flex-direction: column; }
+      .search-box button { width: 100%; }
+      .content-panel, .alert-panel { padding: 22px; }
+      .logo { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="/spanish.html" class="logo">🌍 Opportunity Bridge</a>
+    <div class="nav-links">
+      <a href="#opportunities">Oportunidades</a>
+      <a href="scholarships.html">Becas</a>
+      <a href="jobs.html">Empleos y Pasantías</a>
+      <a href="#deadline-alerts">Alertas de Fechas</a>
+      <a href="#career-support">Apoyo Profesional</a>
+      <a href="#about">Acerca de</a>
+      <a href="#contact">Contacto</a>
+      <select aria-label="Seleccionar idioma" onchange="if(this.value) window.location.href=this.value;" style="background:#123b67;color:#ffffff;border:1px solid #f4bd4f;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:bold;cursor:pointer;">
+        <option value="/">🌐 EN</option>
+        <option value="/swahili.html">🇰🇪 SW (Kiswahili)</option>
+        <option value="/french.html">🇫🇷 FR (Français)</option>
+        <option value="/arabic.html">🇸🇦 AR (العربية)</option>
+        <option value="/spanish.html" selected>🇪🇸 ES (Español)</option>
+      </select>
+    </div>
+    <a class="submit-button" href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer">Publicar Oportunidad</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-label">🌍 Tu futuro comienza aquí</span>
+      <h1>Descubre Oportunidades. <span>Construye Tu Futuro.</span></h1>
+      <p class="hero-text">Tu puerta de entrada a becas globales, empleos remotos, pasantías, subvenciones y cursos gratuitos en línea. Encuentra oportunidades para aprender, crecer y avanzar.</p>
+      <div class="hero-actions">
+        <a href="scholarships.html" class="hero-primary">Explorar Becas →</a>
+        <a href="jobs.html" class="hero-secondary">Ver Empleos y Pasantías</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="globe">🌍</div>
+      <div class="floating-card floating-one">🎓 Becas</div>
+      <div class="floating-card floating-two">💼 Empleos y Pasantías</div>
+      <div class="floating-card floating-three">📚 Cursos Gratuitos</div>
+    </div>
+  </div>
+</section>
+
+<div class="search-area">
+  <div class="search-box">
+    <input id="search" type="search" placeholder="Busca becas, empleos en Amazon, NHS, pasantías, cursos..." aria-label="Buscar oportunidades">
+    <button id="searchButton" type="button">Buscar</button>
+  </div>
+</div>
+
+<main>
+
+<!-- 1. EXPLORE OPPORTUNITIES CATEGORY HUB -->
+<section id="opportunities" class="hub-section">
+  <div class="section-heading centered">
+    <h2>Explorar Oportunidades</h2>
+    <p>Descubre oportunidades para aprender, trabajar y crecer.</p>
+  </div>
+
+  <div class="opportunity-grid">
+    <div class="opportunity-card">
+      <h3>🎓 Becas (Scholarships)</h3>
+      <p>Encuentra becas internacionales y por mérito para financiar tu educación.</p>
+      <a href="scholarships.html">Explorar Becas</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>💼 Empleos Remotos y Globales</h3>
+      <p>Descubre vacantes remotas, carreras en Amazon, puestos en el NHS y empleos globales.</p>
+      <a href="jobs.html">Explorar Empleos</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>🚀 Pasantías (Internships)</h3>
+      <p>Encuentra pasantías remuneradas para estudiantes internacionales y gana experiencia laboral.</p>
+      <a href="jobs.html">Explorar Pasantías</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>💡 Subvenciones (Grants)</h3>
+      <p>Descubre fondos para educación, emprendimiento y proyectos comunitarios o de investigación.</p>
+      <a href="#live-directory" onclick="quickFilter('Grant')">Explorar Subvenciones</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>📚 Cursos Gratuitos en Línea</h3>
+      <p>Desarrolla nuevas habilidades mediante programas de formación gratuita en línea.</p>
+      <a href="#live-directory" onclick="quickFilter('Free Course')">Explorar Cursos</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>🏆 Concursos y Convocatorias</h3>
+      <p>Encuentra concursos, retos y programas para mostrar tu talento y proyectos.</p>
+      <a href="#live-directory" onclick="quickFilter('Competition')">Explorar Concursos</a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. LIVE SEARCHABLE & FILTERABLE OPPORTUNITY DIRECTORY -->
+<section id="live-directory" class="directory-section">
+  <div class="section-heading">
+    <h2>Directorio en Vivo de Oportunidades</h2>
+    <p>Filtra becas verificadas, subvenciones, pasantías, empleos y cursos gratuitos por categoría o país.</p>
+  </div>
+
+  <div class="filters">
+    <select id="category" aria-label="Filtrar por categoría">
+      <option value="">Todas las categorías</option>
+      <option value="Scholarship">Beca (Scholarship)</option>
+      <option value="Grant">Subvención (Grant)</option>
+      <option value="Internship">Pasantía (Internship)</option>
+      <option value="Free Course">Curso Gratuito (Free Course)</option>
+      <option value="Job">Empleo (Job)</option>
+      <option value="Competition">Concurso (Competition)</option>
+    </select>
+
+    <select id="country" aria-label="Filtrar por país">
+      <option value="">Todos los países</option>
+      <option value="Global">Global</option>
+      <option value="Kenya">Kenia (Kenya)</option>
+      <option value="Uganda">Uganda</option>
+      <option value="Tanzania">Tanzania</option>
+      <option value="Rwanda">Ruanda</option>
+      <option value="Ethiopia">Etiopía</option>
+      <option value="Nigeria">Nigeria</option>
+      <option value="Ghana">Ghana</option>
+      <option value="South Africa">Sudáfrica</option>
+      <option value="India">India</option>
+      <option value="Philippines">Filipinas</option>
+      <option value="United States">Estados Unidos (USA)</option>
+      <option value="United Kingdom">Reino Unido (UK)</option>
+      <option value="Canada">Canadá</option>
+    </select>
+
+    <button id="resetFilters" type="button" class="reset-button" style="display: none;">Restablecer Filtros</button>
+  </div>
+
+  <p id="loadStatus" aria-live="polite">Cargando oportunidades...</p>
+  <div id="results" class="cards"></div>
+</section>
+
+<!-- 3. LATEST JOB OPPORTUNITIES -->
+<section id="jobs" class="hub-section">
+  <div class="section-heading centered">
+    <h2>Portales de Empleo y Carrera</h2>
+    <p>Explora vacantes verificadas de Opportunity Bridge y empleadores globales líderes.</p>
+  </div>
+
+  <div class="opportunity-grid">
+    <div class="opportunity-card">
+      <h3>🌍 Empleos y Pasantías en Opportunity Bridge</h3>
+      <p>Explora empleos remotos verificados, vacantes en Amazon, puestos en el NHS y pasantías remuneradas.</p>
+      <a href="jobs.html">Ver Todos los Empleos y Pasantías →</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>Remote Jobs</h3>
+      <p>Descubre oportunidades de trabajo remoto desde cualquier parte del mundo.</p>
+      <a href="https://www.remoteok.com/" target="_blank" rel="noopener noreferrer">Buscar Empleos Remotos</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>UN Careers</h3>
+      <p>Explora oportunidades profesionales y pasantías en las Naciones Unidas.</p>
+      <a href="https://careers.un.org/" target="_blank" rel="noopener noreferrer">Ver Empleos en la ONU</a>
+    </div>
+
+    <div class="opportunity-card">
+      <h3>LinkedIn Jobs</h3>
+      <p>Busca ofertas de empleo en distintos sectores e industrias.</p>
+      <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">Buscar Empleos</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. FEATURED SCHOLARSHIPS FOR 2027 -->
+<section id="scholarships" class="scholarship-section">
+  <div class="section-heading">
+    <h2>🎓 Becas Destacadas para 2027</h2>
+    <p>Explora oportunidades de financiación educativa de universidades y programas internacionales.</p>
+  </div>
+
+  <div class="scholarship-grid">
+    <article class="scholarship-card" data-deadline="2026-12-08">
+      <span class="status-label">Convocatorias 2027</span>
+      <h3>🇬🇧 Commonwealth Shared Scholarships</h3>
+      <p><strong>Destino:</strong> Reino Unido (United Kingdom)</p>
+      <p><strong>Nivel de estudios:</strong> Maestría (Master's degree)</p>
+      <p><strong>Elegibilidad:</strong> Solicitantes elegibles de países de la Commonwealth.</p>
+      <p><strong>Fecha límite:</strong> Según la información oficial publicada del programa.</p>
+      <p>Estas becas apoyan a estudiantes elegibles que cursan programas de maestría seleccionados en universidades del Reino Unido.</p>
+      <a href="https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships/" target="_blank" rel="noopener noreferrer">Información Oficial de la Beca</a>
+    </article>
+
+    <article class="scholarship-card">
+      <span class="status-label">Fechas varían por programa</span>
+      <h3>🇪🇺 Erasmus Mundus Joint Master's</h3>
+      <p><strong>Destino:</strong> Europa (Europe)</p>
+      <p><strong>Nivel de estudios:</strong> Maestría (Master's degree)</p>
+      <p><strong>Elegibilidad:</strong> Estudiantes de todo el mundo.</p>
+      <p><strong>Fecha límite:</strong> Varía según el programa y la universidad.</p>
+      <p>Los programas seleccionados ofrecen becas que pueden cubrir costos de participación, viaje y manutención.</p>
+      <a href="https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters" target="_blank" rel="noopener noreferrer">Información Oficial de Erasmus Mundus</a>
+    </article>
+  </div>
+</section>
+
+<!-- 4B. 30 / 14 / 3-DAY DEADLINE ALERT ENGINE (EMAIL + WHATSAPP DIGEST) -->
+<section id="deadline-alerts" class="content-section">
+  <div class="alert-panel">
+    <h2>⏰ No Pierdas Ningún Cierre: <span>Alertas de Fechas a 30 / 14 / 3 Días</span></h2>
+    <p>Recibe resúmenes automáticos por Correo Electrónico y WhatsApp antes de que cierren las convocatorias de becas, subvenciones, pasantías y empleos.</p>
+
+    <div class="alert-pills">
+      <span class="alert-pill">Preparación a 30 Días</span>
+      <span class="alert-pill">Aviso a 14 Días</span>
+      <span class="alert-pill">Última Llamada a 3 Días</span>
+      <span class="alert-pill">Correo + WhatsApp</span>
+    </div>
+
+    <form id="deadlineAlertForm" class="alert-form">
+      <div class="alert-field">
+        <label for="alertEmail">Correo Electrónico</label>
+        <input id="alertEmail" name="email" type="email" placeholder="tu@ejemplo.com">
+      </div>
+
+      <div class="alert-field">
+        <label for="alertWhatsapp">Número de WhatsApp (con código de país)</label>
+        <input id="alertWhatsapp" name="whatsapp" type="tel" placeholder="+34 6XX XXX XXX">
+      </div>
+
+      <div class="alert-field">
+        <label for="alertChannel">Canal de Alerta Preferido</label>
+        <select id="alertChannel" name="channel">
+          <option value="Email + WhatsApp">Correo + WhatsApp</option>
+          <option value="Email Only">Solo Correo Electrónico</option>
+          <option value="WhatsApp Only">Solo WhatsApp</option>
+        </select>
+      </div>
+
+      <div class="alert-field">
+        <label for="alertCategory">Tipo de Oportunidad</label>
+        <select id="alertCategory" name="category">
+          <option value="All Opportunities">Todas las Oportunidades</option>
+          <option value="Scholarship">Becas (Scholarships)</option>
+          <option value="Grant">Subvenciones (Grants)</option>
+          <option value="Internship">Pasantías (Internships)</option>
+          <option value="Job">Empleos (Jobs)</option>
+          <option value="Free Course">Cursos Gratuitos (Free Courses)</option>
+        </select>
+      </div>
+
+      <div class="alert-field">
+        <label for="alertCountry">País / Región</label>
+        <select id="alertCountry" name="country">
+          <option value="Global">Global</option>
+          <option value="Kenya">Kenia</option>
+          <option value="Uganda">Uganda</option>
+          <option value="Tanzania">Tanzania</option>
+          <option value="Rwanda">Ruanda</option>
+          <option value="Ethiopia">Etiopía</option>
+          <option value="Nigeria">Nigeria</option>
+          <option value="Ghana">Ghana</option>
+          <option value="South Africa">Sudáfrica</option>
+          <option value="United Kingdom">Reino Unido (UK)</option>
+          <option value="United States">Estados Unidos (USA)</option>
+          <option value="Canada">Canadá</option>
+        </select>
+      </div>
+
+      <div class="alert-windows">
+        <span><strong>Recordatorios:</strong></span>
+        <label><input type="checkbox" name="windows" value="30d" checked> 30 Días Antes</label>
+        <label><input type="checkbox" name="windows" value="14d" checked> 14 Días Antes</label>
+        <label><input type="checkbox" name="windows" value="3d" checked> 3 Días Antes (Final)</label>
+      </div>
+
+      <div class="alert-consent">
+        <label>
+          <input id="alertConsent" type="checkbox" required>
+          Acepto recibir alertas de fechas límite y acepto la <a href="privacy.html">Política de Privacidad</a>.
+        </label>
+      </div>
+
+      <div class="alert-actions">
+        <button type="submit" class="submit-button">Activar Alertas de Fechas</button>
+        <span id="alertStatus" class="alert-status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- 5. SCHOLARSHIP & CAREER GUIDES -->
+<section id="learning-guides" class="content-section">
+  <div class="content-panel">
+    <h2>📚 Guías de Becas y Desarrollo Profesional</h2>
+    <p>Aprende a encontrar convocatorias legítimas, preparar postulaciones sólidas y mejorar tu perfil profesional.</p>
+    <div class="resource-grid">
+      <article class="resource-card">
+        <h3>Cómo Encontrar Becas Internacionales</h3>
+        <p>Descubre dónde buscar, cómo verificar la elegibilidad y cómo preparar tu solicitud.</p>
+        <a href="scholarship-guide.html">Leer la Guía Completa →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. CAREER SUPPORT RESOURCES -->
+<section id="career-support" class="content-section">
+  <div class="content-panel">
+    <h2>💼 Recursos de Apoyo Profesional</h2>
+    <p>¿Buscas empleo? Explora servicios profesionales que pueden ayudarte a mejorar tus postulaciones.</p>
+    <p class="disclosure">Algunos enlaces de esta sección son enlaces de afiliado. Podemos recibir una comisión por compras válidas sin costo adicional para ti.</p>
+
+    <div class="resource-grid">
+      <article class="resource-card">
+        <h3>Optimización de Perfil de LinkedIn</h3>
+        <p>Mejora tu perfil de LinkedIn y presenta tus habilidades de forma profesional ante reclutadores.</p>
+        <a href="https://go.fiverr.com/visit/?bta=1173802&brand=fiverrmarketplace&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsearch%252Fgigs%253Fquery%253DLinkedIn%252520Profile%252520Optimization" target="_blank" rel="nofollow sponsored noopener noreferrer">Explorar Servicios de LinkedIn</a>
+      </article>
+
+      <article class="resource-card">
+        <h3>Redacción de Carta de Presentación</h3>
+        <p>Encuentra profesionales que te ayuden a redactar una carta de presentación efectiva.</p>
+        <a href="https://go.fiverr.com/visit/?bta=1173802&brand=fiverrmarketplace&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsearch%252Fgigs%253Fquery%253DCover%252520Letter%252520Writing" target="_blank" rel="nofollow sponsored noopener noreferrer">Explorar Cartas de Presentación</a>
+      </article>
+
+      <article class="resource-card">
+        <h3>Preparación para Entrevistas</h3>
+        <p>Accede a coaching de entrevistas, preguntas de práctica y orientación profesional.</p>
+        <a href="https://go.fiverr.com/visit/?bta=1173802&brand=fiverrmarketplace&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsearch%252Fgigs%253Fquery%253DInterview%252520Preparation%252520Services" target="_blank" rel="nofollow sponsored noopener noreferrer">Explorar Preparación de Entrevistas</a>
+      </article>
+
+      <article class="resource-card">
+        <h3>Redacción de CV y Currículum</h3>
+        <p>Conecta con especialistas para crear o mejorar tu CV y currículum profesional.</p>
+        <a href="https://go.fiverr.com/visit/?bta=1173802&brand=fiverrmarketplace&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsearch%252Fgigs%253Fquery%253DResume%252520Writing" target="_blank" rel="nofollow sponsored noopener noreferrer">Explorar Servicios de CV</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ABOUT & SUBMISSIONS -->
+<section id="about" class="content-section">
+  <div class="content-panel">
+    <h2>Acerca de Opportunity Bridge</h2>
+    <p>Opportunity Bridge es una plataforma global que conecta a las personas con becas, subvenciones, pasantías, empleos, concursos y cursos gratuitos en línea.</p>
+    <p>Nuestra misión es facilitar el descubrimiento de oportunidades y ayudar a las personas a construir un futuro mejor, sin importar su lugar de origen.</p>
+    <p>Nuestra plataforma es gratuita para los usuarios y se sostiene mediante alianzas claramente identificadas, listados patrocinados, publicidad y marketing de afiliados.</p>
+  </div>
+</section>
+
+<section class="submit-section">
+  <h2>¿Tienes una Oportunidad para Compartir?</h2>
+  <p>Las organizaciones, escuelas, empresas y proveedores pueden enviar becas, subvenciones, pasantías, empleos y cursos gratuitos para su revisión.</p>
+  <a class="submit-button" href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer">Publicar Oportunidad</a>
+</section>
+
+<section id="advertise" class="submit-section">
+  <h2>Anúnciate en Opportunity Bridge</h2>
+  <p>¿Representas a una organización, empresa o centro de formación? Promociona tus becas, empleos, pasantías, subvenciones y programas ante una audiencia global.</p>
+  <a class="submit-button" href="https://docs.google.com/forms/d/e/1FAIpQLSc40xYiJwqH5zjnjtrkpQutcLH0igxjW9rmjWBxNtbBvyH6yw/viewform" target="_blank" rel="noopener noreferrer">Anúnciate con Nosotros</a>
+</section>
+
+<div class="notice">
+  <strong>Importante:</strong> Visita siempre el sitio web oficial para confirmar la elegibilidad, las fechas límite y los requisitos. Las oportunidades pueden cerrar o cambiar. Opportunity Bridge no garantiza la selección ni la financiación. Nunca pagues a desconocidos para obtener una beca.
+</div>
+
+<section id="contact" class="submit-section">
+  <h2>Contactar a Opportunity Bridge</h2>
+  <p>¿Tienes alguna pregunta, propuesta de alianza, consulta publicitaria o comentario? Nos encantará saber de ti.</p>
+  <p>Correo electrónico: <a href="mailto:georgenjogu673@gmail.com">Contactar a Opportunity Bridge</a></p>
+  <a class="submit-button" href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer">Publicar Oportunidad</a>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>🌍 Opportunity Bridge</strong></p>
+  <p>Descubre oportunidades. Impulsa tu futuro.</p>
+  <p>
+    <a href="scholarships.html">Scholarships</a>
+    <a href="jobs.html">Jobs &amp; Internships</a>
+    <a href="scholarship-guide.html">Scholarship Guide</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </p>
+  <p>© 2026 Opportunity Bridge. Todos los derechos reservados.</p>
+</footer>
+
+<script>
+  const starterOpportunities = [
+    {
+      title: "Explore Global Scholarships",
+      category: "Scholarship",
+      country: "Global",
+      description: "Descubre oportunidades de financiación educativa en todo el mundo.",
+      deadline: "Ongoing",
+      link: "https://www.scholarshipportal.com/",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "World Bank Scholarships",
+      category: "Scholarship",
+      country: "Global",
+      description: "Explora información sobre becas y oportunidades educativas del Banco Mundial.",
+      deadline: "Varies",
+      link: "https://www.worldbank.org/en/programs/scholarships",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "Google Free Courses",
+      category: "Free Course",
+      country: "Global",
+      description: "Desarrolla habilidades digitales y profesionales mediante cursos gratuitos en línea.",
+      deadline: "Ongoing",
+      link: "https://grow.google/",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "UN Careers and Internships",
+      category: "Internship",
+      country: "Global",
+      description: "Explora oportunidades laborales y pasantías en las Naciones Unidas.",
+      deadline: "Rolling",
+      link: "https://careers.un.org/",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "Government of Canada Scholarships",
+      category: "Scholarship",
+      country: "Canada",
+      description: "Encuentra información sobre becas para estudiantes internacionales en Canadá.",
+      deadline: "Varies",
+      link: "https://www.educanada.ca/scholarships-bourses/index.aspx?lang=eng",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "UK Government Scholarships",
+      category: "Scholarship",
+      country: "United Kingdom",
+      description: "Explora becas en el Reino Unido a través del programa Chevening.",
+      deadline: "Varies",
+      link: "https://www.chevening.org/",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "Kenya Government Opportunities",
+      category: "Grant",
+      country: "Kenya",
+      description: "Explora iniciativas juveniles e información de empleo público en Kenia.",
+      deadline: "Ongoing",
+      link: "https://www.labourmarket.go.ke/youth-initiatives/",
+      sponsored: false,
+      sponsorName: ""
+    },
+    {
+      title: "USA Fulbright Program",
+      category: "Scholarship",
+      country: "United States",
+      description: "Explora oportunidades de intercambio educativo y becas en Estados Unidos.",
+      deadline: "Varies",
+      link: "https://fulbrightprogram.org/",
+      sponsored: false,
+      sponsorName: ""
+    }
+  ];
+
+  const GOOGLE_SHEET_URL =
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6X1KjNwmGhNFVpkAEeQIf3jxOpDeXML4e1tftya-0AGtkgcwIQtVy0WElZTSwIH3qIapUVoFBKmAv/pub?gid=1040139166&single=true&output=csv";
+
+  const ALERT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWQ7IfsOV4X4qA0yLUNhj15uWO9orjgi6NytL4Las5eo8Ladyztt3sm0tgOh52c_IVfQ/exec";
+  const TELEMETRY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWQ7IfsOV4X4qA0yLUNhj15uWO9orjgi6NytL4Las5eo8Ladyztt3sm0tgOh52c_IVfQ/exec";
+  let opportunities = [...starterOpportunities];
+  const searchInput = document.getElementById("search");
+  const searchButton = document.getElementById("searchButton");
+  const categorySelect = document.getElementById("category");
+  const countrySelect = document.getElementById("country");
+  const resetFiltersButton = document.getElementById("resetFilters");
+  const resultsContainer = document.getElementById("results");
+  const loadStatus = document.getElementById("loadStatus");
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let value = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const next = text[i + 1];
+
+      if (char === '"' && insideQuotes && next === '"') {
+        value += '"';
+        i++;
+      } else if (char === '"') {
+        insideQuotes = !insideQuotes;
+      } else if (char === "," && !insideQuotes) {
+        row.push(value);
+        value = "";
+      } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+        if (char === "\r" && next === "\n") i++;
+        row.push(value);
+
+        if (row.some(cell => cell.trim() !== "")) rows.push(row);
+
+        row = [];
+        value = "";
+      } else {
+        value += char;
+      }
+    }
+
+    row.push(value);
+    if (row.some(cell => cell.trim() !== "")) rows.push(row);
+
+    return rows;
+  }
+
+  function clean(value) {
+    return String(value || "").trim();
+  }
+
+  function normaliseHeader(value) {
+    return clean(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+  }
+
+  function findColumn(headers, possibleNames) {
+    return headers.findIndex(header =>
+      possibleNames.includes(normaliseHeader(header))
+    );
+  }
+
+  function isSafeLink(link) {
+    try {
+      const url = new URL(link);
+      return url.protocol === "https:" || url.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+
+  function parseDeadlineDate(deadlineStr) {
+    const raw = clean(deadlineStr);
+    if (!raw || /varies|ongoing|rolling|open|tbd/i.test(raw)) return null;
+
+    const isoMatch = raw.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+    const candidate = isoMatch ? isoMatch[1] : raw;
+    const parsed = new Date(candidate);
+    if (isNaN(parsed.getTime())) return null;
+
+    parsed.setHours(23, 59, 59, 999);
+    return parsed;
+  }
+
+  function isExpired(deadlineStr) {
+    const deadlineDate = parseDeadlineDate(deadlineStr);
+    if (!deadlineDate) return false;
+    return new Date() > deadlineDate;
+  }
+
+  function getDeadlineBadge(deadlineStr) {
+    const deadlineDate = parseDeadlineDate(deadlineStr);
+    if (!deadlineDate) return "";
+
+    const diffDays = Math.ceil((deadlineDate - new Date()) / (1000 * 60 * 60 * 24));
+    if (diffDays < 0) return `<span class="alert-badge">Cerrada</span>`;
+    if (diffDays <= 3) return `<span class="alert-badge">🚨 Quedan ${diffDays}d</span>`;
+    if (diffDays <= 14) return `<span class="alert-badge">⏰ Quedan ${diffDays}d</span>`;
+    if (diffDays <= 30) return `<span class="alert-badge">📅 Quedan ${diffDays}d</span>`;
+    return "";
+  }
+
+  function escapeHtml(text) {
+    return String(text || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function trackClick(opp) {
+    if (!TELEMETRY_WEBHOOK_URL) return;
+    fetch(TELEMETRY_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        type: "click_telemetry",
+        timestamp: new Date().toISOString(),
+        title: opp.title,
+        category: opp.category,
+        country: opp.country,
+        sponsored: opp.sponsored ? "YES" : "NO",
+        sponsorName: opp.sponsorName || "",
+        link: opp.link
+      })
+    }).catch(() => {});
+  }
+
+  function renderOpportunities() {
+    const query = clean(searchInput.value).toLowerCase();
+    const selectedCat = clean(categorySelect.value).toLowerCase();
+    const selectedCountry = clean(countrySelect.value).toLowerCase();
+
+    const hasFilters = Boolean(query || selectedCat || selectedCountry);
+    resetFiltersButton.style.display = hasFilters ? "inline-block" : "none";
+
+    const filtered = opportunities
+      .filter(opp => {
+        if (isExpired(opp.deadline)) return false;
+
+        const matchesQuery =
+          !query ||
+          opp.title.toLowerCase().includes(query) ||
+          opp.description.toLowerCase().includes(query) ||
+          opp.category.toLowerCase().includes(query) ||
+          opp.country.toLowerCase().includes(query);
+
+        const matchesCat =
+          !selectedCat || opp.category.toLowerCase().includes(selectedCat);
+
+        const matchesCountry =
+          !selectedCountry ||
+          opp.country.toLowerCase().includes(selectedCountry) ||
+          opp.country.toLowerCase() === "global";
+
+        return matchesQuery && matchesCat && matchesCountry;
+      })
+      .sort((a, b) => Number(b.sponsored) - Number(a.sponsored));
+
+    if (!filtered.length) {
+      resultsContainer.innerHTML = `<div class="empty">Ninguna oportunidad coincide con tus filtros. Intenta restablecer los filtros o buscar con otra palabra clave.</div>`;
+      return;
+    }
+
+    resultsContainer.innerHTML = filtered
+      .map((opp, idx) => {
+        const badge = getDeadlineBadge(opp.deadline);
+        const safeUrl = isSafeLink(opp.link) ? opp.link : "#";
+        return `
+          <article class="card ${opp.sponsored ? "sponsored-card" : ""}">
+            <div class="card-badges">
+              ${opp.sponsored ? `<span class="sponsored-badge">★ PATROCINADO</span>` : ""}
+              <span class="tag">${escapeHtml(opp.category)}</span>
+              <span class="tag">${escapeHtml(opp.country)}</span>
+              ${badge}
+            </div>
+            <h3>${escapeHtml(opp.title)}</h3>
+            <p>${escapeHtml(opp.description)}</p>
+            <p class="deadline"><strong>Fecha límite:</strong> ${escapeHtml(opp.deadline)}</p>
+            <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" data-idx="${idx}">Ver Oportunidad →</a>
+          </article>
+        `;
+      })
+      .join("");
+
+    resultsContainer.querySelectorAll("a[data-idx]").forEach(linkEl => {
+      linkEl.addEventListener("click", () => {
+        const item = filtered[Number(linkEl.dataset.idx)];
+        if (item) trackClick(item);
+      });
+    });
+  }
+
+  function quickFilter(categoryName) {
+    categorySelect.value = categoryName;
+    renderOpportunities();
+  }
+
+  async function loadSheetOpportunities() {
+    try {
+      const res = await fetch(GOOGLE_SHEET_URL);
+      if (!res.ok) throw new Error("Failed to fetch sheet");
+      const csvText = await res.text();
+      const rows = parseCSV(csvText);
+      if (rows.length < 2) throw new Error("No rows found");
+
+      const headers = rows[0];
+      const titleIdx = findColumn(headers, ["title", "opportunitytitle"]);
+      const catIdx = findColumn(headers, ["category", "opportunitycategory"]);
+      const countryIdx = findColumn(headers, ["country", "eligiblecountry", "eligiblecountries"]);
+      const descIdx = findColumn(headers, ["description", "opportunitydescription"]);
+      const linkIdx = findColumn(headers, ["officiallink", "link", "website", "url"]);
+      const deadlineIdx = findColumn(headers, ["deadline", "applicationdeadline", "deadlinedate"]);
+      const statusIdx = findColumn(headers, ["reviewstatus", "status"]);
+      const sponsoredIdx = findColumn(headers, ["sponsored", "issponsored"]);
+      const sponsorNameIdx = findColumn(headers, ["sponsorname", "sponsor"]);
+
+      const parsed = [];
+      for (let i = 1; i < rows.length; i++) {
+        const r = rows[i];
+        const title = titleIdx !== -1 ? clean(r[titleIdx]) : "";
+        const status = statusIdx !== -1 ? clean(r[statusIdx]).toLowerCase() : "";
+        const deadline = deadlineIdx !== -1 ? clean(r[deadlineIdx]) || "Varies" : "Varies";
+        if (!title || (status && status !== "approved") || isExpired(deadline)) continue;
+
+        parsed.push({
+          title,
+          category: catIdx !== -1 ? clean(r[catIdx]) || "Opportunity" : "Opportunity",
+          country: countryIdx !== -1 ? clean(r[countryIdx]) || "Global" : "Global",
+          description: descIdx !== -1 ? clean(r[descIdx]) : "",
+          link: linkIdx !== -1 ? clean(r[linkIdx]) || "#" : "#",
+          deadline,
+          sponsored: sponsoredIdx !== -1 ? ["yes", "true", "1"].includes(clean(r[sponsoredIdx]).toLowerCase()) : false,
+          sponsorName: sponsorNameIdx !== -1 ? clean(r[sponsorNameIdx]) : ""
+        });
+      }
+
+      if (parsed.length) {
+        opportunities = parsed;
+        loadStatus.textContent = `Mostrando ${opportunities.length} oportunidades verificadas.`;
+      } else {
+        loadStatus.textContent = `Mostrando ${opportunities.length} oportunidades destacadas.`;
+      }
+    } catch (err) {
+      loadStatus.textContent = `Mostrando ${opportunities.length} oportunidades destacadas.`;
+    }
+    renderOpportunities();
+  }
+
+  const urlQuery = new URLSearchParams(window.location.search).get("q");
+  if (urlQuery) {
+    searchInput.value = urlQuery;
+  }
+
+  searchInput.addEventListener("input", renderOpportunities);
+  searchButton.addEventListener("click", renderOpportunities);
+  categorySelect.addEventListener("change", renderOpportunities);
+  countrySelect.addEventListener("change", renderOpportunities);
+  resetFiltersButton.addEventListener("click", () => {
+    searchInput.value = "";
+    categorySelect.value = "";
+    countrySelect.value = "";
+    renderOpportunities();
+  });
+
+  const deadlineForm = document.getElementById("deadlineAlertForm");
+  const alertStatus = document.getElementById("alertStatus");
+
+  if (deadlineForm) {
+    deadlineForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const email = clean(document.getElementById("alertEmail").value);
+      const rawWhatsapp = clean(document.getElementById("alertWhatsapp").value);
+      const whatsapp = rawWhatsapp.replace(/[\s()-]/g, "");
+      let channel = document.getElementById("alertChannel").value;
+      const category = document.getElementById("alertCategory").value;
+      const country = document.getElementById("alertCountry").value;
+      if (!email && !whatsapp) {
+        alertStatus.textContent = "⚠️ Por favor ingresa un Correo Electrónico o un Número de WhatsApp.";
+        return;
+      }
+
+      if (email && !whatsapp) {
+        channel = "Email Only";
+      } else if (whatsapp && !email) {
+        channel = "WhatsApp Only";
+      }
+
+      const checkedWindows = Array.from(
+        deadlineForm.querySelectorAll('input[name="windows"]:checked')
+      ).map(cb => cb.value);
+
+      const windows = checkedWindows.length ? checkedWindows.join(",") : "30d,14d,3d";
+      const submitBtn = deadlineForm.querySelector('button[type="submit"]');
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Guardando...";
+      alertStatus.textContent = "Guardando tu alerta de fechas límite...";
+
+      try {
+        await fetch(ALERT_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            timestamp: new Date().toISOString(),
+            email: email,
+            whatsapp: whatsapp,
+            channel: channel,
+            category: category,
+            country: country,
+            windows: windows
+          })
+        });
+
+        alertStatus.textContent = `✅ ¡Activado! Alertas configuradas por ${channel}.`;
+        deadlineForm.reset();
+      } catch (err) {
+        alertStatus.textContent = "❌ No se pudo guardar en este momento. Inténtalo de nuevo.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Activar Alertas de Fechas";
+      }
+    });
+  }
+
+  renderOpportunities();
+  loadSheetOpportunities();
+</script>
+
+<!-- Cookie Notice Banner -->
+<div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102e55;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,46,85,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+  <span>
+    Usamos cookies para analítica, preferencias de alertas y anuncios de Google AdSense. Más información en nuestra
+    <a href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Política de Privacidad</a>.
+  </span>
+  <button id="acceptCookiesBtn" style="background:#f4c45e;color:#102e55;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
+    Entendido
+  </button>
+</div>
+
+<script>
+  (function () {
+    const banner = document.getElementById("cookieBanner");
+    const btn = document.getElementById("acceptCookiesBtn");
+    if (!localStorage.getItem("ob_cookie_notice_accepted")) {
+      banner.style.display = "flex";
+    }
+    btn.addEventListener("click", function () {
+      localStorage.setItem("ob_cookie_notice_accepted", "true");
+      banner.style.display = "none";
+    });
+  })();
+</script>
+
+</body>
+</html>
