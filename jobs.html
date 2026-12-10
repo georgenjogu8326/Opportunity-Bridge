@@ -158,8 +158,10 @@
       border-radius: 12px;
       box-shadow: 0 3px 14px #10274712;
       border: 1px solid #e6ebf2;
+      display: flex;
+      flex-direction: column;
     }
-    .card h2 { font-size: 20px; color: #102747; }
+    .card h2 { font-size: 20px; color: #102747; margin-top: 0; }
     .meta { color: #65748a; font-size: 13px; }
     .description { line-height: 1.6; }
     .apply {
@@ -170,11 +172,12 @@
       border-radius: 7px;
       text-decoration: none;
       font-weight: bold;
-      margin-top: 10px;
+      margin-top: auto;
+      align-self: flex-start;
     }
     #message {
       text-align: center;
-      padding: 35px 10px;
+      padding: 20px 10px 28px;
       color: #53647a;
     }
     .faq {
@@ -306,6 +309,45 @@
 <script>
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6X1KjNwmGhNFVpkAEeQIf3jxOpDeXML4e1tftya-0AGtkgcwIQtVy0WElZTSwIH3qIapUVoFBKmAv/pub?gid=1040139166&single=true&output=csv";
 const TELEMETRY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWQ7IfsOV4X4qA0yLUNhj15uWO9orjgi6NytL4Las5eo8Ladyztt3sm0tgOh52c_IVfQ/exec";
+
+const fallbackOpportunities = [
+  {
+    title: "RemoteOK Global Remote Jobs",
+    category: "Job",
+    country: "Global",
+    description: "Browse remote tech, engineering, product, and digital roles open to distributed workers worldwide.",
+    link: "https://www.remoteok.com/",
+    deadline: "Rolling",
+    status: "approved"
+  },
+  {
+    title: "Amazon Careers & Student Internships",
+    category: "Job",
+    country: "Global",
+    description: "Search global Amazon corporate, AWS, operations, virtual roles, and paid student internship openings.",
+    link: "https://www.amazon.jobs/",
+    deadline: "Rolling",
+    status: "approved"
+  },
+  {
+    title: "NHS Jobs UK Healthcare Careers",
+    category: "Job",
+    country: "United Kingdom",
+    description: "Explore clinical, nursing, medical, and support positions across National Health Service trusts in the UK.",
+    link: "https://www.jobs.nhs.uk/",
+    deadline: "Rolling",
+    status: "approved"
+  },
+  {
+    title: "UN Careers & Global Internships",
+    category: "Internship",
+    country: "Global",
+    description: "Discover international career openings and internship programs across United Nations agencies.",
+    link: "https://careers.un.org/",
+    deadline: "Rolling",
+    status: "approved"
+  }
+];
 
 const listings = document.getElementById("listings");
 const message = document.getElementById("message");
@@ -468,7 +510,7 @@ async function loadOpportunities() {
       throw new Error("Required spreadsheet columns are missing");
     }
 
-    opportunities = rows.slice(1).map(row => ({
+    const parsed = rows.slice(1).map(row => ({
       title: (row[titleIndex] || "").trim(),
       category: (row[categoryIndex] || "").trim(),
       country: (row[countryIndex] || "").trim(),
@@ -485,10 +527,13 @@ async function loadOpportunities() {
       !isExpired(item.deadline)
     );
 
+    opportunities = parsed.length ? parsed : fallbackOpportunities;
     render();
   } catch (error) {
     console.error(error);
-    message.textContent = "We couldn't load the opportunities. Please try again later.";
+    opportunities = fallbackOpportunities;
+    render();
+    message.textContent = "Showing featured job & internship portals while live listings refresh.";
   }
 }
 
@@ -525,15 +570,4 @@ loadOpportunities();
   (function () {
     const banner = document.getElementById("cookieBanner");
     const btn = document.getElementById("acceptCookiesBtn");
-    if (!localStorage.getItem("ob_cookie_notice_accepted")) {
-      banner.style.display = "flex";
-    }
-    btn.addEventListener("click", function () {
-      localStorage.setItem("ob_cookie_notice_accepted", "true");
-      banner.style.display = "none";
-    });
-  })();
-</script>
-
-</body>
-</html>
+    if (!localStorage
