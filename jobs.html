@@ -455,3 +455,433 @@ const I18N = {
     searchPlaceholder: "Rechercher télétravail, emplois Amazon, NHS ou stages...",
     optAll: "Toutes les opportunités",
     optJobs: "Emplois",
+    optInternships: "Stages",
+    tagAll: "Toutes les offres",
+    tagRemote: "Télétravail",
+    tagAmazon: "Emplois Amazon",
+    tagNhs: "Emplois NHS",
+    tagInternship: "Stages",
+    loading: "Chargement des opportunités...",
+    noResults: "Aucun emploi ou stage actif trouvé pour votre recherche.",
+    foundCount: (n) => `${n} opportunité${n > 1 ? "s" : ""} active${n > 1 ? "s" : ""} trouvée${n > 1 ? "s" : ""}.`,
+    deadlineLabel: "Date limite",
+    checkSite: "Voir le site officiel",
+    viewBtn: "Voir l'Offre",
+    faqHeading: "Foire Aux Questions : Emplois Internationaux, Amazon, NHS & Stages",
+    faqQ1: "Comment postuler aux emplois à distance et stages étudiants chez Amazon ?",
+    faqA1: 'Amazon publie des postes mondiaux, AWS cloud, support client et télétravail ainsi que des stages rémunérés sur son portail carrières officiel. Filtrez par lieu ou « Virtual Location » sur Amazon Jobs.',
+    faqQ2: "Les candidats internationaux peuvent-ils postuler aux emplois du NHS au Royaume-Uni ?",
+    faqA2: "Oui. De nombreux établissements du NHS recrutent des infirmiers, médecins et professionnels de santé internationaux via le visa Health and Care Worker du Royaume-Uni. Vérifiez les conditions de parrainage et d'inscription NMC ou GMC sur chaque offre.",
+    faqQ3: "Les étudiants internationaux peuvent-ils décrocher des stages mondiaux ?",
+    faqA3: "Oui. De nombreuses organisations internationales, entreprises technologiques, agences de l'ONU et startups proposent des stages ouverts aux étudiants du monde entier.",
+    faqQ4: "Les stages internationaux sont-ils rémunérés ?",
+    faqA4: "De nombreux stages internationaux et à distance offrent une gratification mensuelle, un salaire horaire ou des indemnités de voyage et de subsistance.",
+    faqQ5: "Les étudiants internationaux peuvent-ils faire un stage aux États-Unis ou à distance ?",
+    faqA5: "Les étudiants internationaux aux États-Unis peuvent souvent effectuer un stage via le CPT ou l'OPT, tandis que les étudiants à l'étranger peuvent postuler à des stages à distance ou des programmes J-1.",
+    footerTagline: "© 2026 Opportunity Bridge. Aider chacun à découvrir des opportunités dans le monde.",
+    footerHome: "Retour à l'Accueil",
+    footerScholarships: "Bourses",
+    footerPrivacy: "Politique de Confidentialité",
+    cookieText: "Nous utilisons des cookies pour l'analyse d'audience, vos préférences et les annonces Google AdSense. En savoir plus dans notre",
+    cookieLink: "Politique de Confidentialité",
+    cookieBtn: "Accepter"
+  },
+  ar: {
+    dir: "rtl",
+    homeHref: "/arabic.html",
+    navHome: "الرئيسية",
+    navScholarships: "المنح الدراسية",
+    navJobs: "الوظائف والتدريب",
+    navSubmit: "أضف فرصة",
+    heroTitle: 'وظائف عن بُعد، Amazon، NHS &amp; <span class="gold">التدريب الدولي</span>',
+    heroSubtitle: "اكتشف الوظائف عن بُعد المعتمدة، ووظائف أمازون، والوظائف الصحية في NHS بالمملكة المتحدة، وبرامج التدريب الدولية.",
+    searchPlaceholder: "ابحث عن وظائف عن بُعد، وظائف Amazon، NHS، أو تدريب...",
+    optAll: "جميع الفرص",
+    optJobs: "الوظائف",
+    optInternships: "التدريب (Internships)",
+    tagAll: "جميع الفرص",
+    tagRemote: "وظائف عن بُعد",
+    tagAmazon: "وظائف Amazon",
+    tagNhs: "وظائف NHS",
+    tagInternship: "تدريب",
+    loading: "جاري تحميل الفرص...",
+    noResults: "لم يتم العثور على وظائف أو برامج تدريب مطابقة لبحثك.",
+    foundCount: (n) => `تم العثور على ${n} فرصة متاحة.`,
+    deadlineLabel: "الموعد النهائي",
+    checkSite: "راجع الموقع الرسمي",
+    viewBtn: "عرض الفرصة",
+    faqHeading: "الأسئلة الشائعة: الوظائف العالمية، Amazon، NHS والتدريب",
+    faqQ1: "كيف أتقدم لوظائف Amazon عن بُعد وبرامج تدريب الطلاب؟",
+    faqA1: 'تنشر أمازون وظائف عالمية في الحوسبة السحابية AWS وخدمة العملاء والعمل من المنزل إلى جانب برامج تدريب مدفوعة الأجر على بوابة التوظيف الرسمية. قم بالتصفية حسب الموقع أو "Virtual Location" على Amazon Jobs.',
+    faqQ2: "هل يمكن للمتقدمين الدوليين التقديم لوظائف NHS في المملكة المتحدة؟",
+    faqA2: "نعم. تقوم العديد من مؤسسات NHS في المملكة المتحدة بتوظيف الممرضين والأطباء والكوادر الصحية الدولية بموجب تأشيرة Health and Care Worker البريطانية. تحقق دائماً من شروط الرعاية والتسجيل في NMC أو GMC.",
+    faqQ3: "هل يمكن للطلاب الدوليين التقديم لبرامج التدريب العالمية؟",
+    faqA3: "نعم. تقدم العديد من المنظمات الدولية وشركات التكنولوجيا ووكالات الأمم المتحدة برامج تدريب مفتوحة للطلاب من جميع أنحاء العالم.",
+    faqQ4: "هل برامج التدريب الدولية مدفوعة الأجر؟",
+    faqA4: "توفر العديد من برامج التدريب الدولية وعن بُعد مكافأة شهرية أو أجراً بالساعة أو بدلات سفر ومعيشة، خاصة في مجالات الهندسة والمالية والأبحاث.",
+    faqQ5: "هل يمكن للطلاب الدوليين التدرب في الولايات المتحدة أو عن بُعد من الخارج؟",
+    faqA5: "يمكن للطلاب الدوليين في الولايات المتحدة التدرب عبر تصريح CPT أو OPT، بينما يمكن للطلاب خارج الولايات المتحدة التقديم لبرامج التدريب عن بُعد أو برامج التبادل J-1.",
+    footerTagline: "© 2026 Opportunity Bridge. نساعدك في اكتشاف الفرص حول العالم.",
+    footerHome: "العودة للرئيسية",
+    footerScholarships: "المنح الدراسية",
+    footerPrivacy: "سياسة الخصوصية",
+    cookieText: "نستخدم ملفات تعريف الارتباط (Cookies) للتحليلات وإعلانات Google AdSense. اقرأ المزيد في",
+    cookieLink: "سياسة الخصوصية",
+    cookieBtn: "موافق"
+  },
+  es: {
+    dir: "ltr",
+    homeHref: "/spanish.html",
+    navHome: "Inicio",
+    navScholarships: "Becas",
+    navJobs: "Empleos y Pasantías",
+    navSubmit: "Publicar Oportunidad",
+    heroTitle: 'Empleos Remotos, Amazon, NHS y <span class="gold">Pasantías</span>',
+    heroSubtitle: "Descubre empleos remotos verificados, vacantes en Amazon, puestos de salud en el NHS del Reino Unido y pasantías internacionales.",
+    searchPlaceholder: "Buscar empleos remotos, Amazon, NHS o pasantías...",
+    optAll: "Todas las oportunidades",
+    optJobs: "Empleos",
+    optInternships: "Pasantías",
+    tagAll: "Todas",
+    tagRemote: "Empleos Remotos",
+    tagAmazon: "Empleos Amazon",
+    tagNhs: "Empleos NHS",
+    tagInternship: "Pasantías",
+    loading: "Cargando oportunidades...",
+    noResults: "No se encontraron empleos o pasantías activas que coincidan con tu búsqueda.",
+    foundCount: (n) => `Se encontraron ${n} ${n === 1 ? "oportunidad activa" : "oportunidades activas"}.`,
+    deadlineLabel: "Fecha límite",
+    checkSite: "Ver sitio oficial",
+    viewBtn: "Ver Oportunidad",
+    faqHeading: "Preguntas Frecuentes: Empleos Globales, Amazon, NHS y Pasantías",
+    faqQ1: "¿Cómo postular a empleos remotos y pasantías estudiantiles en Amazon?",
+    faqA1: 'Amazon publica puestos corporativos globales, AWS cloud, atención al cliente y trabajo desde casa junto con pasantías remuneradas en su portal oficial. Filtra por ubicación o "Virtual Location" en Amazon Jobs.',
+    faqQ2: "¿Pueden los candidatos internacionales postular a empleos del NHS en el Reino Unido?",
+    faqA2: "Sí. Muchos centros del NHS en el Reino Unido contratan enfermeros, médicos y profesionales de la salud internacionales bajo la visa Health and Care Worker. Verifica los requisitos de patrocinio y registro NMC o GMC en cada oferta.",
+    faqQ3: "¿Pueden los estudiantes internacionales postular a pasantías globales?",
+    faqA3: "Sí. Muchas organizaciones internacionales, empresas tecnológicas, agencias de la ONU y startups remotas ofrecen pasantías abiertas a estudiantes de todo el mundo.",
+    faqQ4: "¿Son remuneradas las pasantías internacionales?",
+    faqA4: "Muchas pasantías globales y remotas ofrecen un estipendio mensual, pago por hora o ayudas de viaje y manutención, especialmente en ingeniería, finanzas e investigación.",
+    faqQ5: "¿Pueden los estudiantes internacionales hacer pasantías en EE. UU. o de forma remota?",
+    faqA5: "Los estudiantes internacionales en EE. UU. suelen participar mediante autorización CPT u OPT, mientras que quienes están fuera pueden postular a pasantías remotas o programas J-1.",
+    footerTagline: "© 2026 Opportunity Bridge. Ayudando a descubrir oportunidades en todo el mundo.",
+    footerHome: "Volver al Inicio",
+    footerScholarships: "Becas",
+    footerPrivacy: "Política de Privacidad",
+    cookieText: "Usamos cookies para analítica, preferencias y anuncios de Google AdSense. Más información en nuestra",
+    cookieLink: "Política de Privacidad",
+    cookieBtn: "Entendido"
+  }
+};
+
+let currentLang = "en";
+const listings = document.getElementById("listings");
+const message = document.getElementById("message");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+const tagButtons = document.querySelectorAll(".tag-btn");
+const langSelect = document.getElementById("langSelect");
+
+let opportunities = [];
+
+function applyLanguage(lang) {
+  currentLang = I18N[lang] ? lang : "en";
+  const t = I18N[currentLang];
+
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = t.dir;
+  langSelect.value = currentLang;
+
+  document.getElementById("navHome").textContent = t.navHome;
+  document.getElementById("navHome").href = t.homeHref;
+  document.getElementById("navScholarships").textContent = t.navScholarships;
+  document.getElementById("navJobs").textContent = t.navJobs;
+  document.getElementById("navSubmit").textContent = t.navSubmit;
+
+  document.getElementById("heroTitle").innerHTML = t.heroTitle;
+  document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+  search.placeholder = t.searchPlaceholder;
+
+  document.getElementById("optAll").textContent = t.optAll;
+  document.getElementById("optJobs").textContent = t.optJobs;
+  document.getElementById("optInternships").textContent = t.optInternships;
+
+  document.getElementById("tagAll").textContent = t.tagAll;
+  document.getElementById("tagRemote").textContent = t.tagRemote;
+  document.getElementById("tagAmazon").textContent = t.tagAmazon;
+  document.getElementById("tagNhs").textContent = t.tagNhs;
+  document.getElementById("tagInternship").textContent = t.tagInternship;
+
+  document.getElementById("faqHeading").textContent = t.faqHeading;
+  document.getElementById("faqQ1").textContent = t.faqQ1;
+  document.getElementById("faqA1").textContent = t.faqA1;
+  document.getElementById("faqQ2").textContent = t.faqQ2;
+  document.getElementById("faqA2").textContent = t.faqA2;
+  document.getElementById("faqQ3").textContent = t.faqQ3;
+  document.getElementById("faqA3").textContent = t.faqA3;
+  document.getElementById("faqQ4").textContent = t.faqQ4;
+  document.getElementById("faqA4").textContent = t.faqA4;
+  document.getElementById("faqQ5").textContent = t.faqQ5;
+  document.getElementById("faqA5").textContent = t.faqA5;
+
+  document.getElementById("footerTagline").textContent = t.footerTagline;
+  document.getElementById("footerHome").textContent = t.footerHome;
+  document.getElementById("footerHome").href = t.homeHref;
+  document.getElementById("footerScholarships").textContent = t.footerScholarships;
+  document.getElementById("footerPrivacy").textContent = t.footerPrivacy;
+
+  const cookieTextEl = document.getElementById("cookieText");
+  const cookieLinkEl = document.getElementById("cookieLink");
+  const cookieBtnEl = document.getElementById("acceptCookiesBtn");
+  if (cookieTextEl) cookieTextEl.textContent = t.cookieText + " ";
+  if (cookieLinkEl) cookieLinkEl.textContent = t.cookieLink;
+  if (cookieBtnEl) cookieBtnEl.textContent = t.cookieBtn;
+
+  if (opportunities.length) {
+    render();
+  } else {
+    message.textContent = t.loading;
+  }
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"' && quoted && text[i + 1] === '"') {
+      cell += '"';
+      i++;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === "," && !quoted) {
+      row.push(cell);
+      cell = "";
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell);
+      if (row.some(value => value.trim())) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+
+  row.push(cell);
+  if (row.some(value => value.trim())) rows.push(row);
+  return rows;
+}
+
+function safeLink(value) {
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function isExpired(deadlineStr) {
+  if (!deadlineStr || /varies|ongoing|rolling/i.test(deadlineStr)) {
+    return false;
+  }
+
+  const parsedDate = new Date(deadlineStr);
+  if (isNaN(parsedDate)) return false;
+
+  parsedDate.setHours(23, 59, 59, 999);
+  return new Date() > parsedDate;
+}
+
+function logClickTelemetry(item) {
+  try {
+    fetch(TELEMETRY_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        type: "click_telemetry",
+        timestamp: new Date().toISOString(),
+        title: item.title,
+        category: item.category,
+        country: item.country,
+        sponsored: "NO",
+        sponsorName: "",
+        link: item.link
+      })
+    });
+  } catch (e) {}
+}
+
+function render() {
+  const t = I18N[currentLang];
+  const term = search.value.toLowerCase().trim();
+  const selected = category.value;
+
+  const activeOpportunities = opportunities.filter(item => !isExpired(item.deadline));
+
+  const filtered = activeOpportunities.filter(item => {
+    const matchesSearch =
+      `${item.title} ${item.country} ${item.description} ${item.category}`
+        .toLowerCase().includes(term);
+
+    const matchesCategory =
+      selected === "all" || item.category.toLowerCase().includes(selected);
+
+    return matchesSearch && matchesCategory;
+  });
+
+  listings.innerHTML = "";
+
+  if (!filtered.length) {
+    message.textContent = t.noResults;
+    return;
+  }
+
+  message.textContent = t.foundCount(filtered.length);
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h2");
+    title.textContent = item.title;
+
+    const meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = `${item.category} · ${item.country} · ${t.deadlineLabel}: ${item.deadline || t.checkSite}`;
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = item.description;
+
+    const link = document.createElement("a");
+    link.className = "apply";
+    link.href = item.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = t.viewBtn;
+    link.addEventListener("click", () => logClickTelemetry(item));
+
+    card.append(title, meta, description, link);
+    listings.appendChild(card);
+  });
+}
+
+async function loadOpportunities() {
+  try {
+    const response = await fetch(CSV_URL);
+    if (!response.ok) throw new Error("Unable to load spreadsheet");
+
+    const rows = parseCSV(await response.text());
+    if (!rows.length) throw new Error("Empty spreadsheet");
+
+    const headers = rows[0].map(value =>
+      value.replace(/^\uFEFF/, "").trim().toLowerCase()
+    );
+
+    const titleIndex = headers.indexOf("title");
+    const categoryIndex = headers.indexOf("category");
+    const countryIndex = headers.indexOf("country");
+    const descriptionIndex = headers.indexOf("description");
+    const linkIndex = headers.indexOf("official link");
+    const deadlineIndex = headers.indexOf("deadline");
+    const statusIndex = headers.indexOf("review status");
+
+    if ([titleIndex, categoryIndex, countryIndex, descriptionIndex,
+         linkIndex, deadlineIndex, statusIndex].some(index => index < 0)) {
+      throw new Error("Required spreadsheet columns are missing");
+    }
+
+    opportunities = rows.slice(1).map(row => ({
+      title: (row[titleIndex] || "").trim(),
+      category: (row[categoryIndex] || "").trim(),
+      country: (row[countryIndex] || "").trim(),
+      description: (row[descriptionIndex] || "").trim(),
+      link: safeLink((row[linkIndex] || "").trim()),
+      deadline: (row[deadlineIndex] || "").trim(),
+      status: (row[statusIndex] || "").trim().toLowerCase()
+    })).filter(item =>
+      item.title &&
+      item.link &&
+      item.status === "approved" &&
+      (item.category.toLowerCase().includes("job") ||
+       item.category.toLowerCase().includes("internship")) &&
+      !isExpired(item.deadline)
+    );
+
+    render();
+  } catch (error) {
+    console.error(error);
+    message.textContent = "We couldn't load the opportunities. Please try again later.";
+  }
+}
+
+tagButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    tagButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    search.value = btn.dataset.query;
+    category.value = "all";
+    render();
+  });
+});
+
+search.addEventListener("input", () => {
+  tagButtons.forEach(b => b.classList.remove("active"));
+  render();
+});
+category.addEventListener("change", render);
+
+langSelect.addEventListener("change", () => {
+  const chosen = langSelect.value;
+  localStorage.setItem("ob_preferred_lang", chosen);
+  const url = new URL(window.location);
+  if (chosen === "en") {
+    url.searchParams.delete("lang");
+  } else {
+    url.searchParams.set("lang", chosen);
+  }
+  window.history.replaceState({}, "", url);
+  applyLanguage(chosen);
+});
+
+const urlLang = new URLSearchParams(window.location.search).get("lang");
+const savedLang = localStorage.getItem("ob_preferred_lang");
+applyLanguage(urlLang || savedLang || "en");
+
+loadOpportunities();
+</script>
+
+<!-- Cookie Notice Banner -->
+<div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102747;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,39,71,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+  <span>
+    <span id="cookieText">We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our </span>
+    <a id="cookieLink" href="/privacy.html" style="color:#f4c75e;text-decoration:underline;">Privacy Policy</a>.
+  </span>
+  <button id="acceptCookiesBtn" style="background:#e9b943;color:#102747;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
+    Got it
+  </button>
+</div>
+
+<script>
+  (function () {
+    const banner = document.getElementById("cookieBanner");
+    const btn = document.getElementById("acceptCookiesBtn");
+    if (!localStorage.getItem("ob_cookie_notice_accepted")) {
+      banner.style.display = "flex";
+    }
+    btn.addEventListener("click", function () {
+      localStorage.setItem("ob_cookie_notice_accepted", "true");
+      banner.style.display = "none";
+    });
+  })();
+</script>
+
+</body>
+</html>
