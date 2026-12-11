@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d8ed4490cbda4b3c850ea7be3de24903"}'></script>
@@ -88,16 +88,18 @@
 
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, Tahoma, sans-serif;
       background: #f5f7fb;
       color: #172b4d;
       line-height: 1.6;
     }
 
+    html[dir="rtl"] body { text-align: right; }
+
     header {
       background: #102e55;
       color: white;
-      padding: 40px 7% 30px;
+      padding: 32px 7% 28px;
       text-align: center;
     }
 
@@ -108,17 +110,18 @@
 
     header p {
       color: #cbd5e1;
-      margin: 0 0 25px;
+      margin: 0 0 22px;
       font-size: 16px;
     }
 
     nav {
       display: flex;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 25px;
+      gap: 22px;
       border-top: 1px solid rgba(255,255,255,0.15);
-      padding-top: 20px;
+      padding-top: 18px;
     }
 
     nav a {
@@ -129,6 +132,17 @@
     }
 
     nav a:hover { text-decoration: underline; }
+
+    .lang-select {
+      background: #163e70;
+      color: #ffffff;
+      border: 1.5px solid #f4c45e;
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
     main {
       max-width: 1150px;
@@ -297,43 +311,50 @@
 <body>
 
 <header>
-  <h1>🎓 International Scholarship Directory</h1>
-  <p>Discover fully funded international scholarships, merit scholarships, and government study grants worldwide.</p>
+  <h1 id="heroTitle">🎓 International Scholarship Directory</h1>
+  <p id="heroSubtitle">Discover fully funded international scholarships, merit scholarships, and government study grants worldwide.</p>
   <nav>
-    <a href="/">Home</a>
-    <a href="/jobs.html">Jobs &amp; Internships</a>
-    <a href="/scholarship-guide.html">Scholarship Guide</a>
-    <a href="/#contact">Submit an Opportunity</a>
+    <a id="navHome" href="/">Home</a>
+    <a id="navJobs" href="/jobs.html">Jobs &amp; Internships</a>
+    <a id="navGuide" href="/scholarship-guide.html">Scholarship Guide</a>
+    <a id="navSubmit" href="/#contact">Submit an Opportunity</a>
+    <select id="langSelect" class="lang-select" aria-label="Select Language">
+      <option value="en">🌐 EN (English)</option>
+      <option value="sw">🇰🇪 SW (Kiswahili)</option>
+      <option value="fr">🇫🇷 FR (Français)</option>
+      <option value="ar">🇸🇦 AR (العربية)</option>
+      <option value="es">🇪🇸 ES (Español)</option>
+    </select>
   </nav>
 </header>
 
 <main>
   <section>
     <div class="section-heading">
-      <h2>Explore Verified Scholarships</h2>
-      <p>Search approved international scholarship opportunities by program, funding type, or destination country.</p>
+      <h2 id="secHeading">Explore Verified Scholarships</h2>
+      <p id="secSubheading">Search approved international scholarship opportunities by program, funding type, or destination country.</p>
     </div>
 
     <div class="filters">
       <input id="search" type="search" placeholder="Search merit scholarships, Commonwealth, Fulbright, Master's..." aria-label="Search scholarships">
       <select id="country" aria-label="Filter by country">
-        <option value="">All countries</option>
-        <option value="Global">Global</option>
-        <option value="China">China</option>
-        <option value="United Kingdom">United Kingdom</option>
-        <option value="Europe">Europe</option>
-        <option value="United States">United States</option>
-        <option value="Canada">Canada</option>
+        <option value="" id="optAllCountries">All countries</option>
+        <option value="Global" id="optGlobal">Global</option>
+        <option value="China" id="optChina">China</option>
+        <option value="United Kingdom" id="optUK">United Kingdom</option>
+        <option value="Europe" id="optEurope">Europe</option>
+        <option value="United States" id="optUSA">United States</option>
+        <option value="Canada" id="optCanada">Canada</option>
       </select>
     </div>
 
     <div class="quick-tags" id="quickTags">
-      <button type="button" class="tag-btn active" data-query="" data-country="">All Scholarships</button>
-      <button type="button" class="tag-btn" data-query="fully funded" data-country="">Fully Funded</button>
-      <button type="button" class="tag-btn" data-query="commonwealth" data-country="">Commonwealth</button>
-      <button type="button" class="tag-btn" data-query="" data-country="United States">USA Scholarships</button>
-      <button type="button" class="tag-btn" data-query="" data-country="United Kingdom">UK Scholarships</button>
-      <button type="button" class="tag-btn" data-query="" data-country="Europe">Europe / Erasmus</button>
+      <button type="button" class="tag-btn active" data-query="" data-country="" id="tagAll">All Scholarships</button>
+      <button type="button" class="tag-btn" data-query="fully funded" data-country="" id="tagFunded">Fully Funded</button>
+      <button type="button" class="tag-btn" data-query="commonwealth" data-country="" id="tagCommonwealth">Commonwealth</button>
+      <button type="button" class="tag-btn" data-query="" data-country="United States" id="tagUSA">USA Scholarships</button>
+      <button type="button" class="tag-btn" data-query="" data-country="United Kingdom" id="tagUK">UK Scholarships</button>
+      <button type="button" class="tag-btn" data-query="" data-country="Europe" id="tagEurope">Europe / Erasmus</button>
     </div>
 
     <p id="loadStatus" aria-live="polite">Loading scholarships...</p>
@@ -341,32 +362,32 @@
   </section>
 
   <section class="faq">
-    <h2>Frequently Asked Questions: International &amp; Merit Scholarships</h2>
+    <h2 id="faqHeading">Frequently Asked Questions: International &amp; Merit Scholarships</h2>
 
     <div class="faq-item">
-      <h3>How can international students find fully funded scholarships?</h3>
-      <p>
+      <h3 id="faqQ1">How can international students find fully funded scholarships?</h3>
+      <p id="faqA1">
         International students can apply for government-backed awards such as Commonwealth Shared Scholarships, Fulbright, Erasmus Mundus, and Chinese Government Scholarships, alongside university merit scholarships that cover tuition, monthly living stipends, and airfare.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>What is the difference between a merit scholarship and a need-based scholarship?</h3>
-      <p>
+      <h3 id="faqQ2">What is the difference between a merit scholarship and a need-based scholarship?</h3>
+      <p id="faqA2">
         A merit scholarship is awarded based on academic grades, leadership, research potential, or standardized test achievements regardless of financial income, whereas a need-based scholarship evaluates household financial need.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Who is eligible for Commonwealth Shared Scholarships?</h3>
-      <p>
+      <h3 id="faqQ3">Who is eligible for Commonwealth Shared Scholarships?</h3>
+      <p id="faqA3">
         Commonwealth Shared Scholarships are open to citizens and permanent residents of eligible low- and middle-income Commonwealth countries—including Kenya, Nigeria, Ghana, India, and South Africa—who hold a first-class or upper second-class undergraduate degree and cannot otherwise afford to study in the UK.
       </p>
     </div>
 
     <div class="faq-item">
-      <h3>Do I have to pay an application fee to apply for scholarships on Opportunity Bridge?</h3>
-      <p>
+      <h3 id="faqQ4">Do I have to pay an application fee to apply for scholarships on Opportunity Bridge?</h3>
+      <p id="faqA4">
         No. Opportunity Bridge links directly to official university and government scholarship portals. Always verify deadlines and eligibility requirements directly on the official host website before submitting your application.
       </p>
     </div>
@@ -375,275 +396,137 @@
 
 <footer>
   <p><strong>Opportunity Bridge 🌍</strong></p>
-  <p>© 2026 Opportunity Bridge. All rights reserved.</p>
+  <p id="copyrightText">© 2026 Opportunity Bridge. All rights reserved.</p>
   <p>
-    <a href="/">Home</a> ·
-    <a href="/jobs.html">Jobs &amp; Internships</a> ·
-    <a href="/scholarship-guide.html">Scholarship Guide</a> ·
-    <a href="/privacy.html">Privacy Policy</a>
+    <a id="fHome" href="/">Home</a> ·
+    <a id="fJobs" href="/jobs.html">Jobs &amp; Internships</a> ·
+    <a id="fGuide" href="/scholarship-guide.html">Scholarship Guide</a> ·
+    <a id="fPrivacy" href="/privacy.html">Privacy Policy</a>
   </p>
 </footer>
 
 <script>
-  const starterScholarships = [
-    {
-      title: "🇨🇳 Chinese Government Scholarships 2027/2028",
-      category: "Scholarship",
-      country: "China",
-      description: "Fully funded Undergraduate, Master's and PhD merit scholarship funding for eligible international applicants.",
-      deadline: "Ongoing — check official portal",
-      link: "https://www.campuschina.org/"
+  const SCHOL_I18N = {
+    en: {
+      dir: "ltr",
+      homeHref: "/",
+      submitHref: "/#contact",
+      heroTitle: "🎓 International Scholarship Directory",
+      heroSubtitle: "Discover fully funded international scholarships, merit scholarships, and government study grants worldwide.",
+      navHome: "Home",
+      navJobs: "Jobs & Internships",
+      navGuide: "Scholarship Guide",
+      navSubmit: "Submit an Opportunity",
+      secHeading: "Explore Verified Scholarships",
+      secSubheading: "Search approved international scholarship opportunities by program, funding type, or destination country.",
+      searchPlaceholder: "Search merit scholarships, Commonwealth, Fulbright, Master's...",
+      optAllCountries: "All countries",
+      optGlobal: "Global",
+      optChina: "China",
+      optUK: "United Kingdom",
+      optEurope: "Europe",
+      optUSA: "United States",
+      optCanada: "Canada",
+      tagAll: "All Scholarships",
+      tagFunded: "Fully Funded",
+      tagCommonwealth: "Commonwealth",
+      tagUSA: "USA Scholarships",
+      tagUK: "UK Scholarships",
+      tagEurope: "Europe / Erasmus",
+      loading: "Loading scholarships...",
+      statusVerified: "Showing verified scholarships.",
+      statusFeatured: "Showing featured scholarships.",
+      noResults: "No scholarships found matching your search.",
+      destLabel: "Destination: ",
+      deadLabel: "Deadline: ",
+      defaultDesc: "Visit official website for details.",
+      visitBtn: "Visit Official Website ↗",
+      faqHeading: "Frequently Asked Questions: International & Merit Scholarships",
+      faqQ1: "How can international students find fully funded scholarships?",
+      faqA1: "International students can apply for government-backed awards such as Commonwealth Shared Scholarships, Fulbright, Erasmus Mundus, and Chinese Government Scholarships, alongside university merit scholarships that cover tuition, monthly living stipends, and airfare.",
+      faqQ2: "What is the difference between a merit scholarship and a need-based scholarship?",
+      faqA2: "A merit scholarship is awarded based on academic grades, leadership, research potential, or standardized test achievements regardless of financial income, whereas a need-based scholarship evaluates household financial need.",
+      faqQ3: "Who is eligible for Commonwealth Shared Scholarships?",
+      faqA3: "Commonwealth Shared Scholarships are open to citizens and permanent residents of eligible low- and middle-income Commonwealth countries—including Kenya, Nigeria, Ghana, India, and South Africa—who hold a first-class or upper second-class undergraduate degree and cannot otherwise afford to study in the UK.",
+      faqQ4: "Do I have to pay an application fee to apply for scholarships on Opportunity Bridge?",
+      faqA4: "No. Opportunity Bridge links directly to official university and government scholarship portals. Always verify deadlines and eligibility requirements directly on the official host website before submitting your application.",
+      copyrightText: "© 2026 Opportunity Bridge. All rights reserved.",
+      fPrivacy: "Privacy Policy",
+      cookieText: "We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our",
+      cookieLink: "Privacy Policy",
+      cookieBtn: "Got it"
     },
-    {
-      title: "🇬🇧 Commonwealth Shared Scholarships",
-      category: "Scholarship",
-      country: "United Kingdom",
-      description: "Fully funded Master's degree scholarships for eligible Commonwealth-country students at UK universities.",
-      deadline: "8 December 2026",
-      link: "https://cscuk.fcdo.gov.uk/scholarships/commonwealth-shared-scholarships/"
+    sw: {
+      dir: "ltr",
+      homeHref: "/swahili.html",
+      submitHref: "/swahili.html#contact",
+      heroTitle: "🎓 Orodha ya Ufadhili wa Masomo (Scholarships)",
+      heroSubtitle: "Gundua scholarships zinazolipia gharama zote (fully funded), tuzo za ufaulu, na ruzuku za serikali duniani kote.",
+      navHome: "Mwanzo",
+      navJobs: "Kazi & Internships",
+      navGuide: "Mwongozo wa Scholarships",
+      navSubmit: "Wasilisha Fursa",
+      secHeading: "Chunguza Scholarships Zilizothibitishwa",
+      secSubheading: "Tafuta fursa za ufadhili wa masomo kwa programu, aina ya ufadhili, au nchi unayolenga.",
+      searchPlaceholder: "Tafuta fully funded, Commonwealth, Fulbright, Master's...",
+      optAllCountries: "Nchi zote",
+      optGlobal: "Kimataifa (Global)",
+      optChina: "China",
+      optUK: "Uingereza (UK)",
+      optEurope: "Ulaya (Europe)",
+      optUSA: "Marekani (USA)",
+      optCanada: "Canada",
+      tagAll: "Scholarships Zote",
+      tagFunded: "Gharama Zote (Fully Funded)",
+      tagCommonwealth: "Commonwealth",
+      tagUSA: "Scholarships Marekani",
+      tagUK: "Scholarships Uingereza",
+      tagEurope: "Ulaya / Erasmus",
+      loading: "Inapakia scholarships...",
+      statusVerified: "Inaonyesha scholarships zilizothibitishwa.",
+      statusFeatured: "Inaonyesha scholarships kuu.",
+      noResults: "Hakuna scholarships zilizopatikana zinazolingana na utafutaji wako.",
+      destLabel: "Nchi: ",
+      deadLabel: "Mwisho wa Maombi: ",
+      defaultDesc: "Tembelea tovuti rasmi kwa maelezo zaidi.",
+      visitBtn: "Tembelea Tovuti Rasmi ↗",
+      faqHeading: "Maswali Yanayoulizwa Mara kwa Mara: Scholarships za Kimataifa",
+      faqQ1: "Wanafunzi wa kimataifa wanawezaje kupata scholarships zinazolipia gharama zote?",
+      faqA1: "Wanafunzi wanaweza kuomba ufadhili wa serikali kama Commonwealth Shared Scholarships, Fulbright, Erasmus Mundus, na Chinese Government Scholarships, pamoja na scholarships za vyuo vikuu zinazolipia ada, posho ya kujikimu, na tiketi ya ndege.",
+      faqQ2: "Kuna tofauti gani kati ya merit scholarship na need-based scholarship?",
+      faqA2: "Merit scholarship hutolewa kulingana na ufaulu wa masomo, uongozi, au utafiti bila kujali kipato, ilhali need-based scholarship hupima uhitaji wa kifedha wa familia.",
+      faqQ3: "Nani anastahili Commonwealth Shared Scholarships?",
+      faqA3: "Ziko wazi kwa raia wa nchi za Jumuiya ya Madola zinazostahili—ikiwemo Kenya, Nigeria, Ghana, India, na Afrika Kusini—wenye shahada ya kwanza (First Class au Upper Second) ambao hawawezi kumudu gharama za kusoma Uingereza.",
+      faqQ4: "Je, ninahitaji kulipa ada ili kuomba scholarships kupitia Opportunity Bridge?",
+      faqA4: "Hapana. Opportunity Bridge inakuunganisha moja kwa moja na tovuti rasmi za vyuo vikuu na serikali. Hakikisha unathibitisha tarehe za mwisho kwenye tovuti rasmi kabla ya kutuma maombi.",
+      copyrightText: "© 2026 Opportunity Bridge. Haki zote zimehifadhiwa.",
+      fPrivacy: "Sera ya Faragha",
+      cookieText: "Tunatumia vidakuzi (cookies) kwa uchambuzi, mapendeleo ya arifa, na matangazo ya Google AdSense. Soma zaidi katika",
+      cookieLink: "Sera ya Faragha",
+      cookieBtn: "Sawa"
     },
-    {
-      title: "🇪🇺 Erasmus Mundus Joint Master's",
-      category: "Scholarship",
-      country: "Europe",
-      description: "Prestigious European master's programmes offering fully funded participation, tuition waivers, and living grants.",
-      deadline: "Varies by programme",
-      link: "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"
-    },
-    {
-      title: "🇺🇸 USA Fulbright Foreign Student Program",
-      category: "Scholarship",
-      country: "United States",
-      description: "Fully funded merit and exchange grant enabling graduate students and young professionals to study and conduct research in the US.",
-      deadline: "Varies by country",
-      link: "https://fulbrightprogram.org/"
-    }
-  ];
-
-  const GOOGLE_SHEET_URL =
-    "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6X1KjNwmGhNFVpkAEeQIf3jxOpDeXML4e1tftya-0AGtkgcwIQtVy0WElZTSwIH3qIapUVoFBKmAv/pub?gid=1040139166&single=true&output=csv";
-
-  let scholarships = [...starterScholarships];
-
-  function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let value = "";
-    let insideQuotes = false;
-    for (let i = 0; i < text.length; i++) {
-      const char = text[i];
-      const next = text[i + 1];
-      if (char === '"' && insideQuotes && next === '"') { value += '"'; i++; }
-      else if (char === '"') { insideQuotes = !insideQuotes; }
-      else if (char === "," && !insideQuotes) { row.push(value); value = ""; }
-      else if ((char === "\n" || char === "\r") && !insideQuotes) {
-        if (char === "\r" && next === "\n") i++;
-        row.push(value);
-        if (row.some(c => c.trim() !== "")) rows.push(row);
-        row = []; value = "";
-      } else { value += char; }
-    }
-    row.push(value);
-    if (row.some(c => c.trim() !== "")) rows.push(row);
-    return rows;
-  }
-
-  function clean(val) { return String(val || "").trim(); }
-  function norm(val) { return clean(val).toLowerCase().replace(/[^a-z0-9]/g, ""); }
-  function findCol(headers, names) { return headers.findIndex(h => names.includes(norm(h))); }
-
-  function safeLink(value) {
-    try {
-      const url = new URL(value);
-      return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-    } catch {
-      return "";
-    }
-  }
-
-  function isExpired(deadlineStr) {
-    if (!deadlineStr || /varies|ongoing|rolling/i.test(deadlineStr)) {
-      return false;
-    }
-
-    const parsedDate = new Date(deadlineStr);
-    if (isNaN(parsedDate)) return false;
-
-    parsedDate.setHours(23, 59, 59, 999);
-    return new Date() > parsedDate;
-  }
-
-  function convertSheetRows(csvText) {
-    const rows = parseCSV(csvText.replace(/^\uFEFF/, ""));
-    if (rows.length < 2) return [];
-    const headers = rows[0];
-    const tCol = findCol(headers, ["title", "opportunitytitle"]);
-    const catCol = findCol(headers, ["category", "opportunitycategory"]);
-    const ctryCol = findCol(headers, ["country", "eligiblecountry"]);
-    const descCol = findCol(headers, ["description", "opportunitydescription"]);
-    const linkCol = findCol(headers, ["officiallink", "link", "website"]);
-    const deadCol = findCol(headers, ["deadline", "applicationdeadline"]);
-    const statCol = findCol(headers, ["reviewstatus"]);
-
-    if (tCol === -1 || linkCol === -1) return [];
-
-    return rows.slice(1).map(row => {
-      const get = idx => idx === -1 ? "" : clean(row[idx]);
-      return {
-        title: get(tCol),
-        category: get(catCol) || "Scholarship",
-        country: get(ctryCol) || "Global",
-        description: get(descCol),
-        deadline: get(deadCol),
-        link: safeLink(get(linkCol)),
-        status: get(statCol).toLowerCase()
-      };
-    }).filter(item =>
-      item.title &&
-      item.link &&
-      (item.status === "approved" || item.status === "") &&
-      item.category.toLowerCase().includes("scholarship") &&
-      !isExpired(item.deadline)
-    );
-  }
-
-  function showScholarships() {
-    const term = clean(document.getElementById("search").value).toLowerCase();
-    const country = document.getElementById("country").value;
-
-    const activeScholarships = scholarships.filter(item => !isExpired(item.deadline));
-
-    const filtered = activeScholarships.filter(item => {
-      const text = [item.title, item.description, item.country, item.deadline || ""].join(" ").toLowerCase();
-      const matchSearch = text.includes(term);
-      const matchCountry = !country || item.country.toLowerCase().includes(country.toLowerCase()) || item.country.toLowerCase() === "global";
-      return matchSearch && matchCountry;
-    });
-
-    const results = document.getElementById("results");
-    results.replaceChildren();
-
-    if (!filtered.length) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "No scholarships found matching your search.";
-      results.appendChild(empty);
-      return;
-    }
-
-    filtered.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "card";
-
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = item.category || "Scholarship";
-
-      const title = document.createElement("h3");
-      title.textContent = item.title;
-
-      const loc = document.createElement("p");
-      const locLabel = document.createElement("strong");
-      locLabel.textContent = "Destination: ";
-      loc.append(locLabel, document.createTextNode(item.country));
-
-      const desc = document.createElement("p");
-      desc.textContent = item.description || "Visit official website for details.";
-
-      card.append(tag, title, loc, desc);
-
-      if (item.deadline) {
-        const dead = document.createElement("p");
-        dead.className = "deadline";
-        const deadLabel = document.createElement("strong");
-        deadLabel.textContent = "Deadline: ";
-        dead.append(deadLabel, document.createTextNode(item.deadline));
-        card.appendChild(dead);
-      }
-
-      const link = document.createElement("a");
-      link.href = item.link;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Visit Official Website ↗";
-
-      card.appendChild(link);
-      results.appendChild(card);
-    });
-  }
-
-  async function loadData() {
-    const status = document.getElementById("loadStatus");
-    try {
-      const res = await fetch(GOOGLE_SHEET_URL, { cache: "no-store" });
-      if (!res.ok) throw new Error();
-      const csv = await res.text();
-      const sheetItems = convertSheetRows(csv);
-
-      if (sheetItems.length) {
-        const map = new Map();
-        starterScholarships.forEach(s => {
-          if (!isExpired(s.deadline)) map.set(s.title.toLowerCase(), s);
-        });
-        sheetItems.forEach(s => map.set(s.title.toLowerCase(), s));
-        scholarships = Array.from(map.values());
-      }
-      showScholarships();
-      status.textContent = "Showing verified scholarships.";
-    } catch {
-      scholarships = starterScholarships.filter(s => !isExpired(s.deadline));
-      showScholarships();
-      status.textContent = "Showing featured scholarships.";
-    }
-  }
-
-  const tagButtons = document.querySelectorAll(".tag-btn");
-  tagButtons.forEach(btn => {
-    btn.addEventListener("click", () => {
-      tagButtons.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("search").value = btn.dataset.query;
-      document.getElementById("country").value = btn.dataset.country;
-      showScholarships();
-    });
-  });
-
-  document.getElementById("search").addEventListener("input", () => {
-    tagButtons.forEach(b => b.classList.remove("active"));
-    showScholarships();
-  });
-  document.getElementById("country").addEventListener("change", () => {
-    tagButtons.forEach(b => b.classList.remove("active"));
-    showScholarships();
-  });
-
-  loadData();
-</script>
-
-<!-- Cookie Notice Banner -->
-<div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102e55;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,46,85,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
-  <span>
-    We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our
-    <a href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
-  </span>
-  <button id="acceptCookiesBtn" style="background:#f4c45e;color:#102e55;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
-    Got it
-  </button>
-</div>
-
-<script>
-  (function () {
-    const banner = document.getElementById("cookieBanner");
-    const btn = document.getElementById("acceptCookiesBtn");
-    if (!localStorage.getItem("ob_cookie_notice_accepted")) {
-      banner.style.display = "flex";
-    }
-    btn.addEventListener("click", function () {
-      localStorage.setItem("ob_cookie_notice_accepted", "true");
-      banner.style.display = "none";
-    });
-  })();
-</script>
-
-</body>
-</html>
+    fr: {
+      dir: "ltr",
+      homeHref: "/french.html",
+      submitHref: "/french.html#contact",
+      heroTitle: "🎓 Répertoire des Bourses Internationales",
+      heroSubtitle: "Découvrez des bourses d'études entièrement financées, des bourses au mérite et des subventions gouvernementales dans le monde entier.",
+      navHome: "Accueil",
+      navJobs: "Emplois & Stages",
+      navGuide: "Guide des Bourses",
+      navSubmit: "Soumettre une Opportunité",
+      secHeading: "Explorer les Bourses Vérifiées",
+      secSubheading: "Recherchez des bourses internationales approuvées par programme, financement ou pays de destination.",
+      searchPlaceholder: "Rechercher bourses complètes, Commonwealth, Fulbright, Master...",
+      optAllCountries: "Tous les pays",
+      optGlobal: "International (Global)",
+      optChina: "Chine",
+      optUK: "Royaume-Uni",
+      optEurope: "Europe",
+      optUSA: "États-Unis",
+      optCanada: "Canada",
+      tagAll: "Toutes les Bourses",
+      tagFunded: "Entièrement Financées",
+      tagCommonwealth: "Commonwealth",
+      tagUSA: "Bourses USA",
+      tagUK: "Bourses Royaume
