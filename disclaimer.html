@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861" crossorigin="anonymous"></script>
   <!-- Cloudflare Web Analytics -->
@@ -19,11 +19,12 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, Tahoma, sans-serif;
       background: #f5f7fb;
       color: #172b4d;
       line-height: 1.7;
     }
+    html[dir="rtl"] body { text-align: right; }
     header {
       background: #102e55;
       color: #ffffff;
@@ -56,6 +57,16 @@
       font-size: 14px;
     }
     .nav-links a:hover { color: #f4c45e; }
+    .lang-select {
+      background: #143a6b;
+      color: #ffffff;
+      border: 1.5px solid #f4c45e;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
     main {
       max-width: 880px;
       margin: 40px auto;
@@ -116,76 +127,326 @@
 
 <header>
   <nav>
-    <a href="/" class="logo">🌍 Opportunity Bridge</a>
+    <a id="logoLink" href="/" class="logo">🌍 Opportunity Bridge</a>
     <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="scholarships.html">Scholarships</a>
-      <a href="jobs.html">Jobs &amp; Internships</a>
-      <a href="scholarship-guide.html">Scholarship Guide</a>
+      <a id="navHome" href="/">Home</a>
+      <a id="navScholarships" href="scholarships.html">Scholarships</a>
+      <a id="navJobs" href="jobs.html">Jobs &amp; Internships</a>
+      <a id="navGuide" href="scholarship-guide.html">Scholarship Guide</a>
+      <select id="langSelect" class="lang-select" aria-label="Select Language">
+        <option value="en">🌐 EN (English)</option>
+        <option value="sw">🇰🇪 SW (Kiswahili)</option>
+        <option value="fr">🇫🇷 FR (Français)</option>
+        <option value="ar">🇸🇦 AR (العربية)</option>
+        <option value="es">🇪🇸 ES (Español)</option>
+      </select>
     </div>
   </nav>
 </header>
 
 <main>
   <div class="content">
-    <h1>Disclaimer</h1>
-    <p><strong>Last updated:</strong> December 6, 2026</p>
+    <h1 id="pageTitle">Disclaimer</h1>
+    <p id="lastUpdated"><strong>Last updated:</strong> December 6, 2026</p>
 
-    <p>Welcome to Opportunity Bridge. Please read this disclaimer carefully before using information, links, or services on our website.</p>
+    <p id="introText">Welcome to Opportunity Bridge. Please read this disclaimer carefully before using information, links, or services on our website.</p>
 
-    <h2>1. Information Only</h2>
-    <p>Opportunity Bridge is an independent information platform. We curate and share links and details about scholarships, grants, jobs, internships, competitions, and free online learning opportunities.</p>
+    <h2 id="s1Title">1. Information Only</h2>
+    <p id="s1Body">Opportunity Bridge is an independent information platform. We curate and share links and details about scholarships, grants, jobs, internships, competitions, and free online learning opportunities.</p>
 
-    <h2>2. No Guarantee of Availability</h2>
-    <p>We strive to keep listings accurate and up to date, but opportunities may close early, modify their requirements, or become unavailable without prior notice.</p>
+    <h2 id="s2Title">2. No Guarantee of Availability</h2>
+    <p id="s2Body">We strive to keep listings accurate and up to date, but opportunities may close early, modify their requirements, or become unavailable without prior notice.</p>
 
-    <h2>3. Verify Official Information</h2>
-    <p>Always visit the official organisation's website before applying. Confirm deadlines, eligibility criteria, required documents, and application instructions directly with the official provider. Never pay an unknown individual or third party to secure a scholarship or job.</p>
+    <h2 id="s3Title">3. Verify Official Information</h2>
+    <p id="s3Body">Always visit the official organisation's website before applying. Confirm deadlines, eligibility criteria, required documents, and application instructions directly with the official provider. Never pay an unknown individual or third party to secure a scholarship or job.</p>
 
-    <h2>4. No Official Affiliation</h2>
-    <p>Unless explicitly stated, Opportunity Bridge is not affiliated with, endorsed by, or officially connected to the universities, governments, employers, or organisations whose opportunities are listed on this website.</p>
+    <h2 id="s4Title">4. No Official Affiliation</h2>
+    <p id="s4Body">Unless explicitly stated, Opportunity Bridge is not affiliated with, endorsed by, or officially connected to the universities, governments, employers, or organisations whose opportunities are listed on this website.</p>
 
-    <h2>5. No Professional Advice</h2>
-    <p>Content on this website is provided for general informational and educational purposes only. It does not constitute legal, financial, immigration, educational, or career advice.</p>
+    <h2 id="s5Title">5. No Professional Advice</h2>
+    <p id="s5Body">Content on this website is provided for general informational and educational purposes only. It does not constitute legal, financial, immigration, educational, or career advice.</p>
 
-    <h2>6. No Guaranteed Results</h2>
-    <p>We do not process applications and cannot guarantee that visitors will receive scholarships, grants, jobs, internships, university admission, or any other outcome from applying.</p>
+    <h2 id="s6Title">6. No Guaranteed Results</h2>
+    <p id="s6Body">We do not process applications and cannot guarantee that visitors will receive scholarships, grants, jobs, internships, university admission, or any other outcome from applying.</p>
 
-    <h2>7. External Links</h2>
-    <p>Our website contains links to external third-party websites. We are not responsible for the content, availability, security, or privacy practices of external sites.</p>
+    <h2 id="s7Title">7. External Links</h2>
+    <p id="s7Body">Our website contains links to external third-party websites. We are not responsible for the content, availability, security, or privacy practices of external sites.</p>
 
-    <h2>8. Sponsored Content, Advertising, and Affiliate Links</h2>
-    <p>Opportunity Bridge displays third-party advertisements (including Google AdSense), clearly labeled sponsored listings, and affiliate links. We may earn a commission when visitors make qualifying purchases through affiliate links at no additional cost to them.</p>
+    <h2 id="s8Title">8. Sponsored Content, Advertising, and Affiliate Links</h2>
+    <p id="s8Body">Opportunity Bridge displays third-party advertisements (including Google AdSense), clearly labeled sponsored listings, and affiliate links. We may earn a commission when visitors make qualifying purchases through affiliate links at no additional cost to them.</p>
 
-    <h2>9. Contact</h2>
-    <p>For questions about this disclaimer or to report an outdated listing, contact us at <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
+    <h2 id="s9Title">9. Contact</h2>
+    <p id="s9Body">For questions about this disclaimer or to report an outdated listing, contact us at <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
 
-    <a href="index.html" class="back-link">← Back to Opportunity Bridge</a>
+    <a id="backLink" href="index.html" class="back-link">← Back to Opportunity Bridge</a>
   </div>
 </main>
 
 <footer>
   <p><strong>🌍 Opportunity Bridge</strong></p>
   <p>
-    <a href="scholarships.html">Scholarships</a>
-    <a href="jobs.html">Jobs &amp; Internships</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms &amp; Conditions</a>
-    <a href="disclaimer.html">Disclaimer</a>
+    <a id="fScholarships" href="scholarships.html">Scholarships</a>
+    <a id="fJobs" href="jobs.html">Jobs &amp; Internships</a>
+    <a id="fPrivacy" href="privacy.html">Privacy Policy</a>
+    <a id="fTerms" href="terms.html">Terms &amp; Conditions</a>
+    <a id="fDisclaimer" href="disclaimer.html">Disclaimer</a>
   </p>
-  <p>© 2026 Opportunity Bridge. All rights reserved.</p>
+  <p id="copyrightText">© 2026 Opportunity Bridge. All rights reserved.</p>
 </footer>
 
 <!-- Cookie Notice Banner -->
 <div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102e55;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,46,85,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
   <span>
-    We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our
-    <a href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
+    <span id="cookieText">We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our </span>
+    <a id="cookieLink" href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
   </span>
   <button id="acceptCookiesBtn" style="background:#f4c45e;color:#102e55;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
     Got it
   </button>
 </div>
+
+<script>
+  const DISC_I18N = {
+    en: {
+      dir: "ltr",
+      homeHref: "/",
+      backHref: "index.html",
+      navHome: "Home",
+      navScholarships: "Scholarships",
+      navJobs: "Jobs & Internships",
+      navGuide: "Scholarship Guide",
+      pageTitle: "Disclaimer",
+      lastUpdated: "<strong>Last updated:</strong> December 6, 2026",
+      introText: "Welcome to Opportunity Bridge. Please read this disclaimer carefully before using information, links, or services on our website.",
+      s1Title: "1. Information Only",
+      s1Body: "Opportunity Bridge is an independent information platform. We curate and share links and details about scholarships, grants, jobs, internships, competitions, and free online learning opportunities.",
+      s2Title: "2. No Guarantee of Availability",
+      s2Body: "We strive to keep listings accurate and up to date, but opportunities may close early, modify their requirements, or become unavailable without prior notice.",
+      s3Title: "3. Verify Official Information",
+      s3Body: "Always visit the official organisation's website before applying. Confirm deadlines, eligibility criteria, required documents, and application instructions directly with the official provider. Never pay an unknown individual or third party to secure a scholarship or job.",
+      s4Title: "4. No Official Affiliation",
+      s4Body: "Unless explicitly stated, Opportunity Bridge is not affiliated with, endorsed by, or officially connected to the universities, governments, employers, or organisations whose opportunities are listed on this website.",
+      s5Title: "5. No Professional Advice",
+      s5Body: "Content on this website is provided for general informational and educational purposes only. It does not constitute legal, financial, immigration, educational, or career advice.",
+      s6Title: "6. No Guaranteed Results",
+      s6Body: "We do not process applications and cannot guarantee that visitors will receive scholarships, grants, jobs, internships, university admission, or any other outcome from applying.",
+      s7Title: "7. External Links",
+      s7Body: "Our website contains links to external third-party websites. We are not responsible for the content, availability, security, or privacy practices of external sites.",
+      s8Title: "8. Sponsored Content, Advertising, and Affiliate Links",
+      s8Body: "Opportunity Bridge displays third-party advertisements (including Google AdSense), clearly labeled sponsored listings, and affiliate links. We may earn a commission when visitors make qualifying purchases through affiliate links at no additional cost to them.",
+      s9Title: "9. Contact",
+      s9Body: 'For questions about this disclaimer or to report an outdated listing, contact us at <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.',
+      backLink: "← Back to Opportunity Bridge",
+      copyrightText: "© 2026 Opportunity Bridge. All rights reserved.",
+      cookieText: "We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our",
+      cookieLink: "Privacy Policy",
+      cookieBtn: "Got it"
+    },
+    sw: {
+      dir: "ltr",
+      homeHref: "/swahili.html",
+      backHref: "/swahili.html",
+      navHome: "Mwanzo",
+      navScholarships: "Ufadhili",
+      navJobs: "Kazi & Internships",
+      navGuide: "Mwongozo",
+      pageTitle: "Kanusho (Disclaimer)",
+      lastUpdated: "<strong>Ilisasishwa mwisho:</strong> Desemba 6, 2026",
+      introText: "Karibu Opportunity Bridge. Tafadhali soma kanusho hili kwa makini kabla ya kutumia taarifa, viungo, au huduma kwenye tovuti yetu.",
+      s1Title: "1. Taarifa Pekee",
+      s1Body: "Opportunity Bridge ni jukwaa huru la taarifa. Tunakusanya na kushiriki viungo na maelezo kuhusu scholarships, ruzuku, kazi, internships, mashindano, na kozi za bure mtandaoni.",
+      s2Title: "2. Hakuna Uhakika wa Upatikanaji",
+      s2Body: "Tunajitahidi kuweka taarifa sahihi na mpya, lakini fursa zinaweza kufungwa mapema, kubadilisha masharti, au kukosa kupatikana bila taarifa ya awali.",
+      s3Title: "3. Thibitisha Taarifa Rasmi",
+      s3Body: "Tembelea tovuti rasmi ya mtoa fursa kabla ya kuomba. Thibitisha tarehe za mwisho, ustahiki, nyaraka zinazohitajika, na maelekezo ya maombi moja kwa moja. Usimlipie mtu yeyote usiyemjua ili kupata scholarship au kazi.",
+      s4Title: "4. Hakuna Uhusiano Rasmi",
+      s4Body: "Isipokuwa ikielezwa wazi, Opportunity Bridge haihusiani rasmi na vyuo vikuu, serikali, waajiri, au mashirika yanayotajwa kwenye tovuti hii.",
+      s5Title: "5. Siyo Ushauri wa Kitaalamu",
+      s5Body: "Maudhui kwenye tovuti hii hutolewa kwa madhumuni ya jumla ya taarifa na elimu pekee, na si ushauri wa kisheria, kifedha, uhamiaji, au kazi.",
+      s6Title: "6. Hakuna Matokeo Yaliyohakikishwa",
+      s6Body: "Hatuchakati maombi na hatuwezi kuhakikisha kuwa mwombaji atapata scholarship, ruzuku, kazi, internship, au nafasi ya chuo.",
+      s7Title: "7. Viungo vya Nje",
+      s7Body: "Tovuti yetu ina viungo vya kwenda tovuti za nje. Hatuwajibiki kwa maudhui, upatikanaji, usalama, au sera za faragha za tovuti za nje.",
+      s8Title: "8. Matangazo Yanayolipiwa, AdSense na Viungo vya Ushirika",
+      s8Body: "Opportunity Bridge huonyesha matangazo ya nje (ikiwemo Google AdSense), matangazo yaliyodhaminiwa yaliyo wazi, na viungo vya ushirika (affiliate links) ambavyo vinaweza kutupatia kamisheni bila gharama ya ziada kwako.",
+      s9Title: "9. Mawasiliano",
+      s9Body: 'Kwa maswali kuhusu kanusho hili au kuripoti tangazo lililopitwa na wakati, wasiliana nasi kupitia <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.',
+      backLink: "← Rudi Opportunity Bridge",
+      copyrightText: "© 2026 Opportunity Bridge. Haki zote zimehifadhiwa.",
+      cookieText: "Tunatumia vidakuzi (cookies) kwa uchambuzi, mapendeleo ya arifa, na matangazo ya Google AdSense. Soma zaidi katika",
+      cookieLink: "Sera ya Faragha",
+      cookieBtn: "Sawa"
+    },
+    fr: {
+      dir: "ltr",
+      homeHref: "/french.html",
+      backHref: "/french.html",
+      navHome: "Accueil",
+      navScholarships: "Bourses",
+      navJobs: "Emplois & Stages",
+      navGuide: "Guide",
+      pageTitle: "Avertissement Légal (Disclaimer)",
+      lastUpdated: "<strong>Dernière mise à jour :</strong> 6 décembre 2026",
+      introText: "Bienvenue sur Opportunity Bridge. Veuillez lire attentivement cet avertissement avant d'utiliser les informations, liens ou services de notre site.",
+      s1Title: "1. À Titre Informatif Uniquement",
+      s1Body: "Opportunity Bridge est une plateforme d'information indépendante qui partage des liens et détails sur des bourses d'études, subventions, emplois, stages, concours et cours gratuits.",
+      s2Title: "2. Aucune Garantie de Disponibilité",
+      s2Body: "Nous nous efforçons de maintenir les offres à jour, mais elles peuvent clôturer plus tôt, modifier leurs critères ou devenir indisponibles sans préavis.",
+      s3Title: "3. Vérifiez les Informations Officielles",
+      s3Body: "Consultez toujours le site officiel de l'organisme avant de postuler. Ne payez jamais un inconnu ou un intermédiaire pour obtenir une bourse ou un emploi.",
+      s4Title: "4. Aucune Affiliation Officielle",
+      s4Body: "Sauf mention explicite, Opportunity Bridge n'est pas affilié aux universités, gouvernements, employeurs ou organisations mentionnés sur ce site.",
+      s5Title: "5. Pas de Conseil Professionnel",
+      s5Body: "Le contenu de ce site est fourni à titre informatif et éducatif uniquement et ne constitue pas un conseil juridique, financier, d'immigration ou de carrière.",
+      s6Title: "6. Aucun Résultat Garanti",
+      s6Body: "Nous ne traitons pas les candidatures et ne pouvons garantir l'obtention d'une bourse, subvention, emploi, stage ou admission universitaire.",
+      s7Title: "7. Liens Externes",
+      s7Body: "Notre site contient des liens vers des sites tiers. Nous ne sommes pas responsables de leur contenu, disponibilité, sécurité ou politique de confidentialité.",
+      s8Title: "8. Contenu Sponsorisé, Publicité et Liens d'Affiliation",
+      s8Body: "Opportunity Bridge affiche des publicités tierces (dont Google AdSense), des offres sponsorisées et des liens d'affiliation pouvant générer une commission sans frais supplémentaires pour vous.",
+      s9Title: "9. Contact",
+      s9Body: 'Pour toute question sur cet avertissement ou pour signaler une offre expirée, contactez-nous à <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.',
+      backLink: "← Retour à Opportunity Bridge",
+      copyrightText: "© 2026 Opportunity Bridge. Tous droits réservés.",
+      cookieText: "Nous utilisons des cookies pour l'analyse d'audience, vos préférences et les annonces Google AdSense. En savoir plus dans notre",
+      cookieLink: "Politique de Confidentialité",
+      cookieBtn: "Accepter"
+    },
+    ar: {
+      dir: "rtl",
+      homeHref: "/arabic.html",
+      backHref: "/arabic.html",
+      navHome: "الرئيسية",
+      navScholarships: "المنح الدراسية",
+      navJobs: "الوظائف والتدريب",
+      navGuide: "الدليل",
+      pageTitle: "إخلاء المسؤولية",
+      lastUpdated: "<strong>آخر تحديث:</strong> 6 ديسمبر 2026",
+      introText: "مرحباً بك في Opportunity Bridge. يرجى قراءة إخلاء المسؤولية هذا بعناية قبل استخدام المعلومات أو الروابط أو الخدمات على موقعنا.",
+      s1Title: "1. معلومات فقط",
+      s1Body: "Opportunity Bridge منصة معلومات مستقلة تقوم بجمع ومشاركة روابط وتفاصيل المنح الدراسية والمنح المالية والوظائف والتدريب والمسابقات والدورات المجانية.",
+      s2Title: "2. لا ضمان للتوفر",
+      s2Body: "نسعى لتحديث الفرص باستمرار، ولكن قد تُغلق الفرص مبكراً أو تتغير شروطها دون إشعار مسبق.",
+      s3Title: "3. تحقق من المعلومات الرسمية",
+      s3Body: "زر دائماً الموقع الرسمي للجهة المعلنة قبل التقديم. لا تدفع أبداً لأي شخص مجهول أو وسيط للحصول على منحة أو وظيفة.",
+      s4Title: "4. لا انتماء رسمي",
+      s4Body: "ما لم يُذكر خلاف ذلك صراحةً، فإن Opportunity Bridge غير تابع رسمياً للجامعات أو الحكومات أو الجهات المذكورة.",
+      s5Title: "5. ليست استشارة مهنية",
+      s5Body: "المحتوى المقدم لأغراض معلوماتية وتعليمية عامة فقط ولا يُعد استشارة قانونية أو مالية أو للهجرة أو مهنية.",
+      s6Title: "6. لا نتائج مضمونة",
+      s6Body: "نحن لا نعالج طلبات التقديم ولا يمكننا ضمان قبولك أو حصولك على منحة أو وظيفة أو تدريب.",
+      s7Title: "7. الروابط الخارجية",
+      s7Body: "يحتوي موقعنا على روابط لمواقع خارجية، ولا نتحمل مسؤولية محتواها أو أمانها أو سياسات الخصوصية الخاصة بها.",
+      s8Title: "8. المحتوى الدعائي والإعلانات وروابط العمولة",
+      s8Body: "يعرض الموقع إعلانات خارجية (بما في ذلك Google AdSense) وإعلانات مدعومة وروابط عمولة قد تدر عمولة دون أي تكلفة إضافية عليك.",
+      s9Title: "9. التواصل",
+      s9Body: 'للاستفسار عن إخلاء المسؤولية أو الإبلاغ عن إعلان منتهٍ، تواصل معنا عبر <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.',
+      backLink: "العودة إلى Opportunity Bridge →",
+      copyrightText: "© 2026 Opportunity Bridge. جميع الحقوق محفوظة.",
+      cookieText: "نستخدم ملفات تعريف الارتباط (Cookies) للتحليلات وإعلانات Google AdSense. اقرأ المزيد في",
+      cookieLink: "سياسة الخصوصية",
+      cookieBtn: "موافق"
+    },
+    es: {
+      dir: "ltr",
+      homeHref: "/spanish.html",
+      backHref: "/spanish.html",
+      navHome: "Inicio",
+      navScholarships: "Becas",
+      navJobs: "Empleos y Pasantías",
+      navGuide: "Guía",
+      pageTitle: "Aviso Legal (Disclaimer)",
+      lastUpdated: "<strong>Última actualización:</strong> 6 de diciembre de 2026",
+      introText: "Bienvenido a Opportunity Bridge. Lee este aviso legal detenidamente antes de utilizar la información, los enlaces o los servicios de nuestro sitio web.",
+      s1Title: "1. Solo Fines Informativos",
+      s1Body: "Opportunity Bridge es una plataforma informativa independiente que comparte enlaces y detalles sobre becas, subvenciones, empleos, pasantías, concursos y cursos gratuitos.",
+      s2Title: "2. Sin Garantía de Disponibilidad",
+      s2Body: "Procuramos mantener la información actualizada, pero las convocatorias pueden cerrar antes de tiempo, modificar requisitos o dejar de estar disponibles sin previo aviso.",
+      s3Title: "3. Verifica la Información Oficial",
+      s3Body: "Visita siempre el sitio web oficial de la organización antes de postular. Nunca pagues a desconocidos ni intermediarios para obtener una beca o un empleo.",
+      s4Title: "4. Sin Afiliación Oficial",
+      s4Body: "Salvo que se indique lo contrario, Opportunity Bridge no está afiliado ni respaldado oficialmente por las universidades, gobiernos o entidades mencionadas.",
+      s5Title: "5. Sin Asesoría Profesional",
+      s5Body: "El contenido de este sitio tiene fines informativos y educativos generales y no constituye asesoría legal, financiera, migratoria ni profesional.",
+      s6Title: "6. Sin Resultados Garantizados",
+      s6Body: "No gestionamos postulaciones y no podemos garantizar la obtención de becas, subvenciones, empleos, pasantías o admisión universitaria.",
+      s7Title: "7. Enlaces Externos",
+      s7Body: "Nuestro sitio incluye enlaces a sitios web externos. No somos responsables de su contenido, disponibilidad, seguridad ni políticas de privacidad.",
+      s8Title: "8. Contenido Patrocinado, Publicidad y Enlaces de Afiliados",
+      s8Body: "Opportunity Bridge muestra anuncios de terceros (incluido Google AdSense), listados patrocinados y enlaces de afiliados que pueden generar una comisión sin costo adicional para ti.",
+      s9Title: "9. Contacto",
+      s9Body: 'Si tienes preguntas sobre este aviso o deseas reportar un enlace desactualizado, escríbenos a <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.',
+      backLink: "← Volver a Opportunity Bridge",
+      copyrightText: "© 2026 Opportunity Bridge. Todos los derechos reservados.",
+      cookieText: "Usamos cookies para analítica, preferencias y anuncios de Google AdSense. Más información en nuestra",
+      cookieLink: "Política de Privacidad",
+      cookieBtn: "Entendido"
+    }
+  };
+
+  const langSelect = document.getElementById("langSelect");
+
+  function applyDisclaimerLang(lang) {
+    const chosen = DISC_I18N[lang] ? lang : "en";
+    const t = DISC_I18N[chosen];
+
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = t.dir;
+    if (langSelect) langSelect.value = chosen;
+
+    document.getElementById("logoLink").href = t.homeHref;
+    document.getElementById("navHome").textContent = t.navHome;
+    document.getElementById("navHome").href = t.homeHref;
+    document.getElementById("navScholarships").textContent = t.navScholarships;
+    document.getElementById("navJobs").textContent = t.navJobs;
+    document.getElementById("navGuide").textContent = t.navGuide;
+
+    document.getElementById("pageTitle").textContent = t.pageTitle;
+    document.getElementById("lastUpdated").innerHTML = t.lastUpdated;
+    document.getElementById("introText").textContent = t.introText;
+    document.getElementById("s1Title").textContent = t.s1Title;
+    document.getElementById("s1Body").textContent = t.s1Body;
+    document.getElementById("s2Title").textContent = t.s2Title;
+    document.getElementById("s2Body").textContent = t.s2Body;
+    document.getElementById("s3Title").textContent = t.s3Title;
+    document.getElementById("s3Body").textContent = t.s3Body;
+    document.getElementById("s4Title").textContent = t.s4Title;
+    document.getElementById("s4Body").textContent = t.s4Body;
+    document.getElementById("s5Title").textContent = t.s5Title;
+    document.getElementById("s5Body").textContent = t.s5Body;
+    document.getElementById("s6Title").textContent = t.s6Title;
+    document.getElementById("s6Body").textContent = t.s6Body;
+    document.getElementById("s7Title").textContent = t.s7Title;
+    document.getElementById("s7Body").textContent = t.s7Body;
+    document.getElementById("s8Title").textContent = t.s8Title;
+    document.getElementById("s8Body").textContent = t.s8Body;
+    document.getElementById("s9Title").textContent = t.s9Title;
+    document.getElementById("s9Body").innerHTML = t.s9Body;
+
+    document.getElementById("backLink").textContent = t.backLink;
+    document.getElementById("backLink").href = t.backHref;
+    document.getElementById("copyrightText").textContent = t.copyrightText;
+
+    const cookieTextEl = document.getElementById("cookieText");
+    const cookieLinkEl = document.getElementById("cookieLink");
+    const cookieBtnEl = document.getElementById("acceptCookiesBtn");
+    if (cookieTextEl) cookieTextEl.textContent = t.cookieText + " ";
+    if (cookieLinkEl) cookieLinkEl.textContent = t.cookieLink;
+    if (cookieBtnEl) cookieBtnEl.textContent = t.cookieBtn;
+  }
+
+  if (langSelect) {
+    langSelect.addEventListener("change", function () {
+      const chosen = this.value;
+      localStorage.setItem("ob_preferred_lang", chosen);
+      applyDisclaimerLang(chosen);
+    });
+  }
+
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = localStorage.getItem("ob_preferred_lang");
+  applyDisclaimerLang(urlLang || savedLang || "en");
+</script>
 
 <script>
   (function () {
