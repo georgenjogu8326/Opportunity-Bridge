@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861" crossorigin="anonymous"></script>
   <!-- Cloudflare Web Analytics -->
@@ -24,6 +24,7 @@
       color: #172b4d;
       line-height: 1.7;
     }
+    html[dir="rtl"] body { text-align: right; }
     header {
       background: #102e55;
       color: #ffffff;
@@ -56,6 +57,16 @@
       font-size: 14px;
     }
     .nav-links a:hover { color: #f4c45e; }
+    .lang-select {
+      background: #143a6b;
+      color: #ffffff;
+      border: 1.5px solid #f4bd4f;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
     main {
       max-width: 880px;
       margin: 40px auto;
@@ -116,18 +127,25 @@
 
 <header>
   <nav>
-    <a href="/" class="logo">🌍 Opportunity Bridge</a>
+    <a id="logoLink" href="/" class="logo">🌍 Opportunity Bridge</a>
     <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="scholarships.html">Scholarships</a>
-      <a href="jobs.html">Jobs &amp; Internships</a>
-      <a href="scholarship-guide.html">Scholarship Guide</a>
+      <a id="navHome" href="/">Home</a>
+      <a id="navScholarships" href="scholarships.html">Scholarships</a>
+      <a id="navJobs" href="jobs.html">Jobs &amp; Internships</a>
+      <a id="navGuide" href="scholarship-guide.html">Scholarship Guide</a>
+      <select id="langSelect" class="lang-select" aria-label="Select Language">
+        <option value="en">🌐 EN (English)</option>
+        <option value="sw">🇰🇪 SW (Kiswahili)</option>
+        <option value="fr">🇫🇷 FR (Français)</option>
+        <option value="ar">🇸🇦 AR (العربية)</option>
+        <option value="es">🇪🇸 ES (Español)</option>
+      </select>
     </div>
   </nav>
 </header>
 
 <main>
-  <div class="content">
+  <div id="termsContent" class="content">
     <h1>Terms and Conditions</h1>
     <p><strong>Last updated:</strong> December 6, 2026</p>
 
@@ -173,25 +191,291 @@
 <footer>
   <p><strong>🌍 Opportunity Bridge</strong></p>
   <p>
-    <a href="scholarships.html">Scholarships</a>
-    <a href="jobs.html">Jobs &amp; Internships</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms &amp; Conditions</a>
-    <a href="disclaimer.html">Disclaimer</a>
+    <a id="fScholarships" href="scholarships.html">Scholarships</a>
+    <a id="fJobs" href="jobs.html">Jobs &amp; Internships</a>
+    <a id="fPrivacy" href="privacy.html">Privacy Policy</a>
+    <a id="fTerms" href="terms.html">Terms &amp; Conditions</a>
+    <a id="fDisclaimer" href="disclaimer.html">Disclaimer</a>
   </p>
-  <p>© 2026 Opportunity Bridge. All rights reserved.</p>
+  <p id="copyrightText">© 2026 Opportunity Bridge. All rights reserved.</p>
 </footer>
 
 <!-- Cookie Notice Banner -->
 <div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102e55;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,46,85,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
   <span>
-    We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our
-    <a href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
+    <span id="cookieText">We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our </span>
+    <a id="cookieLink" href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
   </span>
   <button id="acceptCookiesBtn" style="background:#f4c45e;color:#102e55;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
     Got it
   </button>
 </div>
+
+<script>
+  const TERMS_I18N = {
+    en: {
+      dir: "ltr",
+      homeHref: "/",
+      navHome: "Home",
+      navScholarships: "Scholarships",
+      navJobs: "Jobs & Internships",
+      navGuide: "Scholarship Guide",
+      fPrivacy: "Privacy Policy",
+      fTerms: "Terms & Conditions",
+      fDisclaimer: "Disclaimer",
+      copyrightText: "© 2026 Opportunity Bridge. All rights reserved.",
+      cookieText: "We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our",
+      cookieLink: "Privacy Policy",
+      cookieBtn: "Got it",
+      html: `
+        <h1>Terms and Conditions</h1>
+        <p><strong>Last updated:</strong> December 6, 2026</p>
+        <p>Welcome to Opportunity Bridge. By accessing or using this website, you agree to be bound by these Terms and Conditions and our <a href="privacy.html">Privacy Policy</a>.</p>
+        <h2>1. About Opportunity Bridge</h2>
+        <p>Opportunity Bridge helps visitors discover scholarships, grants, jobs, internships, competitions, and free online learning opportunities shared by universities, employers, and other organisations worldwide.</p>
+        <h2>2. Free Access</h2>
+        <p>Browsing and searching opportunities on Opportunity Bridge is free. We do not charge visitors a fee simply to view listings on the site.</p>
+        <h2>3. Accuracy of Information</h2>
+        <p>We strive to share helpful and up-to-date information. However, application deadlines, eligibility rules, funding terms, and availability can change without notice. We cannot guarantee that every listing is complete, current, or error-free.</p>
+        <h2>4. Verify Before Applying</h2>
+        <p>Always visit the official organisation's website to confirm eligibility criteria, deadlines, document requirements, and official application steps before applying.</p>
+        <h2>5. No Guarantee of Selection or Funding</h2>
+        <p>Opportunity Bridge does not guarantee scholarships, grants, employment, internships, university admission, or successful applications. Selection and funding decisions rest solely with the respective opportunity providers.</p>
+        <h2>6. External Websites</h2>
+        <p>Our website links to external third-party websites. We do not control their content, terms, security, or privacy practices, and visiting external links is at your own discretion.</p>
+        <h2>7. User Submissions</h2>
+        <p>Organisations and users may submit opportunities for consideration. We reserve the right to review, edit, approve, reject, or remove any submission at our discretion. Submitting an opportunity does not guarantee publication or permanent placement.</p>
+        <h2>8. Sponsored Listings, Advertising, and Affiliate Links</h2>
+        <p>Opportunity Bridge may generate revenue through clearly labeled sponsored placements, third-party advertisements (including Google AdSense), and affiliate links. Paid placements or affiliate relationships do not constitute a guarantee of eligibility, suitability, or selection.</p>
+        <h2>9. Acceptable Use</h2>
+        <p>You agree not to submit false or misleading listings, distribute malicious or harmful content, scrape or disrupt the service improperly, or use the site in violation of applicable laws.</p>
+        <h2>10. Changes to These Terms</h2>
+        <p>We may update these Terms and Conditions periodically. Any updates take effect when posted on this page with a revised "Last updated" date.</p>
+        <h2>11. Contact Us</h2>
+        <p>If you have questions about these Terms and Conditions, contact us at <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
+        <a href="index.html" class="back-link">← Back to Opportunity Bridge</a>
+      `
+    },
+    sw: {
+      dir: "ltr",
+      homeHref: "/swahili.html",
+      navHome: "Mwanzo",
+      navScholarships: "Ufadhili",
+      navJobs: "Kazi & Internships",
+      navGuide: "Mwongozo",
+      fPrivacy: "Sera ya Faragha",
+      fTerms: "Vigezo na Masharti",
+      fDisclaimer: "Kanusho",
+      copyrightText: "© 2026 Opportunity Bridge. Haki zote zimehifadhiwa.",
+      cookieText: "Tunatumia vidakuzi (cookies) kwa uchambuzi, mapendeleo ya arifa, na matangazo ya Google AdSense. Soma zaidi katika",
+      cookieLink: "Sera ya Faragha",
+      cookieBtn: "Sawa",
+      html: `
+        <h1>Vigezo na Masharti (Terms and Conditions)</h1>
+        <p><strong>Ilisasishwa mwisho:</strong> Desemba 6, 2026</p>
+        <p>Karibu Opportunity Bridge. Kwa kutumia tovuti hii, unakubali kufuata Vigezo na Masharti haya pamoja na <a href="privacy.html">Sera ya Faragha</a> yetu.</p>
+        <h2>1. Kuhusu Opportunity Bridge</h2>
+        <p>Opportunity Bridge husaidia wageni kugundua scholarships, ruzuku, kazi, internships, mashindano, na kozi za bure mtandaoni kutoka vyuo vikuu, waajiri, na mashirika duniani kote.</p>
+        <h2>2. Ufikiaji wa Bure</h2>
+        <p>Kuvinjari na kutafuta fursa kwenye Opportunity Bridge ni bure. Hatutozi ada yoyote kwa wageni ili kutazama matangazo kwenye tovuti.</p>
+        <h2>3. Usahihi wa Taarifa</h2>
+        <p>Tunajitahidi kutoa taarifa sahihi na mpya, lakini tarehe za mwisho, vigezo vya ustahiki, na upatikanaji vinaweza kubadilika bila taarifa ya awali.</p>
+        <h2>4. Thibitisha Kabla ya Kuomba</h2>
+        <p>Tembelea tovuti rasmi ya mtoa fursa ili kuthibitisha vigezo, tarehe za mwisho, nyaraka, na hatua rasmi za maombi kabla ya kutuma ombi lako.</p>
+        <h2>5. Hakuna Uhakika wa Kuchaguliwa au Ufadhili</h2>
+        <p>Opportunity Bridge haihakikishi upatikanaji wa scholarship, ruzuku, ajira, internship, au nafasi ya chuo. Maamuzi ya mwisho hufanywa na watoa fursa husika.</p>
+        <h2>6. Tovuti za Nje</h2>
+        <p>Tovuti yetu ina viungo vya kwenda tovuti za nje ambazo hatuzisimamii wala kuwajibikia maudhui au usalama wake.</p>
+        <h2>7. Uwasilishaji wa Watumiaji</h2>
+        <p>Mashirika na watumiaji wanaweza kuwasilisha fursa, na tunahifadhi haki ya kukagua, kuhariri, kuidhinisha, kukataa, au kuondoa tangazo lolote.</p>
+        <h2>8. Matangazo Yanayolipiwa, AdSense na Viungo vya Ushirika</h2>
+        <p>Opportunity Bridge inaweza kupata mapato kupitia matangazo yaliyodhaminiwa, Google AdSense, na viungo vya ushirika (affiliate links).</p>
+        <h2>9. Matumizi Yanayokubalika</h2>
+        <p>Unakubali kutowasilisha taarifa za uongo, kusambaza maudhui hatari, au kutumia tovuti kinyume na sheria.</p>
+        <h2>10. Mabadiliko ya Vigezo</h2>
+        <p>Tunaweza kusasisha Vigezo na Masharti haya mara kwa mara na kuchapisha tarehe mpya ya sasisho.</p>
+        <h2>11. Wasiliana Nasi</h2>
+        <p>Kwa maswali kuhusu Vigezo na Masharti haya, wasiliana nasi kupitia <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
+        <a href="/swahili.html" class="back-link">← Rudi Opportunity Bridge</a>
+      `
+    },
+    fr: {
+      dir: "ltr",
+      homeHref: "/french.html",
+      navHome: "Accueil",
+      navScholarships: "Bourses",
+      navJobs: "Emplois & Stages",
+      navGuide: "Guide",
+      fPrivacy: "Politique de Confidentialité",
+      fTerms: "Conditions d'Utilisation",
+      fDisclaimer: "Avertissement",
+      copyrightText: "© 2026 Opportunity Bridge. Tous droits réservés.",
+      cookieText: "Nous utilisons des cookies pour l'analyse d'audience, vos préférences et les annonces Google AdSense. En savoir plus dans notre",
+      cookieLink: "Politique de Confidentialité",
+      cookieBtn: "Accepter",
+      html: `
+        <h1>Conditions Générales d'Utilisation</h1>
+        <p><strong>Dernière mise à jour :</strong> 6 décembre 2026</p>
+        <p>Bienvenue sur Opportunity Bridge. En accédant à ce site, vous acceptez les présentes Conditions Générales d'Utilisation ainsi que notre <a href="privacy.html">Politique de Confidentialité</a>.</p>
+        <h2>1. À Propos d'Opportunity Bridge</h2>
+        <p>Opportunity Bridge aide à découvrir des bourses d'études, subventions, emplois, stages, concours et cours gratuits proposés par des universités, employeurs et organisations dans le monde.</p>
+        <h2>2. Accès Gratuit</h2>
+        <p>La consultation et la recherche d'opportunités sur Opportunity Bridge sont gratuites.</p>
+        <h2>3. Exactitude des Informations</h2>
+        <p>Nous faisons de notre mieux pour partager des informations fiables, mais les dates limites, critères d'éligibilité et disponibilités peuvent changer sans préavis.</p>
+        <h2>4. Vérification Avant Candidature</h2>
+        <p>Consultez toujours le site officiel de l'organisme avant de postuler afin de confirmer les conditions et démarches officielles.</p>
+        <h2>5. Aucune Garantie de Sélection ou de Financement</h2>
+        <p>Opportunity Bridge ne garantit pas l'obtention d'une bourse, subvention, emploi, stage ou admission universitaire.</p>
+        <h2>6. Sites Externes</h2>
+        <p>Notre site contient des liens vers des sites tiers dont nous ne contrôlons ni le contenu ni les pratiques.</p>
+        <h2>7. Soumissions d'Utilisateurs</h2>
+        <p>Nous nous réservons le droit de vérifier, modifier, approuver, rejeter ou supprimer toute offre soumise.</p>
+        <h2>8. Contenus Sponsorisés, Publicité et Affiliation</h2>
+        <p>Opportunity Bridge peut percevoir des revenus via des placements sponsorisés, Google AdSense et des liens d'affiliation.</p>
+        <h2>9. Usage Acceptable</h2>
+        <p>Vous vous engagez à ne pas publier d'informations fausses ou nuisibles et à respecter les lois applicables.</p>
+        <h2>10. Modifications des Conditions</h2>
+        <p>Ces conditions peuvent être mises à jour périodiquement sur cette page.</p>
+        <h2>11. Nous Contacter</h2>
+        <p>Pour toute question : <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
+        <a href="/french.html" class="back-link">← Retour à Opportunity Bridge</a>
+      `
+    },
+    ar: {
+      dir: "rtl",
+      homeHref: "/arabic.html",
+      navHome: "الرئيسية",
+      navScholarships: "المنح الدراسية",
+      navJobs: "الوظائف والتدريب",
+      navGuide: "الدليل",
+      fPrivacy: "سياسة الخصوصية",
+      fTerms: "الشروط والأحكام",
+      fDisclaimer: "إخلاء المسؤولية",
+      copyrightText: "© 2026 Opportunity Bridge. جميع الحقوق محفوظة.",
+      cookieText: "نستخدم ملفات تعريف الارتباط (Cookies) للتحليلات وإعلانات Google AdSense. اقرأ المزيد في",
+      cookieLink: "سياسة الخصوصية",
+      cookieBtn: "موافق",
+      html: `
+        <h1>الشروط والأحكام</h1>
+        <p><strong>آخر تحديث:</strong> 6 ديسمبر 2026</p>
+        <p>مرحباً بك في Opportunity Bridge. باستخدامك هذا الموقع، فإنك توافق على هذه الشروط والأحكام و<a href="privacy.html">سياسة الخصوصية</a> الخاصة بنا.</p>
+        <h2>1. حول Opportunity Bridge</h2>
+        <p>يساعد موقع Opportunity Bridge الزوار في اكتشاف المنح الدراسية والمنح المالية والوظائف والتدريب والمسابقات والدورات المجانية حول العالم.</p>
+        <h2>2. الوصول المجاني</h2>
+        <p>تصفح والبحث عن الفرص عبر Opportunity Bridge مجاني بالكامل.</p>
+        <h2>3. دقة المعلومات</h2>
+        <p>نسعى لتقديم معلومات دقيقة ومحدثة، إلا أن المواعيد النهائية وشروط الأهلية قد تتغير دون إشعار مسبق.</p>
+        <h2>4. التحقق قبل التقديم</h2>
+        <p>زر دائماً الموقع الرسمي للجهة المانحة أو صاحب العمل للتأكد من الشروط والمواعيد وخطوات التقديم قبل إرسال طلبك.</p>
+        <h2>5. عدم ضمان القبول أو التمويل</h2>
+        <p>لا يضمن Opportunity Bridge الحصول على منحة أو وظيفة أو تدريب أو قبول جامعي، وتعود قرارات الاختيار للجهات المعنية.</p>
+        <h2>6. المواقع الخارجية</h2>
+        <p>يحتوي الموقع على روابط لمواقع خارجية ولا نتحمل مسؤولية محتواها أو سياساتها.</p>
+        <h2>7. المشاركات المقدمة من المستخدمين</h2>
+        <p>نحتفظ بحق مراجعة أو تعديل أو اعتماد أو رفض أو إزالة أي فرصة مقدمة.</p>
+        <h2>8. الإعلانات والمحتوى الدعائي وروابط العمولة</h2>
+        <p>قد يحقق الموقع إيرادات من خلال الإعلانات المدعومة وGoogle AdSense وروابط العمولة.</p>
+        <h2>9. الاستخدام المقبول</h2>
+        <p>توافق على عدم إرسال معلومات مضللة أو ضارة أو إساءة استخدام الموقع بأي شكل يخالف القانون.</p>
+        <h2>10. التعديلات على الشروط</h2>
+        <p>قد نقوم بتحديث هذه الشروط والأحكام من وقت لآخر مع تحديث تاريخ آخر تعديل.</p>
+        <h2>11. تواصل معنا</h2>
+        <p>للاستفسار حول الشروط والأحكام، تواصل معنا عبر <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
+        <a href="/arabic.html" class="back-link">العودة إلى Opportunity Bridge →</a>
+      `
+    },
+    es: {
+      dir: "ltr",
+      homeHref: "/spanish.html",
+      navHome: "Inicio",
+      navScholarships: "Becas",
+      navJobs: "Empleos y Pasantías",
+      navGuide: "Guía",
+      fPrivacy: "Política de Privacidad",
+      fTerms: "Términos y Condiciones",
+      fDisclaimer: "Aviso Legal",
+      copyrightText: "© 2026 Opportunity Bridge. Todos los derechos reservados.",
+      cookieText: "Usamos cookies para analítica, preferencias y anuncios de Google AdSense. Más información en nuestra",
+      cookieLink: "Política de Privacidad",
+      cookieBtn: "Entendido",
+      html: `
+        <h1>Términos y Condiciones</h1>
+        <p><strong>Última actualización:</strong> 6 de diciembre de 2026</p>
+        <p>Bienvenido a Opportunity Bridge. Al acceder o utilizar este sitio web, aceptas estos Términos y Condiciones y nuestra <a href="privacy.html">Política de Privacidad</a>.</p>
+        <h2>1. Acerca de Opportunity Bridge</h2>
+        <p>Opportunity Bridge ayuda a descubrir becas, subvenciones, empleos, pasantías, concursos y cursos gratuitos compartidos por universidades, empleadores y organizaciones de todo el mundo.</p>
+        <h2>2. Acceso Gratuito</h2>
+        <p>Explorar y buscar oportunidades en Opportunity Bridge es gratuito.</p>
+        <h2>3. Precisión de la Información</h2>
+        <p>Procuramos mantener la información actualizada, pero las fechas límite, requisitos de elegibilidad y disponibilidad pueden cambiar sin previo aviso.</p>
+        <h2>4. Verifica Antes de Postular</h2>
+        <p>Visita siempre el sitio web oficial de la organización para confirmar criterios, fechas límite, documentos y pasos oficiales antes de postular.</p>
+        <h2>5. Sin Garantía de Selección o Financiamiento</h2>
+        <p>Opportunity Bridge no garantiza becas, subvenciones, empleos, pasantías ni admisión universitaria.</p>
+        <h2>6. Sitios Web Externos</h2>
+        <p>Nuestro sitio incluye enlaces a sitios externos cuyo contenido y políticas no controlamos.</p>
+        <h2>7. Envío de Oportunidades</h2>
+        <p>Nos reservamos el derecho de revisar, editar, aprobar, rechazar o eliminar cualquier convocatoria enviada.</p>
+        <h2>8. Publicidad, Patrocinios y Enlaces de Afiliados</h2>
+        <p>Opportunity Bridge puede generar ingresos mediante anuncios patrocinados, Google AdSense y enlaces de afiliados.</p>
+        <h2>9. Uso Aceptable</h2>
+        <p>Aceptas no enviar información falsa o dañina ni usar el sitio de forma contraria a la ley.</p>
+        <h2>10. Cambios en estos Términos</h2>
+        <p>Podemos actualizar estos Términos y Condiciones periódicamente en esta página.</p>
+        <h2>11. Contáctanos</h2>
+        <p>Si tienes preguntas sobre estos Términos y Condiciones, escríbenos a <a href="mailto:georgenjogu673@gmail.com">georgenjogu673@gmail.com</a>.</p>
+        <a href="/spanish.html" class="back-link">← Volver a Opportunity Bridge</a>
+      `
+    }
+  };
+
+  const langSelect = document.getElementById("langSelect");
+
+  function applyTermsLang(lang) {
+    const chosen = TERMS_I18N[lang] ? lang : "en";
+    const t = TERMS_I18N[chosen];
+
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = t.dir;
+    if (langSelect) langSelect.value = chosen;
+
+    document.getElementById("logoLink").href = t.homeHref;
+    document.getElementById("navHome").textContent = t.navHome;
+    document.getElementById("navHome").href = t.homeHref;
+    document.getElementById("navScholarships").textContent = t.navScholarships;
+    document.getElementById("navJobs").textContent = t.navJobs;
+    document.getElementById("navGuide").textContent = t.navGuide;
+
+    document.getElementById("termsContent").innerHTML = t.html;
+
+    document.getElementById("fScholarships").textContent = t.navScholarships;
+    document.getElementById("fJobs").textContent = t.navJobs;
+    document.getElementById("fPrivacy").textContent = t.fPrivacy;
+    document.getElementById("fTerms").textContent = t.fTerms;
+    document.getElementById("fDisclaimer").textContent = t.fDisclaimer;
+    document.getElementById("copyrightText").textContent = t.copyrightText;
+
+    const cookieTextEl = document.getElementById("cookieText");
+    const cookieLinkEl = document.getElementById("cookieLink");
+    const cookieBtnEl = document.getElementById("acceptCookiesBtn");
+    if (cookieTextEl) cookieTextEl.textContent = t.cookieText + " ";
+    if (cookieLinkEl) cookieLinkEl.textContent = t.cookieLink;
+    if (cookieBtnEl) cookieBtnEl.textContent = t.cookieBtn;
+  }
+
+  if (langSelect) {
+    langSelect.addEventListener("change", function () {
+      const chosen = this.value;
+      localStorage.setItem("ob_preferred_lang", chosen);
+      applyTermsLang(chosen);
+    });
+  }
+
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = localStorage.getItem("ob_preferred_lang");
+  applyTermsLang(urlLang || savedLang || "en");
+</script>
 
 <script>
   (function () {
