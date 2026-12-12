@@ -406,6 +406,52 @@
 </footer>
 
 <script>
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT6X1KjNwmGhNFVpkAEeQIf3jxOpDeXML4e1tftya-0AGtkgcwIQtVy0WElZTSwIH3qIapUVoFBKmAv/pub?gid=1040139166&single=true&output=csv";
+  const TELEMETRY_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyWQ7IfsOV4X4qA0yLUNhj15uWO9orjgi6NytL4Las5eo8Ladyztt3sm0tgOh52c_IVfQ/exec";
+
+  const FALLBACK_SCHOLARSHIPS = [
+    {
+      title: "Chinese Government Scholarship (CSC)",
+      category: "Scholarship",
+      country: "China",
+      description: "Fully funded Bachelor's, Master's, and PhD scholarships at top Chinese universities covering tuition, accommodation, stipend, and medical insurance.",
+      link: "https://www.campuschina.org/",
+      deadline: "Varies by university",
+      status: "approved",
+      sponsored: "NO"
+    },
+    {
+      title: "Commonwealth Shared Scholarship (UK)",
+      category: "Scholarship",
+      country: "United Kingdom",
+      description: "Master's funding for students from developing Commonwealth countries who could not otherwise afford to study in the UK.",
+      link: "https://cscuk.fcdo.gov.uk/scholarships/",
+      deadline: "Varies annually",
+      status: "approved",
+      sponsored: "NO"
+    },
+    {
+      title: "Erasmus Mundus Joint Masters",
+      category: "Scholarship",
+      country: "Europe",
+      description: "Prestigious international Master's programs studied across multiple European universities with full grant support for selected applicants.",
+      link: "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
+      deadline: "Varies by programme",
+      status: "approved",
+      sponsored: "NO"
+    },
+    {
+      title: "Fulbright Foreign Student Program",
+      category: "Scholarship",
+      country: "United States",
+      description: "Graduate study and research opportunities in the United States for international students and young professionals.",
+      link: "https://foreign.fulbrightonline.org/",
+      deadline: "Varies by country",
+      status: "approved",
+      sponsored: "NO"
+    }
+  ];
+
   const SCHOL_I18N = {
     en: {
       dir: "ltr",
@@ -451,6 +497,9 @@
       faqQ4: "Do I have to pay an application fee to apply for scholarships on Opportunity Bridge?",
       faqA4: "No. Opportunity Bridge links directly to official university and government scholarship portals. Always verify deadlines and eligibility requirements directly on the official host website before submitting your application.",
       copyrightText: "© 2026 Opportunity Bridge. All rights reserved.",
+      fHome: "Home",
+      fJobs: "Jobs & Internships",
+      fGuide: "Scholarship Guide",
       fPrivacy: "Privacy Policy",
       cookieText: "We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our",
       cookieLink: "Privacy Policy",
@@ -500,6 +549,9 @@
       faqQ4: "Je, ninahitaji kulipa ada ili kuomba scholarships kupitia Opportunity Bridge?",
       faqA4: "Hapana. Opportunity Bridge inakuunganisha moja kwa moja na tovuti rasmi za vyuo vikuu na serikali. Hakikisha unathibitisha tarehe za mwisho kwenye tovuti rasmi kabla ya kutuma maombi.",
       copyrightText: "© 2026 Opportunity Bridge. Haki zote zimehifadhiwa.",
+      fHome: "Mwanzo",
+      fJobs: "Kazi & Internships",
+      fGuide: "Mwongozo wa Scholarships",
       fPrivacy: "Sera ya Faragha",
       cookieText: "Tunatumia vidakuzi (cookies) kwa uchambuzi, mapendeleo ya arifa, na matangazo ya Google AdSense. Soma zaidi katika",
       cookieLink: "Sera ya Faragha",
@@ -529,4 +581,463 @@
       tagFunded: "Entièrement Financées",
       tagCommonwealth: "Commonwealth",
       tagUSA: "Bourses USA",
-      tagUK: "Bourses Royaume
+      tagUK: "Bourses Royaume-Uni",
+      tagEurope: "Europe / Erasmus",
+      loading: "Chargement des bourses...",
+      statusVerified: "Affichage des bourses vérifiées.",
+      statusFeatured: "Affichage des bourses mises en avant.",
+      noResults: "Aucune bourse trouvée correspondant à votre recherche.",
+      destLabel: "Destination : ",
+      deadLabel: "Date limite : ",
+      defaultDesc: "Consultez le site officiel pour plus de détails.",
+      visitBtn: "Visiter le Site Officiel ↗",
+      faqHeading: "Foire Aux Questions : Bourses Internationales et au Mérite",
+      faqQ1: "Comment les étudiants internationaux trouvent-ils des bourses entièrement financées ?",
+      faqA1: "Les étudiants peuvent postuler à des programmes gouvernementaux comme les bourses Commonwealth, Fulbright, Erasmus Mundus ou les bourses du gouvernement chinois, ainsi qu'aux bourses universitaires couvrant scolarité, subsistance et transport.",
+      faqQ2: "Quelle est la différence entre une bourse au mérite et une bourse sur critères sociaux ?",
+      faqA2: "Une bourse au mérite récompense l'excellence académique, le leadership ou la recherche indépendamment des revenus, tandis qu'une bourse sociale évalue les besoins financiers du foyer.",
+      faqQ3: "Qui est éligible aux Commonwealth Shared Scholarships ?",
+      faqA3: "Elles s'adressent aux citoyens et résidents permanents des pays éligibles du Commonwealth (dont le Kenya, le Nigeria, le Ghana, l'Inde et l'Afrique du Sud) titulaires d'une licence d'un bon niveau et n'ayant pas les moyens financiers d'étudier au Royaume-Uni.",
+      faqQ4: "Faut-il payer des frais pour consulter les bourses sur Opportunity Bridge ?",
+      faqA4: "Non. Opportunity Bridge renvoie directement vers les portails officiels des universités et gouvernements. Vérifiez toujours les dates et critères sur le site officiel.",
+      copyrightText: "© 2026 Opportunity Bridge. Tous droits réservés.",
+      fHome: "Accueil",
+      fJobs: "Emplois & Stages",
+      fGuide: "Guide des Bourses",
+      fPrivacy: "Politique de Confidentialité",
+      cookieText: "Nous utilisons des cookies pour l'analyse d'audience, vos préférences et les annonces Google AdSense. En savoir plus dans notre",
+      cookieLink: "Politique de Confidentialité",
+      cookieBtn: "Accepter"
+    },
+    ar: {
+      dir: "rtl",
+      homeHref: "/arabic.html",
+      submitHref: "/arabic.html#contact",
+      heroTitle: "🎓 دليل المنح الدراسية الدولية",
+      heroSubtitle: "اكتشف المنح الدراسية الدولية الممولة بالكامل ومنح التفوق والمنح الحكومية حول العالم.",
+      navHome: "الرئيسية",
+      navJobs: "الوظائف والتدريب",
+      navGuide: "دليل المنح",
+      navSubmit: "أضف فرصة",
+      secHeading: "استكشف المنح الدراسية المعتمدة",
+      secSubheading: "ابحث في المنح الدراسية المعتمدة حسب البرنامج أو نوع التمويل أو دولة الوجهة.",
+      searchPlaceholder: "ابحث عن منح ممولة بالكامل، Commonwealth، Fulbright، ماجستير...",
+      optAllCountries: "جميع الدول",
+      optGlobal: "عالمي (Global)",
+      optChina: "الصين",
+      optUK: "المملكة المتحدة",
+      optEurope: "أوروبا",
+      optUSA: "الولايات المتحدة",
+      optCanada: "كندا",
+      tagAll: "جميع المنح",
+      tagFunded: "ممولة بالكامل",
+      tagCommonwealth: "الكومنولث",
+      tagUSA: "منح أمريكا",
+      tagUK: "منح بريطانيا",
+      tagEurope: "أوروبا / إيراسموس",
+      loading: "جاري تحميل المنح الدراسية...",
+      statusVerified: "عرض المنح الدراسية المعتمدة.",
+      statusFeatured: "عرض أبرز المنح الدراسية.",
+      noResults: "لم يتم العثور على منح مطابقة لبحثك.",
+      destLabel: "الوجهة: ",
+      deadLabel: "الموعد النهائي: ",
+      defaultDesc: "راجع الموقع الرسمي لمزيد من التفاصيل.",
+      visitBtn: "زيارة الموقع الرسمي ↗",
+      faqHeading: "الأسئلة الشائعة: المنح الدراسية الدولية ومنح التفوق",
+      faqQ1: "كيف يمكن للطلاب الدوليين العثور على منح ممولة بالكامل؟",
+      faqA1: "يمكن للطلاب التقديم على المنح الحكومية مثل Commonwealth وFulbright وErasmus Mundus ومنح الحكومة الصينية، إلى جانب منح الجامعات التي تغطي الرسوم الدراسية والراتب الشهري والسفر.",
+      faqQ2: "ما الفرق بين منحة التفوق ومنحة الاحتياج المادي؟",
+      faqA2: "تُمنح منحة التفوق بناءً على الدرجات الأكاديمية أو القيادة أو البحث بغض النظر عن الدخل، بينما تعتمد منحة الاحتياج على تقييم الوضع المالي للأسرة.",
+      faqQ3: "من المؤهل للحصول على منح الكومنولث المشتركة؟",
+      faqA3: "تُتاح لمواطني الدول المؤهلة في الكومنولث (بما في ذلك كينيا ونيجيريا وغانا والهند وجنوب إفريقيا) الحاصلين على درجة جامعية جيدة والذين لا يستطيعون تحمل تكاليف الدراسة في المملكة المتحدة.",
+      faqQ4: "هل يتطلب تصفح المنح على Opportunity Bridge دفع أي رسوم؟",
+      faqA4: "لا. يربط Opportunity Bridge مباشرة بالبوابات الرسمية للجامعات والحكومات، ويُنصح دائماً بالتحقق من المواعيد والشروط من المصدر الرسمي.",
+      copyrightText: "© 2026 Opportunity Bridge. جميع الحقوق محفوظة.",
+      fHome: "الرئيسية",
+      fJobs: "الوظائف والتدريب",
+      fGuide: "دليل المنح",
+      fPrivacy: "سياسة الخصوصية",
+      cookieText: "نستخدم ملفات تعريف الارتباط (Cookies) للتحليلات وإعلانات Google AdSense. اقرأ المزيد في",
+      cookieLink: "سياسة الخصوصية",
+      cookieBtn: "موافق"
+    },
+    es: {
+      dir: "ltr",
+      homeHref: "/spanish.html",
+      submitHref: "/spanish.html#contact",
+      heroTitle: "🎓 Directorio de Becas Internacionales",
+      heroSubtitle: "Descubre becas internacionales completamente financiadas, becas al mérito y ayudas gubernamentales en todo el mundo.",
+      navHome: "Inicio",
+      navJobs: "Empleos y Pasantías",
+      navGuide: "Guía de Becas",
+      navSubmit: "Publicar Oportunidad",
+      secHeading: "Explora Becas Verificadas",
+      secSubheading: "Busca becas internacionales aprobadas por programa, tipo de financiación o país de destino.",
+      searchPlaceholder: "Buscar becas completas, Commonwealth, Fulbright, Maestría...",
+      optAllCountries: "Todos los países",
+      optGlobal: "Global",
+      optChina: "China",
+      optUK: "Reino Unido",
+      optEurope: "Europa",
+      optUSA: "Estados Unidos",
+      optCanada: "Canadá",
+      tagAll: "Todas las Becas",
+      tagFunded: "Financiación Completa",
+      tagCommonwealth: "Commonwealth",
+      tagUSA: "Becas EE. UU.",
+      tagUK: "Becas Reino Unido",
+      tagEurope: "Europa / Erasmus",
+      loading: "Cargando becas...",
+      statusVerified: "Mostrando becas verificadas.",
+      statusFeatured: "Mostrando becas destacadas.",
+      noResults: "No se encontraron becas que coincidan con tu búsqueda.",
+      destLabel: "Destino: ",
+      deadLabel: "Fecha límite: ",
+      defaultDesc: "Visita el sitio oficial para más detalles.",
+      visitBtn: "Visitar Sitio Oficial ↗",
+      faqHeading: "Preguntas Frecuentes: Becas Internacionales y al Mérito",
+      faqQ1: "¿Cómo encuentran becas completas los estudiantes internacionales?",
+      faqA1: "Pueden postular a convocatorias gubernamentales como Commonwealth, Fulbright, Erasmus Mundus o becas del gobierno chino, además de becas universitarias que cubren matrícula, manutención y vuelos.",
+      faqQ2: "¿Cuál es la diferencia entre una beca al mérito y una basada en necesidad?",
+      faqA2: "La beca al mérito se otorga por rendimiento académico, liderazgo o investigación sin importar los ingresos, mientras que la de necesidad evalúa la situación económica familiar.",
+      faqQ3: "¿Quiénes son elegibles para las Commonwealth Shared Scholarships?",
+      faqA3: "Están abiertas a ciudadanos y residentes de países elegibles de la Commonwealth (incluidos Kenia, Nigeria, Ghana, India y Sudáfrica) con título universitario de buen nivel y necesidad financiera para estudiar en el Reino Unido.",
+      faqQ4: "¿Hay que pagar alguna tarifa para ver becas en Opportunity Bridge?",
+      faqA4: "No. Opportunity Bridge enlaza directamente con los portales oficiales. Verifica siempre fechas y requisitos en el sitio oficial antes de postular.",
+      copyrightText: "© 2026 Opportunity Bridge. Todos los derechos reservados.",
+      fHome: "Inicio",
+      fJobs: "Empleos y Pasantías",
+      fGuide: "Guía de Becas",
+      fPrivacy: "Política de Privacidad",
+      cookieText: "Usamos cookies para analítica, preferencias y anuncios de Google AdSense. Más información en nuestra",
+      cookieLink: "Política de Privacidad",
+      cookieBtn: "Entendido"
+    }
+  };
+
+  let currentLang = "en";
+  let allScholarships = [];
+  let usingFallback = false;
+
+  const searchInput = document.getElementById("search");
+  const countrySelect = document.getElementById("country");
+  const resultsEl = document.getElementById("results");
+  const statusEl = document.getElementById("loadStatus");
+  const tagButtons = document.querySelectorAll(".tag-btn");
+  const langSelect = document.getElementById("langSelect");
+
+  function applyScholarshipsLang(lang) {
+    currentLang = SCHOL_I18N[lang] ? lang : "en";
+    const t = SCHOL_I18N[currentLang];
+
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = t.dir;
+    langSelect.value = currentLang;
+
+    document.getElementById("heroTitle").textContent = t.heroTitle;
+    document.getElementById("heroSubtitle").textContent = t.heroSubtitle;
+
+    document.getElementById("navHome").textContent = t.navHome;
+    document.getElementById("navHome").href = t.homeHref;
+    document.getElementById("navJobs").textContent = t.navJobs;
+    document.getElementById("navGuide").textContent = t.navGuide;
+    document.getElementById("navSubmit").textContent = t.navSubmit;
+    document.getElementById("navSubmit").href = t.submitHref;
+
+    document.getElementById("secHeading").textContent = t.secHeading;
+    document.getElementById("secSubheading").textContent = t.secSubheading;
+    searchInput.placeholder = t.searchPlaceholder;
+
+    document.getElementById("optAllCountries").textContent = t.optAllCountries;
+    document.getElementById("optGlobal").textContent = t.optGlobal;
+    document.getElementById("optChina").textContent = t.optChina;
+    document.getElementById("optUK").textContent = t.optUK;
+    document.getElementById("optEurope").textContent = t.optEurope;
+    document.getElementById("optUSA").textContent = t.optUSA;
+    document.getElementById("optCanada").textContent = t.optCanada;
+
+    document.getElementById("tagAll").textContent = t.tagAll;
+    document.getElementById("tagFunded").textContent = t.tagFunded;
+    document.getElementById("tagCommonwealth").textContent = t.tagCommonwealth;
+    document.getElementById("tagUSA").textContent = t.tagUSA;
+    document.getElementById("tagUK").textContent = t.tagUK;
+    document.getElementById("tagEurope").textContent = t.tagEurope;
+
+    document.getElementById("faqHeading").textContent = t.faqHeading;
+    document.getElementById("faqQ1").textContent = t.faqQ1;
+    document.getElementById("faqA1").textContent = t.faqA1;
+    document.getElementById("faqQ2").textContent = t.faqQ2;
+    document.getElementById("faqA2").textContent = t.faqA2;
+    document.getElementById("faqQ3").textContent = t.faqQ3;
+    document.getElementById("faqA3").textContent = t.faqA3;
+    document.getElementById("faqQ4").textContent = t.faqQ4;
+    document.getElementById("faqA4").textContent = t.faqA4;
+
+    document.getElementById("copyrightText").textContent = t.copyrightText;
+    document.getElementById("fHome").textContent = t.fHome;
+    document.getElementById("fHome").href = t.homeHref;
+    document.getElementById("fJobs").textContent = t.fJobs;
+    document.getElementById("fGuide").textContent = t.fGuide;
+    document.getElementById("fPrivacy").textContent = t.fPrivacy;
+
+    const cookieTextEl = document.getElementById("cookieText");
+    const cookieLinkEl = document.getElementById("cookieLink");
+    const cookieBtnEl = document.getElementById("acceptCookiesBtn");
+    if (cookieTextEl) cookieTextEl.textContent = t.cookieText + " ";
+    if (cookieLinkEl) cookieLinkEl.textContent = t.cookieLink;
+    if (cookieBtnEl) cookieBtnEl.textContent = t.cookieBtn;
+
+    if (allScholarships.length) {
+      statusEl.textContent = usingFallback ? t.statusFeatured : t.statusVerified;
+      render();
+    } else {
+      statusEl.textContent = t.loading;
+    }
+  }
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [];
+    let cell = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '"' && inQuotes && text[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = !inQuotes;
+      } else if (ch === "," && !inQuotes) {
+        row.push(cell);
+        cell = "";
+      } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += ch;
+      }
+    }
+    row.push(cell);
+    if (row.some(c => c.trim() !== "")) rows.push(row);
+    return rows;
+  }
+
+  function safeUrl(u) {
+    if (!u) return "";
+    const trimmed = u.trim();
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return "";
+  }
+
+  function isExpired(deadlineStr) {
+    if (!deadlineStr || /varies|ongoing|rolling|annually|open/i.test(deadlineStr)) {
+      return false;
+    }
+    const parsed = new Date(deadlineStr);
+    if (isNaN(parsed.getTime())) return false;
+    parsed.setHours(23, 59, 59, 999);
+    return new Date() > parsed;
+  }
+
+  function logClickTelemetry(item) {
+    try {
+      fetch(TELEMETRY_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          type: "click_telemetry",
+          timestamp: new Date().toISOString(),
+          title: item.title,
+          category: item.category,
+          country: item.country,
+          sponsored: item.sponsored || "NO",
+          sponsorName: "",
+          link: item.link
+        })
+      });
+    } catch (e) {}
+  }
+
+  function render() {
+    const t = SCHOL_I18N[currentLang];
+    const q = searchInput.value.trim().toLowerCase();
+    const countryVal = countrySelect.value.trim().toLowerCase();
+
+    const filtered = allScholarships.filter(item => {
+      if (isExpired(item.deadline)) return false;
+
+      const matchesCountry = !countryVal ||
+        (item.country || "").toLowerCase().includes(countryVal);
+
+      const haystack = `${item.title} ${item.category} ${item.country} ${item.description}`.toLowerCase();
+      const matchesQuery = !q || haystack.includes(q);
+
+      return matchesCountry && matchesQuery;
+    });
+
+    resultsEl.innerHTML = "";
+
+    if (!filtered.length) {
+      resultsEl.innerHTML = `<div class="empty">${t.noResults}</div>`;
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = item.category || "Scholarship";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title;
+
+      const meta = document.createElement("p");
+      meta.className = "deadline";
+      meta.innerHTML = `<strong>${t.destLabel}</strong>${item.country || "Global"}<br><strong>${t.deadLabel}</strong>${item.deadline || "Check official site"}`;
+
+      const desc = document.createElement("p");
+      desc.textContent = item.description || t.defaultDesc;
+
+      const a = document.createElement("a");
+      a.href = item.link;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = t.visitBtn;
+      a.addEventListener("click", () => logClickTelemetry(item));
+
+      card.append(tag, h3, meta, desc, a);
+      resultsEl.appendChild(card);
+    });
+  }
+
+  async function loadScholarships() {
+    const t = SCHOL_I18N[currentLang];
+    try {
+      const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("Failed to fetch sheet");
+      const text = await res.text();
+      const rows = parseCSV(text);
+      if (rows.length < 2) throw new Error("No rows");
+
+      const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase());
+      const idx = name => headers.indexOf(name);
+
+      const iTitle = idx("title");
+      const iCat = idx("category");
+      const iCountry = idx("country");
+      const iDesc = idx("description");
+      const iLink = idx("official link");
+      const iDeadline = idx("deadline");
+      const iStatus = idx("review status");
+      const iSponsored = idx("sponsored");
+
+      const parsed = rows.slice(1).map(r => ({
+        title: (r[iTitle] || "").trim(),
+        category: (r[iCat] || "").trim(),
+        country: (r[iCountry] || "").trim(),
+        description: (r[iDesc] || "").trim(),
+        link: safeUrl(r[iLink] || ""),
+        deadline: (r[iDeadline] || "").trim(),
+        status: (r[iStatus] || "").trim().toLowerCase(),
+        sponsored: (iSponsored >= 0 ? (r[iSponsored] || "NO") : "NO").trim().toUpperCase()
+      })).filter(item =>
+        item.title &&
+        item.link &&
+        item.status === "approved" &&
+        item.category.toLowerCase().includes("scholarship") &&
+        !isExpired(item.deadline)
+      );
+
+      if (parsed.length) {
+        allScholarships = parsed;
+        usingFallback = false;
+        statusEl.textContent = SCHOL_I18N[currentLang].statusVerified;
+      } else {
+        allScholarships = FALLBACK_SCHOLARSHIPS;
+        usingFallback = true;
+        statusEl.textContent = SCHOL_I18N[currentLang].statusFeatured;
+      }
+      render();
+    } catch (err) {
+      allScholarships = FALLBACK_SCHOLARSHIPS;
+      usingFallback = true;
+      statusEl.textContent = SCHOL_I18N[currentLang].statusFeatured;
+      render();
+    }
+  }
+
+  tagButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      tagButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      searchInput.value = btn.dataset.query || "";
+      countrySelect.value = btn.dataset.country || "";
+      render();
+    });
+  });
+
+  searchInput.addEventListener("input", () => {
+    tagButtons.forEach(b => b.classList.remove("active"));
+    render();
+  });
+
+  countrySelect.addEventListener("change", () => {
+    tagButtons.forEach(b => b.classList.remove("active"));
+    render();
+  });
+
+  langSelect.addEventListener("change", () => {
+    const chosen = langSelect.value;
+    localStorage.setItem("ob_preferred_lang", chosen);
+    const url = new URL(window.location);
+    if (chosen === "en") {
+      url.searchParams.delete("lang");
+    } else {
+      url.searchParams.set("lang", chosen);
+    }
+    window.history.replaceState({}, "", url);
+    applyScholarshipsLang(chosen);
+  });
+
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = localStorage.getItem("ob_preferred_lang");
+  applyScholarshipsLang(urlLang || savedLang || "en");
+
+  loadScholarships();
+</script>
+
+<!-- Cookie Notice Banner -->
+<div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102e55;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,46,85,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+  <span>
+    <span id="cookieText">We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our </span>
+    <a id="cookieLink" href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
+  </span>
+  <button id="acceptCookiesBtn" style="background:#f4c45e;color:#102e55;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
+    Got it
+  </button>
+</div>
+
+<script>
+  (function () {
+    const banner = document.getElementById("cookieBanner");
+    const btn = document.getElementById("acceptCookiesBtn");
+    if (banner && btn && !localStorage.getItem("ob_cookie_notice_accepted")) {
+      banner.style.display = "flex";
+      btn.addEventListener("click", function () {
+        localStorage.setItem("ob_cookie_notice_accepted", "true");
+        banner.style.display = "none";
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
