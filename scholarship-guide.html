@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7212963914501861" crossorigin="anonymous"></script>
   <!-- Cloudflare Web Analytics -->
@@ -81,10 +81,15 @@
     * { box-sizing: border-box; scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, Tahoma, sans-serif;
       line-height: 1.8;
       color: #172b4d;
       background: #f5f7fb;
+    }
+    html[dir="rtl"] body { text-align: right; }
+    html[dir="rtl"] .callout {
+      border-left: none;
+      border-right: 4px solid #e5ad32;
     }
     header {
       background: #102e55;
@@ -118,6 +123,16 @@
       font-size: 14px;
     }
     .nav-links a:hover { color: #f4c45e; }
+    .lang-select {
+      background: #143a6b;
+      color: #ffffff;
+      border: 1.5px solid #f4bd4f;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
     .btn-gold {
       background: #f4bd4f;
       color: #102e55 !important;
@@ -154,6 +169,7 @@
     p, li { color: #42566f; }
     a { color: #1769aa; }
     ul { padding-left: 22px; }
+    html[dir="rtl"] ul { padding-left: 0; padding-right: 22px; }
     li { margin-bottom: 8px; }
     .meta {
       font-size: 13px;
@@ -216,18 +232,25 @@
 
 <header>
   <nav>
-    <a href="/" class="logo">🌍 Opportunity Bridge</a>
+    <a id="logoLink" href="/" class="logo">🌍 Opportunity Bridge</a>
     <div class="nav-links">
-      <a href="/">Home</a>
-      <a href="scholarships.html">Scholarships</a>
-      <a href="jobs.html">Jobs &amp; Internships</a>
-      <a href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer" class="btn-gold">Submit Opportunity</a>
+      <a id="navHome" href="/">Home</a>
+      <a id="navScholarships" href="scholarships.html">Scholarships</a>
+      <a id="navJobs" href="jobs.html">Jobs &amp; Internships</a>
+      <a id="navSubmit" href="https://forms.gle/WHiHb7F9pwdY1zmi7" target="_blank" rel="noopener noreferrer" class="btn-gold">Submit Opportunity</a>
+      <select id="langSelect" class="lang-select" aria-label="Select Language">
+        <option value="en">🌐 EN (English)</option>
+        <option value="sw">🇰🇪 SW (Kiswahili)</option>
+        <option value="fr">🇫🇷 FR (Français)</option>
+        <option value="ar">🇸🇦 AR (العربية)</option>
+        <option value="es">🇪🇸 ES (Español)</option>
+      </select>
     </div>
   </nav>
 </header>
 
 <main>
-  <article>
+  <article id="guideArticle">
 
     <p><a href="index.html">← Back to Opportunity Bridge</a></p>
 
@@ -380,25 +403,386 @@
 <footer>
   <p><strong>🌍 Opportunity Bridge</strong></p>
   <p>
-    <a href="scholarships.html">Scholarships</a>
-    <a href="jobs.html">Jobs &amp; Internships</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="terms.html">Terms &amp; Conditions</a>
-    <a href="disclaimer.html">Disclaimer</a>
+    <a id="fScholarships" href="scholarships.html">Scholarships</a>
+    <a id="fJobs" href="jobs.html">Jobs &amp; Internships</a>
+    <a id="fPrivacy" href="privacy.html">Privacy Policy</a>
+    <a id="fTerms" href="terms.html">Terms &amp; Conditions</a>
+    <a id="fDisclaimer" href="disclaimer.html">Disclaimer</a>
   </p>
-  <p>© 2026 Opportunity Bridge. All rights reserved.</p>
+  <p id="copyrightText">© 2026 Opportunity Bridge. All rights reserved.</p>
 </footer>
 
 <!-- Cookie Notice Banner -->
 <div id="cookieBanner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#102e55;color:#ffffff;padding:14px 18px;border-radius:10px;box-shadow:0 6px 24px rgba(16,46,85,0.28);z-index:9999;font-size:14px;line-height:1.5;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
   <span>
-    We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our
-    <a href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
+    <span id="cookieText">We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our </span>
+    <a id="cookieLink" href="/privacy.html" style="color:#f4c45e;text-decoration:underline;">Privacy Policy</a>.
   </span>
   <button id="acceptCookiesBtn" style="background:#f4c45e;color:#102e55;border:none;padding:9px 16px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap;">
     Got it
   </button>
 </div>
+
+<script>
+  const GUIDE_I18N = {
+    en: {
+      dir: "ltr",
+      homeHref: "/",
+      navHome: "Home",
+      navScholarships: "Scholarships",
+      navJobs: "Jobs & Internships",
+      navSubmit: "Submit Opportunity",
+      fPrivacy: "Privacy Policy",
+      fTerms: "Terms & Conditions",
+      fDisclaimer: "Disclaimer",
+      copyrightText: "© 2026 Opportunity Bridge. All rights reserved.",
+      cookieText: "We use cookies for analytics, deadline preferences, and Google AdSense ads. Learn more in our",
+      cookieLink: "Privacy Policy",
+      cookieBtn: "Got it",
+      html: `
+        <p><a href="index.html">← Back to Opportunity Bridge</a></p>
+        <h1>How to Find Legitimate International Scholarships</h1>
+        <p class="meta">Updated December 2026 · Preparation Guide for 2027 &amp; Upcoming Intakes</p>
+        <p>Studying abroad can be expensive when factoring in tuition, housing, travel, health insurance, and daily living expenses. International scholarships can reduce or cover much of that cost, helping students pursue degrees or research abroad without carrying the full financial burden alone.</p>
+        <p>The main challenge is separating genuine funding programmes from misleading offers or outdated listings. Use the steps below to research opportunities safely and build stronger applications.</p>
+        <h2>1. Start With Official Scholarship Websites</h2>
+        <p>One of the most reliable ways to find scholarships is to review official university, government, and international organisation portals. Primary sources publish accurate eligibility rules, application steps, and official deadlines.</p>
+        <p>Helpful official starting points include:</p>
+        <ul>
+          <li><a href="https://www.chevening.org/" target="_blank" rel="noopener noreferrer">Chevening Scholarships</a> – UK government-funded international awards for future leaders.</li>
+          <li><a href="https://cscuk.fcdo.gov.uk/scholarships/" target="_blank" rel="noopener noreferrer">Commonwealth Scholarships (CSC)</a> – Scholarships and fellowships for citizens of eligible Commonwealth countries.</li>
+          <li><a href="https://www.worldbank.org/en/programs/scholarships" target="_blank" rel="noopener noreferrer">World Bank Scholarships</a> – Information on graduate scholarship programmes for eligible developing-country applicants.</li>
+          <li><a href="https://fulbrightprogram.org/" target="_blank" rel="noopener noreferrer">Fulbright Program</a> – International educational exchange and study opportunities.</li>
+          <li><a href="https://www.educanada.ca/" target="_blank" rel="noopener noreferrer">EduCanada</a> – Official Canadian government information on studying in Canada and available awards.</li>
+        </ul>
+        <h2>2. Check Eligibility Requirements Carefully</h2>
+        <p>Every scholarship has specific rules. Programmes often restrict eligibility by nationality or residency, academic degree level, minimum GPA or grades, work experience, or approved fields of study.</p>
+        <p>Before writing essays or requesting recommendation letters, verify that your country is included and that you meet the core academic and programme criteria.</p>
+        <h2>3. Prepare Documents Early</h2>
+        <p>Strong applications take time to assemble. Common required items include:</p>
+        <ul>
+          <li>Academic transcripts, degree certificates, and grading scales.</li>
+          <li>An updated CV or resume highlighting education, projects, and experience.</li>
+          <li>A clear personal statement, study objective, or motivation letter.</li>
+          <li>Academic or professional recommendation/reference letters.</li>
+          <li>Proof of English or host-language proficiency, where required by the provider.</li>
+          <li>A valid passport or national identification document, where required.</li>
+        </ul>
+        <p>Always follow each programme's exact instructions regarding document formats, word limits, and translation rules.</p>
+        <h2>4. Watch Out for Scholarship Scams</h2>
+        <p>Treat unsolicited messages promising guaranteed scholarships or visas with caution. While some official portals or testing agencies charge legitimate standard fees, unverified middlemen demanding urgent payments or sensitive account details are a major red flag.</p>
+        <ul>
+          <li>Confirm the scholarship directly on the official sponsoring website.</li>
+          <li>Apply through official portals rather than unverified third-party links.</li>
+          <li>Never share passwords, banking PINs, or one-time security codes.</li>
+          <li>Be skeptical of anyone claiming they can "guarantee" selection or admission.</li>
+          <li>Double-check deadlines and requirements directly with the programme provider.</li>
+        </ul>
+        <h2>5. Track Deadlines and Apply Ahead of Time</h2>
+        <p>Keep a tracker of each scholarship's opening date, required documents, and closing deadline. Submitting a few days early helps you avoid last-minute portal slowdowns, time-zone mistakes, or missing reference letters.</p>
+        <div class="cta-box">
+          <h3>Browse Live Scholarships &amp; Opportunities</h3>
+          <p>Explore curated scholarships, internships, grants, and remote opportunities on Opportunity Bridge, then confirm full terms on each official site.</p>
+          <a href="scholarships.html" class="btn-primary">View Scholarships →</a>
+          <a href="jobs.html" class="btn-primary">Explore Jobs &amp; Internships →</a>
+        </div>
+        <h2>Final Thoughts</h2>
+        <p>Winning a scholarship usually takes consistent preparation rather than luck alone. Start early, verify official sources, tailor your application to the programme's goals, and keep applying across multiple cycles if needed.</p>
+        <div class="callout"><strong>Disclaimer:</strong> This guide is provided for general informational purposes only. Scholarship deadlines, funding coverage, and eligibility rules change frequently—always verify details on the official programme website and review our <a href="disclaimer.html">Disclaimer</a>.</div>
+      `
+    },
+    sw: {
+      dir: "ltr",
+      homeHref: "/swahili.html",
+      navHome: "Mwanzo",
+      navScholarships: "Ufadhili",
+      navJobs: "Kazi & Internships",
+      navSubmit: "Wasilisha Fursa",
+      fPrivacy: "Sera ya Faragha",
+      fTerms: "Vigezo na Masharti",
+      fDisclaimer: "Kanusho",
+      copyrightText: "© 2026 Opportunity Bridge. Haki zote zimehifadhiwa.",
+      cookieText: "Tunatumia vidakuzi (cookies) kwa uchambuzi, mapendeleo ya arifa, na matangazo ya Google AdSense. Soma zaidi katika",
+      cookieLink: "Sera ya Faragha",
+      cookieBtn: "Sawa",
+      html: `
+        <p><a href="/swahili.html">← Rudi Opportunity Bridge</a></p>
+        <h1>Jinsi ya Kupata Scholarships Halali za Kimataifa</h1>
+        <p class="meta">Imesasishwa Desemba 2026 · Mwongozo wa Maandalizi kwa 2027 na Mihula Ijayo</p>
+        <p>Kusoma nje ya nchi kunaweza kuwa na gharama kubwa ukijumuisha karo, malazi, usafiri, bima ya afya, na mahitaji ya kila siku. Scholarships za kimataifa zinaweza kupunguza au kulipia sehemu kubwa ya gharama hizo.</p>
+        <p>Changamoto kuu ni kutofautisha ufadhili halali na matangazo ya uongo au yaliyopitwa na wakati. Fuata hatua hizi kujitayarisha vyema.</p>
+        <h2>1. Anza na Tovuti Rasmi za Scholarships</h2>
+        <p>Njia bora ya kupata taarifa sahihi ni kupitia tovuti rasmi za vyuo vikuu, serikali, na mashirika ya kimataifa:</p>
+        <ul>
+          <li><a href="https://www.chevening.org/" target="_blank" rel="noopener noreferrer">Chevening Scholarships</a> – Ufadhili wa serikali ya Uingereza kwa viongozi wa baadaye.</li>
+          <li><a href="https://cscuk.fcdo.gov.uk/scholarships/" target="_blank" rel="noopener noreferrer">Commonwealth Scholarships (CSC)</a> – Scholarships kwa raia wa nchi za Jumuiya ya Madola zinazostahili.</li>
+          <li><a href="https://www.worldbank.org/en/programs/scholarships" target="_blank" rel="noopener noreferrer">World Bank Scholarships</a> – Taarifa kuhusu ufadhili wa masomo ya uzamili kwa nchi zinazoendelea.</li>
+          <li><a href="https://fulbrightprogram.org/" target="_blank" rel="noopener noreferrer">Fulbright Program</a> – Programu ya kubadilishana elimu na utafiti Marekani.</li>
+          <li><a href="https://www.educanada.ca/" target="_blank" rel="noopener noreferrer">EduCanada</a> – Mwongozo rasmi wa serikali ya Canada kuhusu masomo na ufadhili.</li>
+        </ul>
+        <h2>2. Kagua Masharti ya Ustahiki kwa Makini</h2>
+        <p>Kila scholarship ina masharti yake kama uraia, kiwango cha elimu, GPA/alama, uzoefu wa kazi, au fani zinazoruhusiwa. Hakikisha nchi yako na sifa zako zinakidhi vigezo kabla ya kuanza kuomba.</p>
+        <h2>3. Andaa Nyaraka Mapema</h2>
+        <ul>
+          <li>Nakala za matokeo (transcripts), vyeti vya masomo, na mfumo wa alama.</li>
+          <li>CV au resume iliyosasishwa ikionyesha elimu, miradi, na uzoefu.</li>
+          <li>Barua ya motisha (Personal Statement au Study Plan).</li>
+          <li>Barua za utambulisho (Recommendation/Reference letters).</li>
+          <li>Uthibitisho wa lugha (Kiingereza au lugha ya nchi husika) ikihitajika.</li>
+          <li>Pasipoti halali au kitambulisho cha taifa inapohitajika.</li>
+        </ul>
+        <h2>4. Jihadharini na Utapeli wa Scholarships</h2>
+        <p>Kuwa makini na ujumbe usiotarajiwa unaoahidi scholarship au viza kwa uhakika au kudai malipo ya haraka kupitia watu binafsi wasio rasmi.</p>
+        <ul>
+          <li>Thibitisha tangazo moja kwa moja kwenye tovuti rasmi ya mfadhili.</li>
+          <li>Omba kupitia tovuti rasmi badala ya viungo visivyojulikana.</li>
+          <li>Usitoe nywila, PIN za benki, au misimbo ya usalama.</li>
+          <li>Mtilie shaka mtu yeyote anayedai anaweza "kuhakikisha" kuchaguliwa kwako.</li>
+        </ul>
+        <h2>5. Fuatilia Tarehe za Mwisho na Tuma Maombi Mapema</h2>
+        <p>Weka rekodi ya tarehe ya kufunguliwa, nyaraka zinazohitajika, na tarehe ya mwisho kwa kila scholarship ili kuepuka usumbufu wa dakika za mwisho.</p>
+        <div class="cta-box">
+          <h3>Tazama Scholarships na Fursa Hai</h3>
+          <p>Chunguza scholarships, internships, ruzuku, na kazi za mbali kwenye Opportunity Bridge kisha thibitisha kwenye tovuti rasmi.</p>
+          <a href="scholarships.html" class="btn-primary">Tazama Scholarships →</a>
+          <a href="jobs.html" class="btn-primary">Tazama Kazi &amp; Internships →</a>
+        </div>
+        <h2>Hitimisho</h2>
+        <p>Kupata scholarship mara nyingi huhitaji maandalizi ya muda mrefu na uvumilivu. Anza mapema, hakikisha vyanzo rasmi, na endelea kuomba.</p>
+        <div class="callout"><strong>Kanusho:</strong> Mwongozo huu ni kwa madhumuni ya taarifa pekee. Tarehe na masharti hubadilika mara kwa mara—thibitisha kwenye tovuti rasmi na soma <a href="disclaimer.html">Kanusho</a> letu.</div>
+      `
+    },
+    fr: {
+      dir: "ltr",
+      homeHref: "/french.html",
+      navHome: "Accueil",
+      navScholarships: "Bourses",
+      navJobs: "Emplois & Stages",
+      navSubmit: "Soumettre une offre",
+      fPrivacy: "Politique de Confidentialité",
+      fTerms: "Conditions d'Utilisation",
+      fDisclaimer: "Avertissement",
+      copyrightText: "© 2026 Opportunity Bridge. Tous droits réservés.",
+      cookieText: "Nous utilisons des cookies pour l'analyse d'audience, vos préférences et les annonces Google AdSense. En savoir plus dans notre",
+      cookieLink: "Politique de Confidentialité",
+      cookieBtn: "Accepter",
+      html: `
+        <p><a href="/french.html">← Retour à Opportunity Bridge</a></p>
+        <h1>Comment Trouver des Bourses Internationales Fiables</h1>
+        <p class="meta">Mis à jour en décembre 2026 · Guide de préparation pour 2027 et prochaines rentrées</p>
+        <p>Étudier à l'étranger représente un coût important entre les frais de scolarité, le logement, le transport et la vie quotidienne. Les bourses internationales peuvent réduire ou couvrir une grande partie de ces dépenses.</p>
+        <p>L'enjeu principal est de distinguer les programmes authentiques des offres trompeuses ou expirées. Suivez ces étapes pour préparer un dossier solide.</p>
+        <h2>1. Commencez par les Sites Officiels de Bourses</h2>
+        <p>Consultez en priorité les portails officiels des universités, gouvernements et organisations internationales :</p>
+        <ul>
+          <li><a href="https://www.chevening.org/" target="_blank" rel="noopener noreferrer">Chevening Scholarships</a> – Bourses du gouvernement britannique pour futurs leaders.</li>
+          <li><a href="https://cscuk.fcdo.gov.uk/scholarships/" target="_blank" rel="noopener noreferrer">Commonwealth Scholarships (CSC)</a> – Bourses pour ressortissants des pays éligibles du Commonwealth.</li>
+          <li><a href="https://www.worldbank.org/en/programs/scholarships" target="_blank" rel="noopener noreferrer">World Bank Scholarships</a> – Programmes de bourses d'études supérieures pour pays en développement.</li>
+          <li><a href="https://fulbrightprogram.org/" target="_blank" rel="noopener noreferrer">Fulbright Program</a> – Échanges éducatifs internationaux et études aux États-Unis.</li>
+          <li><a href="https://www.educanada.ca/" target="_blank" rel="noopener noreferrer">EduCanada</a> – Informations officielles du gouvernement canadien sur les études et bourses.</li>
+        </ul>
+        <h2>2. Vérifiez Attentivement les Critères d'Éligibilité</h2>
+        <p>Chaque bourse impose des règles précises : nationalité ou résidence, niveau d'études, notes minimales, expérience professionnelle ou domaines d'études autorisés.</p>
+        <h2>3. Préparez Vos Documents à l'Avance</h2>
+        <ul>
+          <li>Relevés de notes, diplômes et barèmes de notation.</li>
+          <li>CV à jour mettant en valeur votre parcours et vos projets.</li>
+          <li>Lettre de motivation ou projet d'études clair.</li>
+          <li>Lettres de recommandation académiques ou professionnelles.</li>
+          <li>Attestation de langue si exigée par le programme.</li>
+          <li>Passeport valide ou pièce d'identité si requise.</li>
+        </ul>
+        <h2>4. Méfiez-vous des Arnaques aux Bourses</h2>
+        <p>Soyez vigilant face aux messages non sollicités promettant une bourse ou un visa garanti ou exigeant des paiements suspects.</p>
+        <ul>
+          <li>Vérifiez toujours l'offre sur le site officiel de l'organisme.</li>
+          <li>Postulez uniquement via les portails officiels.</li>
+          <li>Ne partagez jamais vos mots de passe, codes PIN ou codes de sécurité.</li>
+          <li>Méfiez-vous de toute promesse de « sélection garantie ».</li>
+        </ul>
+        <h2>5. Suivez les Dates Limites et Postulez Tôt</h2>
+        <p>Notez les dates d'ouverture et de clôture de chaque bourse et soumettez votre candidature quelques jours avant l'échéance.</p>
+        <div class="cta-box">
+          <h3>Parcourir les Bourses et Opportunités Actives</h3>
+          <p>Explorez les bourses, stages, subventions et offres à distance sur Opportunity Bridge, puis vérifiez les conditions officielles.</p>
+          <a href="scholarships.html" class="btn-primary">Voir les Bourses →</a>
+          <a href="jobs.html" class="btn-primary">Explorer Emplois &amp; Stages →</a>
+        </div>
+        <h2>Conclusion</h2>
+        <p>Obtenir une bourse repose avant tout sur l'anticipation et la rigueur. Commencez tôt et vérifiez chaque source officielle.</p>
+        <div class="callout"><strong>Avertissement :</strong> Ce guide est fourni à titre informatif uniquement. Vérifiez toujours les détails sur le site officiel et consultez notre <a href="disclaimer.html">Avertissement</a>.</div>
+      `
+    },
+    ar: {
+      dir: "rtl",
+      homeHref: "/arabic.html",
+      navHome: "الرئيسية",
+      navScholarships: "المنح الدراسية",
+      navJobs: "الوظائف والتدريب",
+      navSubmit: "أضف فرصة",
+      fPrivacy: "سياسة الخصوصية",
+      fTerms: "الشروط والأحكام",
+      fDisclaimer: "إخلاء المسؤولية",
+      copyrightText: "© 2026 Opportunity Bridge. جميع الحقوق محفوظة.",
+      cookieText: "نستخدم ملفات تعريف الارتباط (Cookies) للتحليلات وإعلانات Google AdSense. اقرأ المزيد في",
+      cookieLink: "سياسة الخصوصية",
+      cookieBtn: "موافق",
+      html: `
+        <p><a href="/arabic.html">العودة إلى Opportunity Bridge →</a></p>
+        <h1>كيف تجد منحاً دراسية دولية موثوقة</h1>
+        <p class="meta">محدث ديسمبر 2026 · دليل التحضير لعام 2027 والدورات القادمة</p>
+        <p>قد تكون الدراسة في الخارج مكلفة عند احتساب الرسوم الدراسية والسكن والسفر والتأمين الصحي والمعيشة. تساعد المنح الدراسية الدولية على تغطية جزء كبير أو كامل من هذه التكاليف.</p>
+        <p>التحدي الأبرز هو التمييز بين المنح الحقيقية والروابط المضللة أو القديمة. اتبع الخطوات التالية للبحث بأمان وتقديم ملف قوي.</p>
+        <h2>1. ابدأ بالمواقع الرسمية للمنح الدراسية</h2>
+        <p>أفضل طريقة للتحقق هي مراجعة البوابات الرسمية للجامعات والحكومات والمؤسسات الدولية:</p>
+        <ul>
+          <li><a href="https://www.chevening.org/" target="_blank" rel="noopener noreferrer">منح Chevening</a> – منح حكومية بريطانية للقيادات الواعدة.</li>
+          <li><a href="https://cscuk.fcdo.gov.uk/scholarships/" target="_blank" rel="noopener noreferrer">منح الكومنولث (Commonwealth Scholarships)</a> – منح لمواطني دول الكومنولث المؤهلة.</li>
+          <li><a href="https://www.worldbank.org/en/programs/scholarships" target="_blank" rel="noopener noreferrer">منح البنك الدولي (World Bank Scholarships)</a> – برامج منح الدراسات العليا للبلدان النامية.</li>
+          <li><a href="https://fulbrightprogram.org/" target="_blank" rel="noopener noreferrer">برنامج فولبرايت (Fulbright)</a> – التبادل التعليمي والدراسة في الولايات المتحدة.</li>
+          <li><a href="https://www.educanada.ca/" target="_blank" rel="noopener noreferrer">EduCanada</a> – المعلومات الرسمية للحكومة الكندية حول الدراسة والمنح.</li>
+        </ul>
+        <h2>2. تحقق من شروط الأهلية بدقة</h2>
+        <p>لكل منحة شروط محددة تتعلق بالجنسية أو الإقامة والمرحلة الدراسية والمعدل والخبرة العملية أو التخصص المطلوب.</p>
+        <h2>3. جهّز المستندات مبكراً</h2>
+        <ul>
+          <li>السجلات الأكاديمية والشهادات الدراسية.</li>
+          <li>سيرة ذاتية (CV) محدثة توضح المؤهلات والخبرات والمشاريع.</li>
+          <li>خطاب الدافع أو خطة الدراسة (Personal Statement / Study Plan).</li>
+          <li>خطابات التوصية الأكاديمية أو المهنية.</li>
+          <li>شهادة إتقان اللغة عند الحاجة.</li>
+          <li>جواز سفر ساري المفعول عند الطلب.</li>
+        </ul>
+        <h2>4. احذر من عمليات الاحتيال المتعلقة بالمنح</h2>
+        <p>احذر من الرسائل غير الموثوقة التي تعد بضمان القبول أو الفيزا أو تطلب تحويلات مالية مشبوهة.</p>
+        <ul>
+          <li>تحقق من المنحة مباشرة من موقع الجهة المانحة الرسمي.</li>
+          <li>قدّم عبر البوابات الرسمية فقط.</li>
+          <li>لا تشارك كلمات المرور أو رموز الأمان أو بياناتك البنكية.</li>
+          <li>شكّك في أي جهة تدعي "ضمان" القبول.</li>
+        </ul>
+        <h2>5. تابع المواعيد النهائية وقدّم مبكراً</h2>
+        <p>سجّل مواعيد فتح وإغلاق كل منحة واحرص على إرسال طلبك قبل الموعد النهائي بوقت كافٍ.</p>
+        <div class="cta-box">
+          <h3>تصفح المنح والفرص المتاحة</h3>
+          <p>استكشف المنح الدراسية وبرامج التدريب والوظائف عن بُعد عبر Opportunity Bridge ثم تحقق من الشروط الرسمية.</p>
+          <a href="scholarships.html" class="btn-primary">عرض المنح الدراسية ←</a>
+          <a href="jobs.html" class="btn-primary">استكشاف الوظائف والتدريب ←</a>
+        </div>
+        <h2>الخلاصة</h2>
+        <p>الحصول على منحة دراسية يعتمد على التحضير المبكر والمثابرة والتحقق من المصادر الرسمية.</p>
+        <div class="callout"><strong>إخلاء مسؤولية:</strong> هذا الدليل لأغراض معلوماتية عامة فقط. تتحقق التفاصيل دائماً من الموقع الرسمي وراجع <a href="disclaimer.html">إخلاء المسؤولية</a>.</div>
+      `
+    },
+    es: {
+      dir: "ltr",
+      homeHref: "/spanish.html",
+      navHome: "Inicio",
+      navScholarships: "Becas",
+      navJobs: "Empleos y Pasantías",
+      navSubmit: "Publicar Oportunidad",
+      fPrivacy: "Política de Privacidad",
+      fTerms: "Términos y Condiciones",
+      fDisclaimer: "Aviso Legal",
+      copyrightText: "© 2026 Opportunity Bridge. Todos los derechos reservados.",
+      cookieText: "Usamos cookies para analítica, preferencias y anuncios de Google AdSense. Más información en nuestra",
+      cookieLink: "Política de Privacidad",
+      cookieBtn: "Entendido",
+      html: `
+        <p><a href="/spanish.html">← Volver a Opportunity Bridge</a></p>
+        <h1>Cómo Encontrar Becas Internacionales Legítimas</h1>
+        <p class="meta">Actualizado en diciembre de 2026 · Guía de preparación para 2027 y próximas convocatorias</p>
+        <p>Estudiar en el extranjero puede implicar costos elevados de matrícula, alojamiento, transporte, seguro médico y manutención. Las becas internacionales ayudan a reducir o cubrir gran parte de estos gastos.</p>
+        <p>El reto principal es distinguir convocatorias reales de ofertas engañosas o desactualizadas. Sigue estos pasos para investigar con seguridad y preparar una postulación sólida.</p>
+        <h2>1. Empieza en Sitios Oficiales de Becas</h2>
+        <p>La forma más confiable de informarte es consultar directamente los portales oficiales de universidades, gobiernos y organismos internacionales:</p>
+        <ul>
+          <li><a href="https://www.chevening.org/" target="_blank" rel="noopener noreferrer">Chevening Scholarships</a> – Becas del gobierno del Reino Unido para futuros líderes.</li>
+          <li><a href="https://cscuk.fcdo.gov.uk/scholarships/" target="_blank" rel="noopener noreferrer">Commonwealth Scholarships (CSC)</a> – Becas para ciudadanos de países elegibles de la Commonwealth.</li>
+          <li><a href="https://www.worldbank.org/en/programs/scholarships" target="_blank" rel="noopener noreferrer">World Bank Scholarships</a> – Programas de posgrado para solicitantes de países en desarrollo.</li>
+          <li><a href="https://fulbrightprogram.org/" target="_blank" rel="noopener noreferrer">Fulbright Program</a> – Intercambio académico y estudios en Estados Unidos.</li>
+          <li><a href="https://www.educanada.ca/" target="_blank" rel="noopener noreferrer">EduCanada</a> – Información oficial del gobierno de Canadá sobre estudios y becas.</li>
+        </ul>
+        <h2>2. Revisa los Requisitos de Elegibilidad con Cuidado</h2>
+        <p>Cada beca establece criterios específicos de nacionalidad o residencia, nivel académico, promedio o calificaciones, experiencia laboral o áreas de estudio.</p>
+        <h2>3. Prepara tus Documentos con Anticipación</h2>
+        <ul>
+          <li>Certificados de notas, títulos y escalas de calificación.</li>
+          <li>Currículum (CV) actualizado con estudios, proyectos y experiencia.</li>
+          <li>Carta de motivación o plan de estudios claro.</li>
+          <li>Cartas de recomendación académicas o profesionales.</li>
+          <li>Certificado de idioma si lo exige la convocatoria.</li>
+          <li>Pasaporte vigente o documento de identidad cuando corresponda.</li>
+        </ul>
+        <h2>4. Cuídate de las Estafas de Becas</h2>
+        <p>Desconfía de mensajes no solicitados que prometen becas o visas garantizadas o que exigen pagos urgentes a intermediarios no verificados.</p>
+        <ul>
+          <li>Confirma la beca directamente en el sitio oficial del patrocinador.</li>
+          <li>Postula únicamente a través de portales oficiales.</li>
+          <li>Nunca compartas contraseñas, PIN bancarios ni códigos de seguridad.</li>
+          <li>Desconfía de quien asegure «selección o admisión garantizada».</li>
+        </ul>
+        <h2>5. Controla las Fechas Límite y Postula Antes de Tiempo</h2>
+        <p>Lleva un registro de fechas de apertura, documentos requeridos y cierres, y envía tu solicitud con varios días de anticipación.</p>
+        <div class="cta-box">
+          <h3>Explora Becas y Oportunidades Activas</h3>
+          <p>Consulta becas, pasantías, subvenciones y empleos remotos en Opportunity Bridge y verifica siempre las bases oficiales.</p>
+          <a href="scholarships.html" class="btn-primary">Ver Becas →</a>
+          <a href="jobs.html" class="btn-primary">Explorar Empleos y Pasantías →</a>
+        </div>
+        <h2>Reflexión Final</h2>
+        <p>Conseguir una beca depende de la preparación constante y la verificación en fuentes oficiales. Empieza temprano y postula con constancia.</p>
+        <div class="callout"><strong>Aviso legal:</strong> Esta guía tiene fines informativos generales. Verifica siempre los detalles en el sitio oficial y revisa nuestro <a href="disclaimer.html">Aviso Legal</a>.</div>
+      `
+    }
+  };
+
+  const langSelect = document.getElementById("langSelect");
+
+  function applyGuideLang(lang) {
+    const chosen = GUIDE_I18N[lang] ? lang : "en";
+    const t = GUIDE_I18N[chosen];
+
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = t.dir;
+    if (langSelect) langSelect.value = chosen;
+
+    document.getElementById("logoLink").href = t.homeHref;
+    document.getElementById("navHome").textContent = t.navHome;
+    document.getElementById("navHome").href = t.homeHref;
+    document.getElementById("navScholarships").textContent = t.navScholarships;
+    document.getElementById("navJobs").textContent = t.navJobs;
+    document.getElementById("navSubmit").textContent = t.navSubmit;
+
+    document.getElementById("guideArticle").innerHTML = t.html;
+
+    document.getElementById("fScholarships").textContent = t.navScholarships;
+    document.getElementById("fJobs").textContent = t.navJobs;
+    document.getElementById("fPrivacy").textContent = t.fPrivacy;
+    document.getElementById("fTerms").textContent = t.fTerms;
+    document.getElementById("fDisclaimer").textContent = t.fDisclaimer;
+    document.getElementById("copyrightText").textContent = t.copyrightText;
+
+    const cookieTextEl = document.getElementById("cookieText");
+    const cookieLinkEl = document.getElementById("cookieLink");
+    const cookieBtnEl = document.getElementById("acceptCookiesBtn");
+    if (cookieTextEl) cookieTextEl.textContent = t.cookieText + " ";
+    if (cookieLinkEl) cookieLinkEl.textContent = t.cookieLink;
+    if (cookieBtnEl) cookieBtnEl.textContent = t.cookieBtn;
+  }
+
+  if (langSelect) {
+    langSelect.addEventListener("change", function () {
+      const chosen = this.value;
+      localStorage.setItem("ob_preferred_lang", chosen);
+      applyGuideLang(chosen);
+    });
+  }
+
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  const savedLang = localStorage.getItem("ob_preferred_lang");
+  applyGuideLang(urlLang || savedLang || "en");
+</script>
 
 <script>
   (function () {
