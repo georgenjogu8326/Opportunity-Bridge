@@ -1042,3 +1042,14 @@
     const banner = document.getElementById("cookieBanner");
     const btn = document.getElementById("acceptCookiesBtn");
     if (banner && btn && !localStorage.getItem("ob_cookie_notice_accepted")) {
+      banner.style.display = "flex";
+      btn.addEventListener("click", function () {
+        localStorage.setItem("ob_cookie_notice_accepted", "true");
+        banner.style.display = "none";
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
