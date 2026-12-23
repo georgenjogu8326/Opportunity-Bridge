@@ -1,87 +1,92 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
-  <!-- Homepage in each language (each lists all versions) -->
+  <!-- English homepage -->
   <url>
     <loc>https://opportunity-bridge.pages.dev/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://opportunity-bridge.pages.dev/swahili</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://opportunity-bridge.pages.dev/french</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://opportunity-bridge.pages.dev/arabic</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
-    <lastmod>2026-12-16</lastmod>
-  </url>
-  <url>
-    <loc>https://opportunity-bridge.pages.dev/spanish</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
-    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
-    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/"/>
   </url>
 
-  <!-- Other pages -->
+  <!-- Swahili homepage -->
+  <url>
+    <loc>https://opportunity-bridge.pages.dev/swahili</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/"/>
+  </url>
+
+  <!-- French homepage -->
+  <url>
+    <loc>https://opportunity-bridge.pages.dev/french</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/"/>
+  </url>
+
+  <!-- Arabic homepage -->
+  <url>
+    <loc>https://opportunity-bridge.pages.dev/arabic</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/"/>
+  </url>
+
+  <!-- Spanish homepage -->
+  <url>
+    <loc>https://opportunity-bridge.pages.dev/spanish</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="sw" href="https://opportunity-bridge.pages.dev/swahili"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://opportunity-bridge.pages.dev/french"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://opportunity-bridge.pages.dev/arabic"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/"/>
+  </url>
+
+  <!-- Main opportunity pages -->
   <url>
     <loc>https://opportunity-bridge.pages.dev/scholarships</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
+
   <url>
     <loc>https://opportunity-bridge.pages.dev/grants</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
+
   <url>
     <loc>https://opportunity-bridge.pages.dev/jobs</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
+
+  <!-- Educational page -->
   <url>
     <loc>https://opportunity-bridge.pages.dev/scholarship-guide</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
+
+  <!-- Legal pages -->
   <url>
     <loc>https://opportunity-bridge.pages.dev/privacy</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
+
   <url>
     <loc>https://opportunity-bridge.pages.dev/terms</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
+
   <url>
     <loc>https://opportunity-bridge.pages.dev/disclaimer</loc>
-    <lastmod>2026-12-16</lastmod>
   </url>
 
 </urlset>
