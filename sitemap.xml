@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
@@ -11,7 +10,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/swahili</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
@@ -21,7 +19,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/french</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
@@ -31,7 +28,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/arabic</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
@@ -41,7 +37,6 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/spanish</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://opportunity-bridge.pages.dev/" />
@@ -51,33 +46,25 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://opportunity-bridge.pages.dev/spanish" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://opportunity-bridge.pages.dev/" />
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/scholarships</loc>
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/grants</loc>
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/jobs</loc>
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/scholarship-guide</loc>
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/privacy</loc>
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/terms</loc>
   </url>
-
   <url>
     <loc>https://opportunity-bridge.pages.dev/disclaimer</loc>
   </url>
-
 </urlset>
